@@ -65,8 +65,75 @@
             padding: 0
         }
 
-        html,
-        body {
+        /* ── DARK MODE ── */
+        body.dark {
+            --bg: #0f1117;
+            --s: #161b27;
+            --s2: #1c2333;
+            --s3: #212840;
+            --s4: #252d47;
+            --b: #2a3350;
+            --b2: #323d5c;
+            --b3: #3d4a6e;
+            --t: #e8eaf6;
+            --t2: #9ba3c4;
+            --t3: #5c6b90;
+            --t4: #3f4e70;
+            --bg2: var(--s);
+            --bg3: var(--s2);
+            --bg4: var(--s3);
+            --surface: var(--s2);
+            --surface2: var(--s3);
+            --border: var(--b);
+            --border2: var(--b2);
+            --border3: var(--b3);
+            --a: #7c8eff;
+            --a2: #a89af7;
+            --a3: #7c8eff;
+            --abg: rgba(124,142,255,.13);
+            --ahov: rgba(124,142,255,.2);
+            --sh:  0 1px 4px rgba(0,0,0,.3),  0 4px 12px rgba(0,0,0,.25);
+            --sh2: 0 2px 10px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.3);
+            --sh3: 0 6px 24px rgba(0,0,0,.5), 0 20px 60px rgba(0,0,0,.4);
+        }
+        body.dark html, body.dark {
+            background: linear-gradient(180deg,#0d1020 0%, #0f1117 100%);
+        }
+        /* dark canvas grid */
+        body.dark #canvas {
+            background: #0f1117;
+            background-image: radial-gradient(circle, rgba(124,142,255,.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        body.dark #canvas.grid-lines {
+            background-image: linear-gradient(rgba(42,51,80,.8) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(42,51,80,.8) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* dark floating toolbar */
+        body.dark #cf-toggle,
+        body.dark #cf-bar {
+            background: rgba(22,27,39,0.97);
+            border-color: var(--b);
+        }
+        /* dark mode toggle button */
+        #dark-toggle {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: transparent;
+            color: var(--t2);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            transition: all .2s;
+            flex-shrink: 0;
+        }
+        #dark-toggle:hover { background: var(--surface); color: var(--t); }
+
+        html, body {
             height: 100%;
             overflow: hidden;
             display: flex;
@@ -2889,6 +2956,7 @@
                 <div class="status-dot"></div><span id="status-text">Saved</span>
             </div>
             <div class="vdiv"></div>
+            <button id="dark-toggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
             <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()">📂 Open</button>
             <input type="file" id="import-file" accept=".json,.codenodes" style="display:none" onchange="importMarkup(event)">
             <button class="btn btn-ghost" onclick="openModal('export-bg')">⬇ Export</button>
@@ -5404,6 +5472,21 @@
         // ═══════════════════════════════════════════════
         // GRID / MISC CANVAS TOOLS
         // ═══════════════════════════════════════════════
+        // ═══════════════════════════════════════════════
+        // DARK MODE
+        // ═══════════════════════════════════════════════
+        function applyDark(dark) {
+            document.body.classList.toggle('dark', dark);
+            const btn = document.getElementById('dark-toggle');
+            if (btn) btn.textContent = dark ? '☀️' : '🌙';
+            localStorage.setItem('codenodes-dark', dark ? '1' : '0');
+        }
+        function toggleDark() {
+            applyDark(!document.body.classList.contains('dark'));
+        }
+        // Restore preference on load
+        if (localStorage.getItem('codenodes-dark') === '1') applyDark(true);
+
         function toggleFloatBar() {
             const bar = document.getElementById('canvas-float');
             const wasHidden = bar.classList.contains('hidden');
