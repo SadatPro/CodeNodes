@@ -3328,9 +3328,11 @@
 
             <!-- Canvas float toolbar -->
             <div id="canvas-float">
-                <div id="cf-toggle" onclick="toggleFloatBar()" title="Hide/show toolbar">
-                    <svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,4 4,1 7,4"/></svg>
-                    Tools
+                <div id="cf-toggle">
+                    <span id="cf-arrow" onclick="toggleFloatBar()" title="Hide/show toolbar" style="padding:2px 6px;cursor:pointer;display:flex;align-items:center;">
+                        <svg id="cf-arrow-svg" width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,4 4,1 7,4"/></svg>
+                    </span>
+                    <span id="cf-drag-handle" title="Drag to move" style="padding:2px 8px 2px 2px;cursor:grab;font-size:9px;font-weight:700;color:var(--t3);letter-spacing:.5px;text-transform:uppercase;font-family:'DM Mono',monospace;user-select:none;">Tools</span>
                 </div>
                 <div id="cf-bar">
                     <div class="cf on" id="cf-v" onclick="setTool('select',null)" data-tip="Select"><svg width="10"
@@ -5489,45 +5491,51 @@
 
         function toggleFloatBar() {
             const bar = document.getElementById('canvas-float');
-            const wasHidden = bar.classList.contains('hidden');
-            bar.classList.toggle('hidden');
-            // Don't count a tiny drag as a toggle
+            const hidden = bar.classList.toggle('hidden');
+            // Flip the arrow direction
+            const svg = document.getElementById('cf-arrow-svg');
+            if (svg) svg.style.transform = hidden ? 'rotate(180deg)' : '';
         }
 
         (function initFloatBar() {
-            // Position it after DOM is ready
             window.addEventListener('load', () => {
                 const bar = document.getElementById('canvas-float');
                 const ws  = document.getElementById('workspace');
                 if (!bar || !ws) return;
+
+                // Default position: centred near bottom
                 const wsRect = ws.getBoundingClientRect();
-                // Default: horizontally centred, near bottom
-                bar.style.left = (wsRect.width / 2 - bar.offsetWidth / 2) + 'px';
+                bar.style.left = (wsRect.width  / 2 - bar.offsetWidth  / 2) + 'px';
                 bar.style.top  = (wsRect.height - 90) + 'px';
 
-                let dragging = false, startX, startY, startL, startT, drag = false;
-                const toggle = document.getElementById('cf-toggle');
+                // ── Drag only from the label handle ──
+                const handle = document.getElementById('cf-drag-handle');
+                if (!handle) return;
 
-                toggle.addEventListener('mousedown', e => {
-                    dragging = true; drag = false;
+                let dragging = false, moved = false, downTime = 0;
+                let startX, startY, startL, startT;
+
+                handle.addEventListener('mousedown', e => {
+                    dragging = true; moved = false; downTime = Date.now();
                     startX = e.clientX; startY = e.clientY;
-                    const rect = bar.getBoundingClientRect();
+                    const rect  = bar.getBoundingClientRect();
                     const pRect = bar.offsetParent?.getBoundingClientRect() || {left:0, top:0};
                     startL = rect.left - pRect.left;
                     startT = rect.top  - pRect.top;
+                    handle.style.cursor = 'grabbing';
                     e.preventDefault();
                 });
                 document.addEventListener('mousemove', e => {
                     if (!dragging) return;
                     const dx = e.clientX - startX, dy = e.clientY - startY;
-                    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag = true;
-                    if (!drag) return;
+                    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+                    if (!moved) return;
                     bar.style.left = (startL + dx) + 'px';
                     bar.style.top  = (startT + dy) + 'px';
                 });
-                document.addEventListener('mouseup', e => {
-                    if (dragging && !drag) toggleFloatBar();
+                document.addEventListener('mouseup', () => {
                     dragging = false;
+                    handle.style.cursor = 'grab';
                 });
             });
         })();
