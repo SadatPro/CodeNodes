@@ -984,11 +984,12 @@
             position: absolute;
             border: 2px dashed;
             border-radius: 14px;
-            background: transparent;
             z-index: 0;
             transition: box-shadow .15s;
             min-width: 120px;
-            min-height: 80px
+            min-height: 80px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
         }
 
         .cluster:hover {
@@ -1041,7 +1042,7 @@
         .cl-del {
             position: absolute;
             top: 6px;
-            right: 34px;
+            right: 8px;
             width: 22px;
             height: 22px;
             border-radius: 50%;
@@ -1049,11 +1050,41 @@
             place-items: center;
             font-size: 10px;
             cursor: pointer;
-            color: var(--rd);
+            color: rgba(239, 68, 68, .8);
             background: rgba(255, 255, 255, .6);
-            border: 1px solid rgba(220, 44, 44, .2);
-            opacity: 0;
+            border: 1px solid rgba(239, 68, 68, .3);
             transition: all .12s
+        }
+
+        .cl-del:hover {
+            background: rgba(239, 68, 68, .1);
+            color: #ef4444
+        }
+        
+        .cl-resize {
+            position: absolute;
+            bottom: 0px;
+            right: 0px;
+            width: 20px;
+            height: 20px;
+            cursor: nwse-resize;
+            z-index: 10;
+        }
+        .cl-resize::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 8px;
+            height: 8px;
+            border-right: 2.5px solid var(--t3);
+            border-bottom: 2.5px solid var(--t3);
+            opacity: 0.5;
+            border-bottom-right-radius: 1px;
+        }
+        .cl-resize:hover::after {
+            opacity: 1;
+            border-color: var(--t);
         }
 
         .cluster:hover .cl-del {
@@ -1097,6 +1128,8 @@
             box-shadow: 0 2px 12px rgba(0, 0, 0, .07), 0 6px 28px rgba(0, 0, 0, .06);
             transition: border-color .15s, box-shadow .15s, transform .12s;
             min-width: 190px;
+            max-width: 420px;
+            width: max-content;
             cursor: move;
             overflow: hidden;
             position: relative
@@ -1224,9 +1257,8 @@
             color: #fff;
             flex: 1;
             min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            white-space: normal;
+            word-break: break-word;
             font-family: 'Comfortaa', sans-serif;
             cursor: text;
             text-shadow: 0 1px 3px rgba(0, 0, 0, .15)
@@ -1264,7 +1296,10 @@
             color: var(--t2);
             line-height: 1.65;
             font-family: 'DM Mono', monospace;
-            background: var(--s)
+            background: var(--s);
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: break-word
         }
 
         .nb-divider {
@@ -1317,11 +1352,27 @@
         }
 
         /* Make ports visible and interactive when the node's hover zone is hovered,
-           or when the port is actively being used for a connection. */
+           or when the port is actively being used for a connection,
+           or when in connect mode (canvas.connect). */
         .fnode-hover-zone:hover .port,
-        .port.active {
+        .cluster:hover .port,
+        .port.active,
+        .connect .port {
             opacity: 1;
             pointer-events: auto;
+        }
+
+        /* Bigger, easier-to-hit ports in connect mode */
+        .connect .port {
+            width: 16px;
+            height: 16px;
+            border-width: 2.5px;
+            transition: all .1s;
+        }
+        .connect .port:hover,
+        .connect .port.active {
+            transform: scale(1.6);
+            box-shadow: 0 0 0 6px rgba(74, 84, 232, .22);
         }
 
         .port-r {
@@ -1440,6 +1491,7 @@
 
         .node-root .node-body {
             min-width: 210px;
+            max-width: 480px;
             border-color: rgba(74, 84, 232, .35)
         }
 
@@ -1613,8 +1665,8 @@
             font-family: 'DM Mono', monospace;
             line-height: 1.7;
             white-space: pre-wrap;
-            max-height: 5.1em;
-            overflow: hidden
+            word-break: break-word;
+            overflow-wrap: break-word
         }
 
         .mini-cmd {
@@ -1639,67 +1691,112 @@
             display: none
         }
 
-        /* ── CANVAS FLOAT TOOLBAR ── */
+        /* ── CANVAS FLOAT TOOLBAR (RedCanvas style) ── */
         #canvas-float {
             position: absolute;
-            bottom: 50px;
-            left: 50%;
-            transform: translateX(-50%);
+            bottom: auto; top: auto; left: auto; right: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            z-index: 60;
+        }
+
+        #cf-toggle {
             display: flex;
             align-items: center;
-            gap: 2px;
-            background: var(--bg2);
+            justify-content: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.96);
             border: 1px solid var(--border2);
-            border-radius: 10px;
-            padding: 4px;
-            z-index: 60;
-            box-shadow: var(--sh2)
-        }
-
-        .cf {
-            width: 30px;
-            height: 30px;
-            border-radius: 6px;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
+            border-radius: 7px 7px 0 0;
+            border-bottom: none;
+            padding: 3px 12px;
+            cursor: grab;
+            font-size: 9px;
+            font-weight: 700;
             color: var(--t3);
-            font-size: 12px;
-            transition: all .12s;
-            border: 1.5px solid transparent
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            font-family: 'DM Mono', monospace;
+            transition: color .15s, background .15s;
+            user-select: none;
+            backdrop-filter: blur(10px);
+        }
+        #cf-toggle:active { cursor: grabbing; }
+        #cf-toggle:hover { color: var(--a); }
+        #cf-toggle svg { transition: transform .25s; }
+        #canvas-float.hidden #cf-toggle svg { transform: rotate(180deg); }
+        #canvas-float.hidden #cf-toggle {
+            border-radius: 7px;
+            border: 1px solid var(--border2);
         }
 
-        .cf:hover {
-            background: var(--surface);
-            color: var(--t2)
+        #cf-bar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255,255,255,0.96);
+            border: 1px solid var(--border2);
+            border-radius: 0 0 10px 10px;
+            padding: 5px 8px;
+            box-shadow: 0 4px 24px rgba(0,0,0,.12);
+            backdrop-filter: blur(12px);
+            transition: max-height .25s cubic-bezier(.4,0,.2,1), opacity .2s, padding .2s;
+            overflow: hidden;
+            max-height: 52px;
+            opacity: 1;
+        }
+        #canvas-float.hidden #cf-bar {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0;
+            pointer-events: none;
+            border-width: 0;
         }
 
-        .cf.on {
-            background: var(--abg);
-            color: var(--a);
-            border-color: rgba(74, 84, 232, .2)
+        /* canvas-tool buttons (RedCanvas style) */
+        .cf {
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
+            border: none;
+            background: transparent;
+            color: var(--t2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all .15s;
+            position: relative;
+            flex-shrink: 0;
         }
+        .cf:hover { background: var(--bg2); color: var(--t); }
+        .cf.on    { background: rgba(79,195,247,.12); color: var(--a); }
 
         .cf-sep {
             width: 1px;
-            height: 16px;
             background: var(--border);
-            margin: 0 3px;
-            flex-shrink: 0
+            margin: 4px 3px;
+            align-self: stretch;
+            flex-shrink: 0;
         }
 
         .zbtn {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-            background: var(--surface);
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: var(--bg2);
             border: 1px solid var(--border);
             cursor: pointer;
             display: grid;
             place-items: center;
             font-size: 13px;
             color: var(--t2);
-            transition: all .1s
+            transition: all .1s;
+            flex-shrink: 0;
         }
 
         .zbtn:hover {
@@ -2386,45 +2483,17 @@
         }
 
         /* ── ANIMATIONS ── */
-        @keyframes df {
-            0% {
-                stroke-dashoffset: 0
-            }
+        /* ── CONNECTION FLOW ANIMATIONS (RedCanvas style) ── */
+        @keyframes flow-fwd { to { stroke-dashoffset: -16; } }
+        @keyframes flow-bwd { to { stroke-dashoffset:  16; } }
 
-            100% {
-                stroke-dashoffset: -20
-            }
-        }
-
-        @keyframes dr {
-            0% {
-                stroke-dashoffset: 0
-            }
-
-            100% {
-                stroke-dashoffset: 20
-            }
-        }
-
-        .ca-f {
-            animation: df 1s linear infinite
-        }
-
-        .ca-r {
-            animation: dr 1s linear infinite
-        }
-
-        .ca-slow {
-            animation-duration: 2.4s
-        }
-
-        .ca-fast {
-            animation-duration: .45s
-        }
-
-        .ca-stop {
-            animation-play-state: paused
-        }
+        .ca-f     { stroke-dasharray: 6 6; animation: flow-fwd var(--ca-dur,0.8s) linear infinite; }
+        .ca-r     { stroke-dasharray: 6 6; animation: flow-bwd var(--ca-dur,0.8s) linear infinite; }
+        .ca-slow  { --ca-dur: 2s;    }
+        .ca-fast  { --ca-dur: 0.35s; }
+        .ca-vslow { --ca-dur: 4s;    }
+        .ca-vfast { --ca-dur: 0.18s; }
+        .ca-stop  { animation-play-state: paused; }
 
         /* ── LOADING ── */
         #loading-screen {
@@ -2820,6 +2889,8 @@
                 <div class="status-dot"></div><span id="status-text">Saved</span>
             </div>
             <div class="vdiv"></div>
+            <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()">📂 Open</button>
+            <input type="file" id="import-file" accept=".json,.codenodes" style="display:none" onchange="importMarkup(event)">
             <button class="btn btn-ghost" onclick="openModal('export-bg')">⬇ Export</button>
             <button class="btn btn-ghost" onclick="fitView()">⊡ Fit</button>
             <button class="btn btn-run" onclick="runCode()">
@@ -3189,23 +3260,29 @@
 
             <!-- Canvas float toolbar -->
             <div id="canvas-float">
-                <div class="cf on" id="cf-v" onclick="setTool('select',null)" data-tip="Select"><svg width="10"
-                        height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M5 3l14 9-7 1-3 6z" />
-                    </svg></div>
-                <div class="cf" id="cf-c" onclick="setTool('connect',null)" data-tip="Connect"
-                    style="font-size:12px;font-weight:700">⟶</div>
-                <div class="cf" id="cf-h" onclick="setTool('pan',null)" data-tip="Pan" style="font-size:13px">✋</div>
-                <div class="cf-sep"></div>
-                <div class="cf" onclick="undo()" data-tip="Undo">↩</div>
-                <div class="cf" onclick="redo()" data-tip="Redo">↪</div>
-                <div class="cf-sep"></div>
-                <div class="cf" onclick="deleteSelected()" style="color:var(--rd)" data-tip="Delete">🗑</div>
-                <div class="cf-sep"></div>
-                <div class="zbtn" onclick="doZoom(-1)">−</div>
-                <span class="zval" id="zoom-val">100%</span>
-                <div class="zbtn" onclick="doZoom(1)">+</div>
-                <div class="zbtn" onclick="fitView()" title="Fit">⊡</div>
+                <div id="cf-toggle" onclick="toggleFloatBar()" title="Hide/show toolbar">
+                    <svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,4 4,1 7,4"/></svg>
+                    Tools
+                </div>
+                <div id="cf-bar">
+                    <div class="cf on" id="cf-v" onclick="setTool('select',null)" data-tip="Select"><svg width="10"
+                            height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 3l14 9-7 1-3 6z" />
+                        </svg></div>
+                    <div class="cf" id="cf-c" onclick="setTool('connect',null)" data-tip="Connect"
+                        style="font-size:12px;font-weight:700">⟶</div>
+                    <div class="cf" id="cf-h" onclick="setTool('pan',null)" data-tip="Pan" style="font-size:13px">✋</div>
+                    <div class="cf-sep"></div>
+                    <div class="cf" onclick="undo()" data-tip="Undo">↩</div>
+                    <div class="cf" onclick="redo()" data-tip="Redo">↪</div>
+                    <div class="cf-sep"></div>
+                    <div class="cf" onclick="deleteSelected()" style="color:var(--rd)" data-tip="Delete">🗑</div>
+                    <div class="cf-sep"></div>
+                    <div class="zbtn" onclick="doZoom(-1)">−</div>
+                    <span class="zval" id="zoom-val">100%</span>
+                    <div class="zbtn" onclick="doZoom(1)">+</div>
+                    <div class="zbtn" onclick="fitView()" title="Fit">⊡</div>
+                </div>
             </div>
 
             <div id="stats-pill">
@@ -3468,6 +3545,7 @@
             <span class="sb-key">F</span><span>fit</span>
             <span class="sb-key">G</span><span>group</span>
             <span class="sb-key">Del</span><span>delete</span>
+            <span class="sb-key">Shift+Click</span><span>multi-select</span>
         </div>
     </div>
 
@@ -3479,37 +3557,22 @@
                 <div class="mclose" onclick="closeModal('export-bg')">✕</div>
             </div>
             <div class="mbody">
-                <div class="exp-row" onclick="exportJSON()">
+                <div class="exp-row" onclick="exportMarkup()">
                     <div class="exp-icon">📦</div>
                     <div>
-                        <div class="exp-name">JSON Data</div>
-                        <div class="exp-desc">Re-import or use in your app</div>
+                        <div class="exp-name">Markup (.json)</div>
+                        <div class="exp-desc">Structured nodes & connections to re-import</div>
                     </div>
-                    <div class="exp-badge" style="background:var(--surface2);color:var(--t3)">Dev</div>
+                    <div class="exp-badge" style="background:var(--surface2);color:var(--t3)">Data</div>
                 </div>
-                <div class="exp-row" onclick="exportMarkdown()">
-                    <div class="exp-icon">📝</div>
-                    <div>
-                        <div class="exp-name">Markdown</div>
-                        <div class="exp-desc">Structured notes with code blocks</div>
-                    </div>
-                    <div class="exp-badge" style="background:rgba(79,195,247,.1);color:var(--a)">MD</div>
-                </div>
-                <div class="exp-row" onclick="exportHTML()">
-                    <div class="exp-icon">🌐</div>
-                    <div>
-                        <div class="exp-name">HTML Snapshot</div>
-                        <div class="exp-desc">Standalone interactive viewer</div>
-                    </div>
-                    <div class="exp-badge" style="background:rgba(165,214,167,.1);color:var(--clr-code)">HTML</div>
-                </div>
-                <div class="exp-row" onclick="exportJPEG()">
+
+                <div class="exp-row" onclick="exportPNG()">
                     <div class="exp-icon">🖼️</div>
                     <div>
-                        <div class="exp-name">JPEG Canvas</div>
-                        <div class="exp-desc">Export current workspace as JPEG</div>
+                        <div class="exp-name">PNG Image</div>
+                        <div class="exp-desc">Full diagram — nodes &amp; connections only</div>
                     </div>
-                    <div class="exp-badge" style="background:rgba(244, 255, 199, .35);color:#a07c00">JPEG</div>
+                    <div class="exp-badge" style="background:rgba(79,195,247,.08);color:#0ea5e9">PNG</div>
                 </div>
             </div>
         </div>
@@ -3562,14 +3625,16 @@
         let tool = 'select';
         let globalConnType = 'bezier', globalDir = 'fwd', globalDash = 'flow', globalColor = '#4fc3f7', globalWidth = 2, globalSpeed = 'med';
         let animRunning = false;
-        let gridMode = 0; // 0=dots, 1=lines, 2=none
+        let gridMode = 1; // 0=dots, 1=lines, 2=none
         let undoStack = [], redoStack = [];
         let isPanning = false, panStartX = 0, panStartY = 0, panStartPX = 0, panStartPY = 0;
         let isDragging = false, dragNode = null, dragOffX = 0, dragOffY = 0;
         let isSelecting = false, selStartX = 0, selStartY = 0;
         let isConnecting = false, connStartNode = null, connStartEl = null;
         let currentBoardId = 'board-1';
-        let boards = {}; // { id: { name, nodes, connections } }
+        let boards = {}; // { id: { name, nodes, connections, clusters } }
+        let clusters = [], selCluster = null;
+        let klid = 1;
         let canvasTabOrder = [];
 
         // ── Node library definition ──
@@ -3596,6 +3661,7 @@
 
         // ── Colors for connection popup ──
         const CONN_COLORS = ['#4fc3f7', '#7c4dff', '#ff4081', '#00c853', '#2979ff', '#ffb74d', '#ef9a9a', '#6b7280'];
+        const CLUSTER_COLORS = ['#4fc3f7', '#7c4dff', '#0aaf6e', '#e8900a', '#d43080', '#dc2c2c', '#0988b0', '#8b5cf6'];
 
         // ═══════════════════════════════════════════════
         // INIT
@@ -3607,8 +3673,12 @@
             setupCanvasEvents();
             setupKeyboard();
             setupResizers();
-            addCanvasTab('Django Knowledge Map', 'board-1');
+            addCanvasTab('My Canvas', 'board-1');
             loadOrGenDemo();
+            // Apply default grid (lines)
+            const cvs = document.getElementById('canvas');
+            if (cvs) { cvs.classList.remove('grid-lines','grid-none'); cvs.classList.add('grid-lines'); }
+            const tb = document.getElementById('tb-grid'); if (tb) tb.classList.add('on');
             updateStats();
             setStatus('Ready');
         }
@@ -3616,9 +3686,45 @@
         function loadOrGenDemo() {
             const saved = localStorage.getItem('codenodes-board-1');
             if (saved) {
-                try { const d = JSON.parse(saved); nodes = d.nodes || []; connections = d.connections || []; rebuildDOM(); updateStats(); return; } catch (e) { }
+                try { const d = JSON.parse(saved); nodes = d.nodes || []; connections = d.connections || []; clusters = d.clusters || []; rebuildDOM(); updateStats(); return; } catch (e) { }
             }
-            genDjango();
+            genDefaultExample();
+        }
+
+        function genDefaultExample() {
+            nodes = []; connections = []; clusters = [];
+            document.getElementById('node-layer').innerHTML = '';
+            document.getElementById('svg-layer').innerHTML = '';
+            document.getElementById('cluster-layer').innerHTML = '';
+            nid = 1; cid = 1; klid = 1;
+
+            const root   = spawnNode(createNodeData('root',   'My Project',       340, 260));
+            const branch1 = spawnNode(createNodeData('branch', 'Planning',         680, 140));
+            const branch2 = spawnNode(createNodeData('branch', 'Development',      680, 300));
+            const branch3 = spawnNode(createNodeData('branch', 'Deployment',       680, 460));
+
+            createConnection(root.id, branch1.id);
+            createConnection(root.id, branch2.id);
+            createConnection(root.id, branch3.id);
+
+            const t1 = spawnNode(createNodeData('topic', 'Requirements', 1000, 80));
+            const t2 = spawnNode(createNodeData('topic', 'Timeline',     1000, 200));
+            createConnection(branch1.id, t1.id);
+            createConnection(branch1.id, t2.id);
+
+            const t3 = spawnNode(createNodeData('code',  'index.js',     1000, 280));
+            const t4 = spawnNode(createNodeData('cmd',   'npm install',  1000, 380));
+            createConnection(branch2.id, t3.id);
+            createConnection(branch2.id, t4.id);
+
+            const t5 = spawnNode(createNodeData('step',  'Build & Test', 1000, 440));
+            const t6 = spawnNode(createNodeData('step',  'Go Live',      1000, 540));
+            createConnection(branch3.id, t5.id);
+            createConnection(branch3.id, t6.id);
+
+            hideEmptyHint(); updateStats(); updateLayersList();
+            setTimeout(() => fitView(), 60);
+            saveToLS();
         }
 
         // ═══════════════════════════════════════════════
@@ -3711,6 +3817,7 @@
                 boards[currentBoardId] = boards[currentBoardId] || {};
                 boards[currentBoardId].nodes = JSON.parse(JSON.stringify(nodes));
                 boards[currentBoardId].connections = JSON.parse(JSON.stringify(connections));
+                boards[currentBoardId].clusters = JSON.parse(JSON.stringify(clusters));
             }
             // Activate tab
             document.querySelectorAll('.canvas-tab').forEach(t => t.classList.remove('active'));
@@ -3719,8 +3826,8 @@
             currentBoardId = boardId;
             // Load
             const b = boards[boardId];
-            if (b) { nodes = JSON.parse(JSON.stringify(b.nodes || [])); connections = JSON.parse(JSON.stringify(b.connections || [])); }
-            else { nodes = []; connections = []; }
+            if (b) { nodes = JSON.parse(JSON.stringify(b.nodes || [])); connections = JSON.parse(JSON.stringify(b.connections || [])); clusters = JSON.parse(JSON.stringify(b.clusters || [])); }
+            else { nodes = []; connections = []; clusters = []; }
             rebuildDOM();
             updateStats();
             fitView();
@@ -3908,10 +4015,12 @@
         }
 
         function rebuildDOM() {
+            document.getElementById('cluster-layer').innerHTML = '';
             document.getElementById('node-layer').innerHTML = '';
             document.getElementById('svg-layer').innerHTML = '';
             nid = Math.max(1, ...nodes.map(n => parseInt(n.id.replace('n', '')) + 1), 1);
             cid = Math.max(1, ...connections.map(c => parseInt(c.id.replace('c', '')) + 1), 1);
+            clusters.forEach(k => renderCluster(k));
             nodes.forEach(n => renderNode(n));
             connections.forEach(c => renderConn(c));
             updateEmptyHint();
@@ -3946,7 +4055,8 @@
         function addChildToSel() { if (selNodes.length) addChildTo(selNodes[0]); }
 
         function getNodePortCoords(node, nodeEl, side) {
-            const hzPadTop = 48; // from .fnode-hover-zone padding-top
+            const isCluster = nodeEl.classList.contains('cluster');
+            const hzPadTop = isCluster ? 0 : 48; // from .fnode-hover-zone padding-top
             const nW = nodeEl.offsetWidth || 210;
             const nH = nodeEl.offsetHeight || 80;
             const nodeX = node.x;
@@ -3996,109 +4106,141 @@
             return c;
         }
 
+        function getEntityById(id) {
+            return nodes.find(n => n.id === id) || clusters.find(k => k.id === id);
+        }
+        function getEntityEl(id) {
+            return clusters.find(k => k.id === id) ? document.getElementById(id) : document.getElementById(`node-${id}`);
+        }
         function renderConn(c) {
-            const fromNode = nodes.find(n => n.id === c.from);
-            const toNode = nodes.find(n => n.id === c.to);
+            const svg = document.getElementById('svg-layer');
+            if (!svg) return;
+            const existingId = 'cgrp-' + c.id;
+            const existing = document.getElementById(existingId);
+            if (existing) existing.remove();
+
+            const fromNode = getEntityById(c.from);
+            const toNode = getEntityById(c.to);
             if (!fromNode || !toNode) return;
 
-            const fe = document.getElementById(`node-${c.from}`);
-            const te = document.getElementById(`node-${c.to}`);
+            const fe = getEntityEl(c.from);
+            const te = getEntityEl(c.to);
             if (!fe || !te) return;
 
-            // Use node-body (not fnode) because fnode has hover-zone padding
-            const feb = fe.querySelector('.node-body') || fe;
-            const teb = te.querySelector('.node-body') || te;
-            const feW = feb.offsetWidth || 210;
-            const feH = feb.offsetHeight || 80; // fromNode height
-            const teW = teb.offsetWidth || 210; // toNode width
-            const teH = teb.offsetHeight || 80;
-            // The node-body top offset inside fnode is padding-top (48px from hover-zone)
-            const hzPadTop = 48;
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            g.id = existingId;
 
-            const fromSide = c.fromSide || (toNode.x > fromNode.x + feW ? 'r' : 'l');
-            const toSide = c.toSide || (fromNode.x > toNode.x + teW ? 'r' : 'l');
+            // Use node-body (not fnode) because fnode has hover-zone padding
+            const feb = fe.classList.contains('cluster') ? fe : fe.querySelector('.node-body') || fe;
+            const teb = te.classList.contains('cluster') ? te : te.querySelector('.node-body') || te;
+            const feW = feb.offsetWidth || (fe.classList.contains('cluster') ? fromNode.w : 210);
+            const feH = feb.offsetHeight || (fe.classList.contains('cluster') ? fromNode.h : 80);
+            const teW = teb.offsetWidth || (te.classList.contains('cluster') ? toNode.w : 210);
+            const teH = teb.offsetHeight || (te.classList.contains('cluster') ? toNode.h : 80);
+
+            // Auto-detect best ports if not specified
+            let fromSide = c.fromSide, toSide = c.toSide;
+            if (!fromSide || !toSide) {
+                const auto = autoSides(fromNode, feW, feH, toNode, teW, teH);
+                fromSide = fromSide || auto.fromSide;
+                toSide   = toSide   || auto.toSide;
+            }
 
             const fromPoint = getNodePortCoords(fromNode, feb, fromSide);
-            const toPoint = getNodePortCoords(toNode, teb, toSide);
+            const toPoint   = getNodePortCoords(toNode,   teb, toSide);
             const fx = fromPoint.x, fy = fromPoint.y;
-            const tx = toPoint.x, ty = toPoint.y;
+            const tx = toPoint.x,   ty = toPoint.y;
 
             let d = '';
             if (c.type === 'bezier') {
-                const hx = (tx - fx) / 2; let cp1x = fx, cp1y = fy, cp2x = tx, cp2y = ty;
-                if (fromSide === 't' || fromSide === 'b') { cp1y += (ty - fy) / 2; } else { cp1x += hx; }
-                if (toSide === 't' || toSide === 'b') { cp2y -= (ty - fy) / 2; } else { cp2x -= hx; }
+                const hx = (tx - fx) / 2;
+                let cp1x = fx, cp1y = fy, cp2x = tx, cp2y = ty;
+                const BEND = 80;
+                if      (fromSide === 'r') cp1x = fx + Math.max(BEND, Math.abs(hx));
+                else if (fromSide === 'l') cp1x = fx - Math.max(BEND, Math.abs(hx));
+                else if (fromSide === 'b') cp1y = fy + Math.max(BEND, Math.abs((ty - fy) / 2));
+                else                      cp1y = fy - Math.max(BEND, Math.abs((ty - fy) / 2));
+                if      (toSide === 'l')  cp2x = tx - Math.max(BEND, Math.abs(hx));
+                else if (toSide === 'r')  cp2x = tx + Math.max(BEND, Math.abs(hx));
+                else if (toSide === 't')  cp2y = ty - Math.max(BEND, Math.abs((ty - fy) / 2));
+                else                      cp2y = ty + Math.max(BEND, Math.abs((ty - fy) / 2));
                 d = `M ${fx} ${fy} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${tx} ${ty}`;
             } else if (c.type === 'step') {
-                const mx = (fx + tx) / 2, my = (fy + ty) / 2;
-                if (fromSide === 't' || fromSide === 'b') { d = `M ${fx} ${fy} L ${fx} ${my} L ${tx} ${my} L ${tx} ${ty}`; }
-                else { d = `M ${fx} ${fy} L ${mx} ${fy} L ${mx} ${ty} L ${tx} ${ty}`; }
+                d = buildOrthogonalPath(fx, fy, fromSide, tx, ty, toSide);
             } else {
                 d = `M ${fx} ${fy} L ${tx} ${ty}`;
             }
 
-            const dashArr = c.dash === 'flow' ? '8 6' : c.dash === 'dot' ? '2 6' : c.dash === 'dash' ? '10 6' : 'none';
+            // Path Style & Dash logic
+            const dashArr = c.dash === 'dot' ? '2 8' : c.dash === 'dash' ? '10 8' : 'none';
+            const isFlow = c.dash === 'flow';
             const w = c.width || globalWidth;
             const clr = c.color || globalColor;
-            let animClass = c.dash === 'flow' ? (animRunning ? (c.dir === 'rev' ? 'ca-r' : 'ca-f') : 'ca-stop') : '';
-            if (animClass && animClass !== 'ca-stop') {
-                if (c.speed === 'slow') animClass += ' ca-slow';
-                else if (c.speed === 'fast') animClass += ' ca-fast';
-                else if (c.speed === 'stop') animClass = 'ca-stop';
-            }
 
-            // Marker
-            const markId = `mk-${c.id}`;
-            let markerHTML = '';
-            if (c.dir === 'fwd' || c.dir === 'bi') {
-                markerHTML += `<marker id="${markId}-e" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="${clr}" opacity=".85"/></marker>`;
-            }
-            if (c.dir === 'rev' || c.dir === 'bi') {
-                markerHTML += `<marker id="${markId}-s" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto"><polygon points="6 0, 0 3, 6 6" fill="${clr}" opacity=".85"/></marker>`;
-            }
-
-            const svg = document.getElementById('svg-layer');
-            // Remove old
-            const old = document.getElementById(`conn-${c.id}`);
-            if (old) old.remove();
-            const oldDefs = svg.querySelector(`#defs-${c.id}`);
-            if (oldDefs) oldDefs.remove();
-
-            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-            g.id = `conn-${c.id}`;
-
-            if (markerHTML) {
+            const markId = `mk-${clr.replace('#', '')}`;
+            if (!document.getElementById(markId + '-e')) {
                 const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
-                defs.id = `defs-${c.id}`;
-                defs.innerHTML = markerHTML;
+                defs.innerHTML = `<marker id="${markId}-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L8,5 L0,9 z" fill="${clr}"/></marker>
+                                  <marker id="${markId}-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M10,1 L2,5 L10,9 z" fill="${clr}"/></marker>`;
                 svg.appendChild(defs);
             }
 
-            // Hit area
+            // Hit area (for selection)
             const hitPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             hitPath.setAttribute('d', d);
             hitPath.setAttribute('stroke', 'transparent');
-            hitPath.setAttribute('stroke-width', '12');
+            hitPath.setAttribute('stroke-width', '16');
             hitPath.setAttribute('fill', 'none');
             hitPath.style.cursor = 'pointer';
             hitPath.addEventListener('click', () => selectConnById(c.id));
+            g.appendChild(hitPath);
 
-            // Visual path
+            // Base visual path
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', d);
-            path.setAttribute('stroke', clr);
+            path.setAttribute('stroke', isFlow ? clr + '55' : clr); // dimmer base if flowing
             path.setAttribute('stroke-width', w);
             path.setAttribute('fill', 'none');
             path.setAttribute('stroke-linecap', 'round');
             path.setAttribute('stroke-linejoin', 'round');
-            if (dashArr !== 'none') path.setAttribute('stroke-dasharray', dashArr);
+            if (dashArr !== 'none' && !isFlow) path.setAttribute('stroke-dasharray', dashArr);
             if (c.dir === 'fwd' || c.dir === 'bi') path.setAttribute('marker-end', `url(#${markId}-e)`);
             if (c.dir === 'rev' || c.dir === 'bi') path.setAttribute('marker-start', `url(#${markId}-s)`);
-            if (animClass) path.classList.add(animClass);
             path.id = `path-${c.id}`;
-
-            g.appendChild(hitPath);
             g.appendChild(path);
+
+            // ── Flow animation overlay (RedCanvas style) ──
+            if (isFlow) {
+                // Dim base wire so animated dashes stand out
+                path.setAttribute('stroke', clr + '55');
+
+                const spd = c.speed;
+                const dur = spd === 'slow'  ? '2s'
+                          : spd === 'fast'  ? '0.35s'
+                          : spd === 'stop'  ? '0.8s'
+                          : '0.8s';
+
+                // flow-fwd/flow-bwd match the CSS keyframes from RedCanvasfix
+                const flowAnim = (c.dir === 'rev') ? 'flow-bwd' : 'flow-fwd';
+
+                const slug = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                slug.setAttribute('d', d);
+                // NO pathLength — dasharray values are real pixel units
+                slug.setAttribute('stroke', clr);
+                slug.setAttribute('stroke-width', (parseFloat(w) * 1.4).toString());
+                slug.setAttribute('fill', 'none');
+                slug.setAttribute('stroke-linecap', 'round');
+                slug.setAttribute('stroke-linejoin', 'round');
+                slug.setAttribute('stroke-dasharray', '6 6');
+                slug.style.animation = `${flowAnim} ${dur} linear infinite`;
+                slug.style.filter = `drop-shadow(0 0 2px ${clr}99)`;
+                slug.style.pointerEvents = 'none';
+                if (spd === 'stop') slug.style.animationPlayState = 'paused';
+
+                g.appendChild(slug);
+            }
+
+
 
             // Label
             if (c.label) {
@@ -4135,8 +4277,8 @@
 
         function showConnPopup(id) {
             const c = connections.find(x => x.id === id); if (!c) return;
-            const fromNode = nodes.find(n => n.id === c.from); if (!fromNode) return;
-            const fe = document.getElementById(`node-${c.from}`);
+            const fromNode = getEntityById(c.from); if (!fromNode) return;
+            const fe = getEntityEl(c.from);
             if (!fe) return;
             const popup = document.getElementById('conn-popup');
             const fx = fromNode.x + (fe.offsetWidth || 200) + panX;
@@ -4181,44 +4323,152 @@
         }
 
         // ═══════════════════════════════════════════════
+        // ORTHOGONAL PATH HELPERS
+        // ═══════════════════════════════════════════════
+
+        /** Pick the best from/to sides based on relative node positions */
+        function autoSides(fn, fW, fH, tn, tW, tH) {
+            // Centers (with hover-zone offset 48 for nodes)
+            const fcx = fn.x + fW / 2, fcy = fn.y + 48 + fH / 2;
+            const tcx = tn.x + tW / 2, tcy = tn.y + 48 + tH / 2;
+            const dx = tcx - fcx, dy = tcy - fcy;
+            let fromSide, toSide;
+            if (Math.abs(dx) >= Math.abs(dy)) {
+                fromSide = dx > 0 ? 'r' : 'l';
+                toSide   = dx > 0 ? 'l' : 'r';
+            } else {
+                fromSide = dy > 0 ? 'b' : 't';
+                toSide   = dy > 0 ? 't' : 'b';
+            }
+            return { fromSide, toSide };
+        }
+
+        /** Build a strict-orthogonal (all-90°) SVG path between two port points */
+        function buildOrthogonalPath(fx, fy, fromSide, tx, ty, toSide) {
+            const GAP = 24; // minimum elbow arm length
+            // Compute exit/entry direction vectors
+            const exitDirs  = { r:[1,0], l:[-1,0], b:[0,1], t:[0,-1] };
+            const [edx, edy] = exitDirs[fromSide] || [1, 0];
+            const [idx, idy] = (exitDirs[toSide]   ? exitDirs[toSide].map(v => -v) : [-1, 0]);
+
+            // Plain horizontal or vertical direct connection
+            if (fromSide === 'r' && toSide === 'l' && tx >= fx) {
+                const mx = (fx + tx) / 2;
+                return `M ${fx} ${fy} L ${mx} ${fy} L ${mx} ${ty} L ${tx} ${ty}`;
+            }
+            if (fromSide === 'l' && toSide === 'r' && tx <= fx) {
+                const mx = (fx + tx) / 2;
+                return `M ${fx} ${fy} L ${mx} ${fy} L ${mx} ${ty} L ${tx} ${ty}`;
+            }
+            if (fromSide === 'b' && toSide === 't' && ty >= fy) {
+                const my = (fy + ty) / 2;
+                return `M ${fx} ${fy} L ${fx} ${my} L ${tx} ${my} L ${tx} ${ty}`;
+            }
+            if (fromSide === 't' && toSide === 'b' && ty <= fy) {
+                const my = (fy + ty) / 2;
+                return `M ${fx} ${fy} L ${fx} ${my} L ${tx} ${my} L ${tx} ${ty}`;
+            }
+
+            // General case: 3-segment path with arms
+            // Exit arm from source
+            const arm = Math.max(GAP, Math.abs(tx - fx) * 0.35, Math.abs(ty - fy) * 0.35);
+            const ex = fx + edx * arm, ey = fy + edy * arm;
+            // Entry arm into target
+            const nx = tx + idx * arm, ny = ty + idy * arm;
+
+            // Connect ex,ey to nx,ny with one bend
+            if (Math.abs(ex - nx) < 1) {
+                // Already aligned horizontally, go straight
+                return `M ${fx} ${fy} L ${ex} ${ey} L ${nx} ${ny} L ${tx} ${ty}`;
+            } else if (Math.abs(ey - ny) < 1) {
+                return `M ${fx} ${fy} L ${ex} ${ey} L ${nx} ${ny} L ${tx} ${ty}`;
+            } else {
+                // Try corner via (ex, ny) or (nx, ey)
+                // Pick the one that is better aligned with exit directions
+                if ((fromSide === 'r' || fromSide === 'l')) {
+                    return `M ${fx} ${fy} L ${ex} ${ey} L ${ex} ${ny} L ${nx} ${ny} L ${tx} ${ty}`;
+                } else {
+                    return `M ${fx} ${fy} L ${ex} ${ey} L ${nx} ${ey} L ${nx} ${ny} L ${tx} ${ty}`;
+                }
+            }
+        }
+
+        // ═══════════════════════════════════════════════
         // WIRE DRAWING (connect tool)
         // ═══════════════════════════════════════════════
         let wireEl = null;
 
         function startConn(e, nodeId) {
-            if (tool !== 'connect') return;
+            // Allow starting connection in any mode when clicking a port
+            if (tool !== 'connect' && !e.target.classList.contains('port')) return;
             e.stopPropagation(); e.preventDefault();
+            // Switch to connect mode temporarily if not already
+            const prevTool = tool;
+            if (tool !== 'connect') setTool('connect', null);
             isConnecting = true; connStartNode = nodeId;
             e.target.classList.add('active');
             connStartSide = e.target.dataset.side;
             connStartEl = e.target;
             // Preview line
             wireEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            wireEl.setAttribute('stroke', '#4fc3f7'); wireEl.setAttribute('stroke-width', '2');
-            wireEl.setAttribute('fill', 'none'); wireEl.setAttribute('stroke-dasharray', '6 4');
-            wireEl.setAttribute('stroke-linecap', 'round'); wireEl.setAttribute('pointer-events', 'none');
+            wireEl.setAttribute('stroke', globalColor);
+            wireEl.setAttribute('stroke-width', '2');
+            wireEl.setAttribute('fill', 'none');
+            wireEl.setAttribute('stroke-dasharray', '8 5');
+            wireEl.setAttribute('stroke-linecap', 'round');
+            wireEl.setAttribute('pointer-events', 'none');
+            wireEl.style.filter = `drop-shadow(0 0 4px ${globalColor}88)`;
             document.getElementById('svg-layer').appendChild(wireEl);
+            // Store prevTool so we can restore after connecting
+            wireEl._prevTool = prevTool;
         }
 
         function updateWirePreview(e) {
             if (!isConnecting || !wireEl || !connStartNode) return;
             const fromNode = nodes.find(n => n.id === connStartNode); if (!fromNode) return;
             const cvs = document.getElementById('canvas').getBoundingClientRect();
-            const mx = (e.clientX - cvs.left) / zoom - panX, my = (e.clientY - cvs.top) / zoom - panY;
+            const mx = (e.clientX - cvs.left) / zoom - panX;
+            const my = (e.clientY - cvs.top)  / zoom - panY;
             const fe = document.getElementById(`node-${connStartNode}`);
-            const feb = fe.querySelector('.node-body') || fe;
+            const feb = fe ? (fe.querySelector('.node-body') || fe) : fe;
             const fromPoint = getNodePortCoords(fromNode, feb, connStartSide);
             const fx = fromPoint.x, fy = fromPoint.y;
-            wireEl.setAttribute('d', `M ${fx} ${fy} L ${mx} ${my}`);
+
+            // Snap preview to nearest port hover
+            const target = document.elementFromPoint(e.clientX, e.clientY);
+            if (target && target.classList.contains('port') && target.dataset.node !== connStartNode) {
+                const toNodeId = target.dataset.node;
+                const toNode = getEntityById(toNodeId);
+                const te = getEntityEl(toNodeId);
+                const teb = te ? (te.querySelector('.node-body') || te) : te;
+                if (toNode && teb) {
+                    const tp = getNodePortCoords(toNode, teb, target.dataset.side);
+                    const pathD = globalConnType === 'step'
+                        ? buildOrthogonalPath(fx, fy, connStartSide, tp.x, tp.y, target.dataset.side)
+                        : `M ${fx} ${fy} L ${tp.x} ${tp.y}`;
+                    wireEl.setAttribute('d', pathD);
+                    wireEl.setAttribute('stroke', '#00e0a0');
+                    wireEl.setAttribute('stroke-dasharray', '5 3');
+                    return;
+                }
+            }
+            wireEl.setAttribute('stroke', globalColor);
+            wireEl.setAttribute('stroke-dasharray', '8 5');
+            // Orthogonal preview for step type
+            const pathD = globalConnType === 'step'
+                ? buildOrthogonalPath(fx, fy, connStartSide, mx, my, 'l')
+                : `M ${fx} ${fy} L ${mx} ${my}`;
+            wireEl.setAttribute('d', pathD);
         }
 
         function endConn(e) {
             if (!isConnecting) return;
+            const prevTool = wireEl ? wireEl._prevTool : null;
             if (wireEl) { wireEl.remove(); wireEl = null; }
             if (connStartEl) connStartEl.classList.remove('active');
             const target = document.elementFromPoint(e.clientX, e.clientY);
             if (target && target.classList.contains('port')) {
-                const toId = target.dataset.node;
+                const toId   = target.dataset.node;
                 const toSide = target.dataset.side;
                 if (toId && toId !== connStartNode) {
                     pushUndo();
@@ -4226,6 +4476,8 @@
                 }
             }
             isConnecting = false; connStartNode = null; connStartEl = null; connStartSide = null;
+            // Restore previous tool if we auto-switched
+            if (prevTool && prevTool !== 'connect') setTool(prevTool, null);
         }
 
         // ═══════════════════════════════════════════════
@@ -4242,6 +4494,21 @@
             const el = e.currentTarget;
             const id = el.id.replace('node-', '');
             const node = nodes.find(x => x.id === id);
+
+            // Shift+Click: toggle selection in ANY mode
+            if (e.shiftKey) {
+                e.stopPropagation();
+                if (selNodes.includes(id)) {
+                    selNodes = selNodes.filter(x => x !== id);
+                    el.classList.remove('sel');
+                } else {
+                    selNodes.push(id);
+                    el.classList.add('sel');
+                }
+                updateRPanel();
+                return;
+            }
+
             if (node && node.type === 'link' && node.link && tool !== 'select') {
                 const href = node.link.startsWith('http') ? node.link : 'https://' + node.link;
                 window.open(href, '_blank');
@@ -4251,12 +4518,46 @@
 
             if (tool === 'select') {
                 e.stopPropagation();
-                if (!selNodes.includes(id)) selectNode(id, !e.shiftKey);
+                if (!selNodes.includes(id)) selectNode(id, true);
                 isDragging = true; dragNode = id;
                 const cvs = document.getElementById('canvas').getBoundingClientRect();
                 const n = nodes.find(x => x.id === id);
                 dragOffX = (e.clientX - cvs.left - panX) / zoom - n.x;
                 dragOffY = (e.clientY - cvs.top - panY) / zoom - n.y;
+            } else if (tool === 'connect') {
+                // In connect mode, clicking node body starts connection from nearest auto side
+                e.stopPropagation();
+                const feb = el.querySelector('.node-body') || el;
+                const n = nodes.find(x => x.id === id); if (!n) return;
+                const cvs = document.getElementById('canvas').getBoundingClientRect();
+                const mx = (e.clientX - cvs.left) / zoom - panX;
+                const my = (e.clientY - cvs.top)  / zoom - panY;
+                // Find closest port to click point
+                const fW = feb.offsetWidth || 210, fH = feb.offsetHeight || 80;
+                const pts = {
+                    r: { x: n.x + fW,     y: n.y + 48 + fH / 2 },
+                    l: { x: n.x,          y: n.y + 48 + fH / 2 },
+                    t: { x: n.x + fW / 2, y: n.y + 48 },
+                    b: { x: n.x + fW / 2, y: n.y + 48 + fH }
+                };
+                let bestSide = 'r', bestDist = Infinity;
+                for (const [side, pt] of Object.entries(pts)) {
+                    const dist = Math.hypot(pt.x - mx, pt.y - my);
+                    if (dist < bestDist) { bestDist = dist; bestSide = side; }
+                }
+                // Synthesize a fake port element for startConn
+                const fakePort = el.querySelector(`.port-${bestSide}`);
+                if (fakePort) {
+                    isConnecting = true; connStartNode = id;
+                    connStartSide = bestSide; connStartEl = fakePort;
+                    fakePort.classList.add('active');
+                    wireEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    wireEl.setAttribute('stroke', globalColor); wireEl.setAttribute('stroke-width', '2');
+                    wireEl.setAttribute('fill', 'none'); wireEl.setAttribute('stroke-dasharray', '8 5');
+                    wireEl.setAttribute('stroke-linecap', 'round'); wireEl.setAttribute('pointer-events', 'none');
+                    wireEl.style.filter = `drop-shadow(0 0 4px ${globalColor}88)`;
+                    document.getElementById('svg-layer').appendChild(wireEl);
+                }
             }
         }
 
@@ -4264,6 +4565,8 @@
             if (clearOthers) {
                 selNodes = [];
                 document.querySelectorAll('.fnode').forEach(el => el.classList.remove('sel'));
+                selCluster = null;
+                document.querySelectorAll('.cluster.sel').forEach(el => el.classList.remove('sel'));
                 selConn = null;
                 hideConnPopup();
                 document.querySelectorAll(`[id^="path-"]`).forEach(el => el.style.filter = '');
@@ -4274,20 +4577,160 @@
             updateRPanel();
         }
 
-        function deselectAll() { selNodes = []; selConn = null; document.querySelectorAll('.fnode').forEach(el => el.classList.remove('sel')); document.querySelectorAll(`[id^="path-"]`).forEach(el => el.style.filter = ''); hideConnPopup(); updateRPanel(); }
+        function deselectAll() { selNodes = []; selConn = null; selCluster = null; document.querySelectorAll('.fnode').forEach(el => el.classList.remove('sel')); document.querySelectorAll('.cluster.sel').forEach(el => el.classList.remove('sel')); document.querySelectorAll(`[id^="path-"]`).forEach(el => el.style.filter = ''); hideConnPopup(); updateRPanel(); }
 
         function onNodeCtx(e) { e.preventDefault(); const el = e.currentTarget; selectNode(el.id.replace('node-', ''), true); showCtx(e.clientX, e.clientY); }
 
         function deleteNodeById(id) {
             pushUndo();
             nodes = nodes.filter(n => n.id !== id);
-            connections = connections.filter(c => { const remove = c.from === id || c.to === id; if (remove) { const g = document.getElementById(`conn-${c.id}`); if (g) g.remove(); const d = document.getElementById(`defs-${c.id}`); if (d) d.remove(); } return !remove; });
+            connections = connections.filter(c => { const remove = c.from === id || c.to === id; if (remove) { const g = document.getElementById(`cgrp-${c.id}`); if (g) g.remove(); } return !remove; });
             const el = document.getElementById(`node-${id}`); if (el) el.remove();
             selNodes = selNodes.filter(x => x !== id);
             updateEmptyHint(); updateStats(); updateLayersList(); saveTempState(); updateRPanel();
         }
 
-        function deleteSelected() { [...selNodes].forEach(id => deleteNodeById(id)); if (selConn) deleteSelConn(); }
+        function deleteSelected() { if (selCluster) { deleteClusterById(selCluster); return; } [...selNodes].forEach(id => deleteNodeById(id)); if (selConn) deleteSelConn(); }
+
+        function selectCluster(id, clearOthers = true) {
+            if (clearOthers) {
+                selNodes = [];
+                document.querySelectorAll('.fnode').forEach(el => el.classList.remove('sel'));
+                document.querySelectorAll('.cluster.sel').forEach(el => el.classList.remove('sel'));
+                selConn = null;
+                hideConnPopup();
+                document.querySelectorAll(`[id^="path-"]`).forEach(el => el.style.filter = '');
+            }
+            selCluster = id;
+            const el = document.getElementById(id);
+            if (el) el.classList.add('sel');
+            updateRPanel();
+        }
+
+        function deleteClusterById(id) {
+            const kl = clusters.find(x => x.id === id); if (!kl) return;
+            pushUndo();
+            clusters = clusters.filter(x => x.id !== id);
+            const el = document.getElementById(id); if (el) el.remove();
+            if (selCluster === id) selCluster = null;
+            updateEmptyHint(); updateStats(); updateLayersList(); saveTempState(); updateRPanel();
+        }
+
+        function getMembers(kl) {
+            return nodes.filter(n => {
+                const el = document.getElementById(`node-${n.id}`);
+                if (!el) return false;
+                const w = el.offsetWidth || 210, h = el.offsetHeight || 80;
+                const cx = n.x + w / 2, cy = n.y + 48 + h / 2;
+                return cx >= kl.x && cx <= kl.x + kl.w && cy >= kl.y && cy <= kl.y + kl.h;
+            });
+        }
+
+        function fitClusterToNodes(kl) {
+            const members = getMembers(kl); if (!members.length) return;
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            members.forEach(n => {
+                const el = document.getElementById(`node-${n.id}`);
+                const w = el ? el.offsetWidth : 210;
+                const h = el ? el.offsetHeight : 80;
+                minX = Math.min(minX, n.x);
+                minY = Math.min(minY, n.y);
+                maxX = Math.max(maxX, n.x + w);
+                maxY = Math.max(maxY, n.y + h);
+            });
+            kl.x = minX - 20;
+            kl.y = minY - 20;
+            kl.w = maxX - minX + 40;
+            kl.h = maxY - minY + 40;
+            const el = document.getElementById(kl.id);
+            if (el) {
+                el.style.left = kl.x + 'px';
+                el.style.top = kl.y + 'px';
+                el.style.width = kl.w + 'px';
+                el.style.height = kl.h + 'px';
+            }
+        }
+
+        function renderCluster(kl) {
+            const el = document.createElement('div'); el.className = 'cluster'; el.id = kl.id;
+            el.style.left = kl.x + 'px'; el.style.top = kl.y + 'px'; el.style.width = kl.w + 'px'; el.style.height = kl.h + 'px'; 
+            el.style.borderColor = kl.color + '55';
+            el.style.backgroundColor = kl.color + '33'; // 0.2 opacity (hex 33 = 51 = 20%)
+            el.innerHTML = `<div class="cl-lbl" style="color:${kl.color};border-color:${kl.color}44;background:transparent;backdrop-filter:none">${escHtml(kl.label)}</div>
+                <div class="cl-del" onclick="event.stopPropagation();deleteClusterById('${kl.id}')" title="Delete cluster">✕</div>
+                <div class="cl-resize"></div>
+                <div class="port pl" data-node="${kl.id}" data-side="l" style="top:50%;transform:translateY(-50%)"></div>
+                <div class="port pr" data-node="${kl.id}" data-side="r" style="top:50%;transform:translateY(-50%)"></div>
+                <div class="port pt" data-node="${kl.id}" data-side="t" style="left:50%;transform:translateX(-50%)"></div>
+                <div class="port pb" data-node="${kl.id}" data-side="b" style="left:50%;transform:translateX(-50%)"></div>`;
+            el.querySelector('.cl-resize').addEventListener('mousedown', onClResizeMD);
+            el.addEventListener('mousedown', onClMD);
+            el.addEventListener('click', e => { if (e.target === el) selectCluster(kl.id); });
+            el.addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation(); selectCluster(kl.id); showCtx(e.clientX, e.clientY); });
+            document.getElementById('cluster-layer').appendChild(el);
+        }
+
+        function onClMD(e) {
+            if (e.target.classList.contains('cl-del') || e.target.classList.contains('port') || e.target.classList.contains('cl-resize')) return;
+            e.stopPropagation();
+            const el = e.currentTarget; const kl = clusters.find(x => x.id === el.id); if (!kl) return;
+            selectCluster(kl.id);
+            const members = getMembers(kl).map(n => ({ node: n, dx: n.x - kl.x, dy: n.y - kl.y }));
+            let sx = kl.x, sy = kl.y, msx = e.clientX, msy = e.clientY;
+            const onM = me => {
+                const dd = (me.clientX - msx) / zoom, ddy = (me.clientY - msy) / zoom;
+                kl.x = sx + dd; kl.y = sy + ddy;
+                el.style.left = kl.x + 'px'; el.style.top = kl.y + 'px';
+                members.forEach(({ node, dx, dy }) => {
+                    node.x = kl.x + dx;
+                    node.y = kl.y + dy;
+                    const nel = document.getElementById(`node-${node.id}`);
+                    if (nel) { nel.style.left = node.x + 'px'; nel.style.top = node.y + 'px'; }
+                });
+                redrawAllConns();
+            };
+            const onU = () => { saveTempState(); document.removeEventListener('mousemove', onM); document.removeEventListener('mouseup', onU); };
+            document.addEventListener('mousemove', onM);
+            document.addEventListener('mouseup', onU);
+        }
+
+        function onClResizeMD(e) {
+            e.stopPropagation();
+            const el = e.currentTarget.closest('.cluster');
+            const kl = clusters.find(x => x.id === el.id); if (!kl) return;
+            selectCluster(kl.id);
+            let startW = kl.w, startH = kl.h;
+            let msx = e.clientX, msy = e.clientY;
+            const onM = me => {
+                const dw = (me.clientX - msx) / zoom;
+                const dh = (me.clientY - msy) / zoom;
+                kl.w = Math.max(120, startW + dw);
+                kl.h = Math.max(80, startH + dh);
+                el.style.width = kl.w + 'px';
+                el.style.height = kl.h + 'px';
+            };
+            const onU = () => { saveTempState(); document.removeEventListener('mousemove', onM); document.removeEventListener('mouseup', onU); };
+            document.addEventListener('mousemove', onM);
+            document.addEventListener('mouseup', onU);
+        }
+
+        function toggleCluster(id) {
+            const kl = clusters.find(x => x.id === id); const el = document.getElementById(id); if (!kl || !el) return;
+            kl.collapsed = !kl.collapsed;
+            if (kl.collapsed) {
+                getMembers(kl).forEach(n => { const nel = document.getElementById(`node-${n.id}`); if (nel) nel.style.display = 'none'; });
+                el.style.height = '38px';
+                el.querySelector('.cl-col').textContent = '+';
+                const rz = el.querySelector('.cl-resize'); if (rz) rz.style.display = 'none';
+            } else {
+                getMembers(kl).forEach(n => { const nel = document.getElementById(`node-${n.id}`); if (nel) nel.style.display = ''; });
+                el.style.width = kl.w + 'px'; 
+                el.style.height = kl.h + 'px';
+                el.querySelector('.cl-col').textContent = '−';
+                const rz = el.querySelector('.cl-resize'); if (rz) rz.style.display = 'block';
+            }
+            redrawAllConns();
+        }
 
         function duplicateNodeById(id) {
             const n = nodes.find(x => x.id === id); if (!n) return;
@@ -4662,12 +5105,13 @@
         }
 
         function fitView() {
-            if (!nodes.length) { zoom = 1; panX = 0; panY = 0; applyTransform(); return; }
+            if (!nodes.length && !clusters.length) { zoom = 1; panX = 0; panY = 0; applyTransform(); return; }
             const cvs = document.getElementById('canvas');
             const cw = cvs.offsetWidth, ch = cvs.offsetHeight;
-            const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+            const xs = [...nodes.map(n => n.x), ...clusters.map(k => k.x)];
+            const ys = [...nodes.map(n => n.y), ...clusters.map(k => k.y)];
             const minX = Math.min(...xs) - 40, minY = Math.min(...ys) - 40;
-            const maxX = Math.max(...xs) + 240, maxY = Math.max(...ys) + 100;
+            const maxX = Math.max(...xs, ...clusters.map(k => k.x + k.w)) + 40, maxY = Math.max(...ys, ...clusters.map(k => k.y + k.h)) + 40;
             const bw = maxX - minX, bh = maxY - minY;
             zoom = Math.min(3, Math.max(.15, Math.min(cw / bw, ch / bh) * .85));
             panX = (cw - bw * zoom) / 2 - minX * zoom; panY = (ch - bh * zoom) / 2 - minY * zoom;
@@ -4882,20 +5326,28 @@
             panY = cvs.offsetHeight / 2 - n.y * zoom - 30 * zoom;
             applyTransform();
         }
+        function fitToCluster(id) {
+            const k = clusters.find(x => x.id === id); if (!k) return;
+            const cvs = document.getElementById('canvas');
+            panX = cvs.offsetWidth / 2 - (k.x + k.w / 2) * zoom;
+            panY = cvs.offsetHeight / 2 - (k.y + k.h / 2) * zoom;
+            applyTransform();
+        }
 
         // ═══════════════════════════════════════════════
         // LAYERS LIST
         // ═══════════════════════════════════════════════
         function updateLayersList() {
             const container = document.getElementById('layers-list'); if (!container) return;
-            if (!nodes.length) { container.innerHTML = '<div class="rp-empty" style="padding:16px">No nodes</div>'; return; }
-            container.innerHTML = [...nodes].reverse().map(n => {
-                const def = NODE_DEFS.find(x => x.type === n.type) || NODE_DEFS[0];
-                const isOn = selNodes.includes(n.id);
-                return `<div class="layer-item${isOn ? ' on' : ''}" onclick="selectNode('${n.id}',true);fitToNode('${n.id}')">
-      <div class="layer-dot" style="background:${n.color || def.color}"></div>
-      <div class="layer-name">${escHtml(n.label)}</div>
-      <div class="layer-type">${n.type}</div>
+            if (!nodes.length && !clusters.length) { container.innerHTML = '<div class="rp-empty" style="padding:16px">No nodes</div>'; return; }
+            const items = [...clusters.map(k => ({ id: k.id, label: k.label, color: k.color, type: 'cluster', cluster: true })), ...nodes.map(n => ({ id: n.id, label: n.label, color: n.color, type: n.type, cluster: false }))];
+            container.innerHTML = items.reverse().map(item => {
+                const isOn = item.cluster ? selCluster === item.id : selNodes.includes(item.id);
+                const click = item.cluster ? `selectCluster('${item.id}');fitToCluster('${item.id}')` : `selectNode('${item.id}',true);fitToNode('${item.id}')`;
+                return `<div class="layer-item${isOn ? ' on' : ''}" onclick="${click}">
+      <div class="layer-dot" style="background:${item.color || '#8b5cf6'}"></div>
+      <div class="layer-name">${escHtml(item.label)}</div>
+      <div class="layer-type">${item.cluster ? 'cluster' : item.type}</div>
     </div>`;
             }).join('');
         }
@@ -4904,22 +5356,22 @@
         // UNDO / REDO
         // ═══════════════════════════════════════════════
         function pushUndo() {
-            undoStack.push({ nodes: JSON.parse(JSON.stringify(nodes)), connections: JSON.parse(JSON.stringify(connections)) });
+            undoStack.push({ nodes: JSON.parse(JSON.stringify(nodes)), connections: JSON.parse(JSON.stringify(connections)), clusters: JSON.parse(JSON.stringify(clusters)) });
             if (undoStack.length > 50) undoStack.shift();
             redoStack = [];
         }
         function undo() {
             if (!undoStack.length) return;
-            redoStack.push({ nodes: JSON.parse(JSON.stringify(nodes)), connections: JSON.parse(JSON.stringify(connections)) });
-            const s = undoStack.pop(); nodes = s.nodes; connections = s.connections;
-            selNodes = []; selConn = null;
+            redoStack.push({ nodes: JSON.parse(JSON.stringify(nodes)), connections: JSON.parse(JSON.stringify(connections)), clusters: JSON.parse(JSON.stringify(clusters)) });
+            const s = undoStack.pop(); nodes = s.nodes; connections = s.connections; clusters = s.clusters || [];
+            selNodes = []; selConn = null; selCluster = null;
             rebuildDOM(); updateStats();
         }
         function redo() {
             if (!redoStack.length) return;
-            undoStack.push({ nodes: JSON.parse(JSON.stringify(nodes)), connections: JSON.parse(JSON.stringify(connections)) });
-            const s = redoStack.pop(); nodes = s.nodes; connections = s.connections;
-            selNodes = []; selConn = null;
+            undoStack.push({ nodes: JSON.parse(JSON.stringify(nodes)), connections: JSON.parse(JSON.stringify(connections)), clusters: JSON.parse(JSON.stringify(clusters)) });
+            const s = redoStack.pop(); nodes = s.nodes; connections = s.connections; clusters = s.clusters || [];
+            selNodes = []; selConn = null; selCluster = null;
             rebuildDOM(); updateStats();
         }
 
@@ -4952,6 +5404,51 @@
         // ═══════════════════════════════════════════════
         // GRID / MISC CANVAS TOOLS
         // ═══════════════════════════════════════════════
+        function toggleFloatBar() {
+            const bar = document.getElementById('canvas-float');
+            const wasHidden = bar.classList.contains('hidden');
+            bar.classList.toggle('hidden');
+            // Don't count a tiny drag as a toggle
+        }
+
+        (function initFloatBar() {
+            // Position it after DOM is ready
+            window.addEventListener('load', () => {
+                const bar = document.getElementById('canvas-float');
+                const ws  = document.getElementById('workspace');
+                if (!bar || !ws) return;
+                const wsRect = ws.getBoundingClientRect();
+                // Default: horizontally centred, near bottom
+                bar.style.left = (wsRect.width / 2 - bar.offsetWidth / 2) + 'px';
+                bar.style.top  = (wsRect.height - 90) + 'px';
+
+                let dragging = false, startX, startY, startL, startT, drag = false;
+                const toggle = document.getElementById('cf-toggle');
+
+                toggle.addEventListener('mousedown', e => {
+                    dragging = true; drag = false;
+                    startX = e.clientX; startY = e.clientY;
+                    const rect = bar.getBoundingClientRect();
+                    const pRect = bar.offsetParent?.getBoundingClientRect() || {left:0, top:0};
+                    startL = rect.left - pRect.left;
+                    startT = rect.top  - pRect.top;
+                    e.preventDefault();
+                });
+                document.addEventListener('mousemove', e => {
+                    if (!dragging) return;
+                    const dx = e.clientX - startX, dy = e.clientY - startY;
+                    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag = true;
+                    if (!drag) return;
+                    bar.style.left = (startL + dx) + 'px';
+                    bar.style.top  = (startT + dy) + 'px';
+                });
+                document.addEventListener('mouseup', e => {
+                    if (dragging && !drag) toggleFloatBar();
+                    dragging = false;
+                });
+            });
+        })();
+
         function toggleGrid() {
             gridMode = (gridMode + 1) % 3;
             const cvs = document.getElementById('canvas');
@@ -5211,15 +5708,16 @@
         // MISC UI
         // ═══════════════════════════════════════════════
         function updateStats() {
-            const nc = nodes.length, cc = connections.length;
+            const nc = nodes.length, cc = connections.length, gc = clusters.length;
             document.getElementById('stat-nodes').textContent = nc;
             document.getElementById('stat-conns').textContent = cc;
+            document.getElementById('stat-clusters').textContent = gc;
             const ncb = document.getElementById('nc-badge'); if (ncb) ncb.textContent = nc;
             document.getElementById('sb-nc')?.textContent; // compat
             // Update tab count
             if (currentBoardId) { const tc = document.getElementById(`tc-${currentBoardId}`); if (tc) tc.textContent = nc; }
             const hint = document.getElementById('empty-hint');
-            if (hint) hint.style.display = nc ? 'none' : 'grid';
+            if (hint) hint.style.display = nc || gc ? 'none' : 'grid';
         }
         function hideEmptyHint() { document.getElementById('empty-hint').style.display = 'none'; }
         function updateEmptyHint() { document.getElementById('empty-hint').style.display = nodes.length ? 'none' : 'grid'; }
@@ -5254,7 +5752,7 @@
         // SAVE / LOAD
         // ═══════════════════════════════════════════════
         function saveToLS() {
-            boards[currentBoardId] = { name: document.getElementById('doc-name').value || 'Board', nodes: JSON.parse(JSON.stringify(nodes)), connections: JSON.parse(JSON.stringify(connections)) };
+            boards[currentBoardId] = { name: document.getElementById('doc-name').value || 'Board', nodes: JSON.parse(JSON.stringify(nodes)), connections: JSON.parse(JSON.stringify(connections)), clusters: JSON.parse(JSON.stringify(clusters)) };
             localStorage.setItem(`codenodes-${currentBoardId}`, JSON.stringify(boards[currentBoardId]));
             setStatus('Saved ✓');
             document.getElementById('sb-saved').textContent = 'saved just now';
@@ -5271,120 +5769,123 @@
         // ═══════════════════════════════════════════════
         // EXPORT
         // ═══════════════════════════════════════════════
-        function exportJSON() {
-            const data = JSON.stringify({ name: document.getElementById('doc-name').value, nodes, connections }, null, 2);
-            download('codenodes-export.json', 'data:application/json;charset=utf-8,' + encodeURIComponent(data));
+        function exportMarkup() {
+            const data = JSON.stringify({ name: document.getElementById('doc-name').value, nodes, connections, clusters }, null, 2);
+            download('codenodes-markup.json', 'data:application/json;charset=utf-8,' + encodeURIComponent(data));
             closeModal('export-bg');
-        }
-        function exportMarkdown() {
-            let md = `# ${document.getElementById('doc-name').value}\n\n`;
-            nodes.forEach(n => {
-                const depth = { 'root': 1, 'branch': 2, 'topic': 3, 'step': 4, 'code': 5, 'cmd': 5 }[n.type] || 3;
-                md += '#'.repeat(depth) + ' ' + n.label + '\n';
-                if (n.content) md += '\n' + n.content + '\n';
-                if (n.commands) md += '\n```bash\n' + n.commands + '\n```\n';
-                if (n.code) md += '\n```\n' + n.code + '\n```\n';
-                md += '\n';
-            });
-            download('codenodes.md', 'data:text/markdown;charset=utf-8,' + encodeURIComponent(md));
-            closeModal('export-bg');
-        }
-        function exportHTML() { alert('HTML export — paste this file into a viewer (coming soon)'); closeModal('export-bg'); }
-        function exportJPEG() {
-            // Try to export the visible canvas as JPEG
-            const canvas = document.getElementById('canvas');
-            let exported = false;
-            if (canvas) {
-                // Use the display size for export, but do NOT modify the original canvas
-                let width = canvas.width;
-                let height = canvas.height;
-                let rect = { width: 0, height: 0 };
-                if (canvas.getBoundingClientRect) {
-                    rect = canvas.getBoundingClientRect();
-                }
-                // Prefer display size if available
-                if (rect.width && rect.height) {
-                    width = Math.round(rect.width);
-                    height = Math.round(rect.height);
-                }
-                if (width && height) {
-                    // Create a temporary canvas to ensure white background
-                    const exportCanvas = document.createElement('canvas');
-                    exportCanvas.width = width;
-                    exportCanvas.height = height;
-                    const ctx = exportCanvas.getContext('2d');
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, width, height);
-                    let jpeg = null;
-                    let jpegSuccess = false;
-                    try {
-                        ctx.drawImage(canvas, 0, 0, width, height);
-                        jpeg = exportCanvas.toDataURL('image/jpeg', 0.92);
-                        jpegSuccess = true;
-                    } catch (e) {
-                        jpegSuccess = false;
-                    }
-                    if (jpegSuccess && jpeg) {
-                        download('codenodes-export.jpeg', jpeg);
-                        closeModal('export-bg');
-                        exported = true;
-                        return;
-                    }
-                }
-            }
-            if (!exported) {
-                // If JPEG export failed, try SVG export as fallback
-                const svgLayer = document.getElementById('svg-layer');
-                if (svgLayer && svgLayer.outerHTML && svgLayer.outerHTML.includes('<svg')) {
-                    let svgContent = svgLayer.outerHTML;
-                    // Add XML declaration and SVG namespace if missing
-                    if (!svgContent.startsWith('<?xml')) {
-                        svgContent = '<?xml version="1.0" encoding="UTF-8"?>\n' + svgContent;
-                    }
-                    if (!svgContent.includes('xmlns="http://www.w3.org/2000/svg"')) {
-                        svgContent = svgContent.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-                    }
-                    const svgBlob = new Blob([svgContent], { type: 'image/svg+xml' });
-                    const svgUrl = URL.createObjectURL(svgBlob);
-                    download('codenodes-export.svg', svgUrl);
-                    setTimeout(() => URL.revokeObjectURL(svgUrl), 1000);
-                    closeModal('export-bg');
-                    exported = true;
-                    return;
-                }
-            }
-            if (!exported) {
-                // Fallback: export DOM as image using html2canvas
-                exportDOMasImage();
-            }
         }
 
-        // Export the visible DOM (node-layer + svg-layer) as an image using html2canvas
-        function exportDOMasImage() {
-            if (typeof html2canvas !== 'function') {
-                // Dynamically load html2canvas if not present
-                const script = document.createElement('script');
-                script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
-                script.onload = () => exportDOMasImage();
-                document.body.appendChild(script);
-                return;
-            }
-            const container = document.getElementById('main') || document.body;
-            html2canvas(container, {backgroundColor: '#fff', useCORS: true, logging: false}).then(canvas => {
-                canvas.toBlob(blob => {
-                    if (blob) {
-                        const url = URL.createObjectURL(blob);
-                        download('codenodes-export.png', url);
-                        setTimeout(() => URL.revokeObjectURL(url), 1000);
-                    } else {
-                        alert('Export failed: Unable to create image from DOM.');
-                    }
-                    closeModal('export-bg');
-                }, 'image/png');
-            }).catch(() => {
-                alert('Export failed: Unable to render DOM as image.');
-                closeModal('export-bg');
+        function importMarkup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const d = JSON.parse(e.target.result);
+                    if (d.name) document.getElementById('doc-name').value = d.name;
+                    nodes = d.nodes || [];
+                    connections = d.connections || [];
+                    clusters = d.clusters || [];
+                    if (Array.isArray(clusters)) clusters.forEach((k, i) => { if (!k.id) k.id = 'k' + (klid + i); });
+                    rebuildDOM();
+                    updateStats();
+                    setTimeout(() => fitView(), 50);
+                    saveToLS();
+                } catch(err) {
+                    alert('Invalid markup file');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = ''; // reset so same file can be loaded again
+        }
+
+
+
+        function exportPNG() {
+            if (!nodes.length && !clusters.length) return alert('Nothing to export');
+
+            // ── 1. Compute tight bounding box in canvas coords ──
+            const pad = 60;
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            [...nodes, ...clusters].forEach(item => {
+                const domId = item.id.startsWith('k') ? item.id : `node-${item.id}`;
+                const el = document.getElementById(domId);
+                const w = el ? el.offsetWidth  : (item.w || 210);
+                const h = el ? el.offsetHeight : (item.h || 80);
+                if (item.x != null) {
+                    minX = Math.min(minX, item.x);
+                    minY = Math.min(minY, item.y);
+                    maxX = Math.max(maxX, item.x + w);
+                    maxY = Math.max(maxY, item.y + h);
+                }
             });
+            if (!isFinite(minX)) return alert('Nothing to export');
+
+            const bW = maxX - minX + pad * 2;
+            const bH = maxY - minY + pad * 2;
+            const ox = -minX + pad;   // offset to shift canvas-world so content starts at (pad,pad)
+            const oy = -minY + pad;
+
+            // ── 2. Build an offscreen wrapper that contains cloned layers ──
+            const wrapper = document.createElement('div');
+            wrapper.style.cssText = `position:fixed;left:-99999px;top:0;width:${bW}px;height:${bH}px;overflow:hidden;background:#ffffff;`;
+
+            // Clone SVG connection layer
+            const svgClone = document.getElementById('svg-layer').cloneNode(true);
+            svgClone.style.cssText = `position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:1;`;
+            svgClone.style.transform = `translate(${ox}px,${oy}px)`;
+
+            // Clone cluster layer
+            const clClone = document.getElementById('cluster-layer').cloneNode(true);
+            clClone.style.cssText = `position:absolute;left:0;top:0;width:0;height:0;overflow:visible;z-index:2;`;
+            clClone.style.transform = `translate(${ox}px,${oy}px)`;
+
+            // Clone node layer
+            const nlClone = document.getElementById('node-layer').cloneNode(true);
+            nlClone.style.cssText = `position:absolute;left:0;top:0;width:0;height:0;overflow:visible;z-index:3;`;
+            nlClone.style.transform = `translate(${ox}px,${oy}px)`;
+
+            wrapper.appendChild(svgClone);
+            wrapper.appendChild(clClone);
+            wrapper.appendChild(nlClone);
+            document.body.appendChild(wrapper);
+
+            // ── 3. Load html2canvas if needed, then capture ──
+            const doCapture = () => {
+                html2canvas(wrapper, {
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    logging: false,
+                    scale: 2,
+                    width: bW,
+                    height: bH
+                }).then(canvas => {
+                    document.body.removeChild(wrapper);
+                    canvas.toBlob(blob => {
+                        if (blob) {
+                            const url = URL.createObjectURL(blob);
+                            download('codenodes-export.png', url);
+                            setTimeout(() => URL.revokeObjectURL(url), 2000);
+                        } else {
+                            alert('Export failed — could not create image.');
+                        }
+                        closeModal('export-bg');
+                    }, 'image/png');
+                }).catch(() => {
+                    document.body.removeChild(wrapper);
+                    alert('Export failed.');
+                    closeModal('export-bg');
+                });
+            };
+
+            if (typeof html2canvas === 'function') {
+                doCapture();
+            } else {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+                s.onload = doCapture;
+                document.body.appendChild(s);
+            }
         }
         
         function download(filename, href) {
@@ -5642,13 +6143,38 @@
             rebuildDOM(); updateRPanel();
         }
 
-        let groups = [];
         function groupSelectedNodes() {
             if (selNodes.length < 2) return;
             pushUndo();
-            groups.push({ id: 'g' + Date.now(), nodes: [...selNodes] });
-            const st = document.getElementById('stat-clusters'); if (st) st.textContent = groups.length;
-            deselectAll();
+            const selected = selNodes.map(id => nodes.find(n => n.id === id)).filter(Boolean);
+            if (!selected.length) return;
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            selected.forEach(n => {
+                const el = document.getElementById(`node-${n.id}`);
+                const w = el ? el.offsetWidth : 210;
+                const h = el ? el.offsetHeight : 80;
+                minX = Math.min(minX, n.x);
+                minY = Math.min(minY, n.y);
+                maxX = Math.max(maxX, n.x + w);
+                maxY = Math.max(maxY, n.y + h);
+            });
+            const padding = 20;
+            const kl = {
+                id: 'k' + (klid++),
+                label: 'Group',
+                x: minX - padding,
+                y: minY - padding,
+                w: maxX - minX + padding * 2,
+                h: maxY - minY + padding * 2,
+                color: CLUSTER_COLORS[Math.floor(Math.random() * CLUSTER_COLORS.length)],
+                collapsed: false
+            };
+            clusters.push(kl);
+            renderCluster(kl);
+            selectCluster(kl.id);
+            updateStats();
+            updateLayersList();
+            saveTempState();
         }
 
         function applyConnToAll() {
