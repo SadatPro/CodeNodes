@@ -1048,9 +1048,14 @@
             cursor: crosshair
         }
 
-        #canvas.draw {
-            cursor: crosshair
-        }
+        #canvas.draw { cursor: crosshair; }
+        #canvas.draw[data-drawtype="eraser"] { cursor: cell; }
+        #canvas.draw[data-drawtype="lasso"] { cursor: crosshair; }
+        #canvas.draw[data-drawtype="text"] { cursor: text; }
+        #canvas.draw[data-drawtype="move"] { cursor: default; }
+        #canvas.pan { cursor: grab; }
+        #canvas.pan:active { cursor: grabbing; }
+        #canvas.connect { cursor: crosshair; }
 
         #canvas {
             position: absolute;
@@ -3180,10 +3185,28 @@
         .cl-csw.on {
             border-color: var(--t)
         }
+        #export-loading {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 17, 23, 0.8); z-index: 10000;
+            display: none; align-items: center; justify-content: center;
+            color: white; font-family: Inter, sans-serif; flex-direction: column; gap: 15px;
+            backdrop-filter: blur(4px);
+        }
+        .spinner {
+            width: 40px; height: 40px; border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #4fc3f7; border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 
 <body>
+    <div id="export-loading">
+        <div class="spinner"></div>
+        <div style="font-weight:600;letter-spacing:0.5px">Generating High-Res Export...</div>
+        <div style="font-size:12px;opacity:0.7">This may take a few seconds</div>
+    </div>
 
     <!-- LOADING -->
     <div id="loading-screen">
@@ -3748,6 +3771,12 @@
                         <line x1="2" y1="16" x2="16" y2="2" />
                     </svg>
                     <span class="dt-tip">Line</span>
+                </div>
+                <div class="dt" data-tool="true" id="dt-text" onclick="setDrawTool('text')" title="">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4 h10 M9 4 v10 M6 14 h6" />
+                    </svg>
+                    <span class="dt-tip">Text</span>
                 </div>
                 <div class="dt-sep"></div>
                 <!-- Shape detect -->
@@ -5304,16 +5333,132 @@
                         e.stopPropagation(); return;
                     } else if (drawType === 'move') {
                         const tgt = e.target;
-                        if (tgt && tgt.classList.contains('sketch-path')) {
+                        let tbMode = null;
+                        if (tgt && tgt.classList) {
+                            if (tgt.classList.contains('tb-move')) tbMode = 'move';
+                            else if (tgt.classList.contains('tb-rotate')) tbMode = 'rotate';
+                            else if (tgt.classList.contains('tb-resize-tl')) tbMode = 'resize-tl';
+                            else if (tgt.classList.contains('tb-resize-tr')) tbMode = 'resize-tr';
+                            else if (tgt.classList.contains('tb-resize-bl')) tbMode = 'resize-bl';
+                            else if (tgt.classList.contains('tb-resize-br')) tbMode = 'resize-br';
+                        }
+
+                        if (tbMode) {
                             isDraggingStroke = true;
-                            sketchPath = tgt;
+                            tbox.mode = tbMode;
                             const rect = cvs.getBoundingClientRect();
-                            strokeStartX = (e.clientX - rect.left - panX) / zoom;
-                            strokeStartY = (e.clientY - rect.top - panY) / zoom;
-                            sketchPath._startTx = sketchPath._tx || 0;
-                            sketchPath._startTy = sketchPath._ty || 0;
+                            tbox.startX = (e.clientX - rect.left - panX) / zoom;
+                            tbox.startY = (e.clientY - rect.top - panY) / zoom;
+                            tbox.startRect = { ...tbox };
+                            tbox.startObjTransforms = new Map();
+                            selStrokes.forEach(s => {
+                                const currentMatrix = s.transform.baseVal.numberOfItems > 0 ? s.transform.baseVal.consolidate().matrix : new DOMMatrix();
+                                tbox.startObjTransforms.set(s, currentMatrix);
+                            });
                             e.stopPropagation(); return;
                         }
+
+                        if (tgt && tgt.classList.contains('sketch-path')) {
+                            if (!selStrokes.includes(tgt)) {
+                                if (!e.shiftKey) clearStrokeSelection();
+                                selectStroke(tgt);
+                                updateTransformBox();
+                            }
+                            isDraggingStroke = true;
+                            tbox.mode = 'move';
+                            const rect = cvs.getBoundingClientRect();
+                            tbox.startX = (e.clientX - rect.left - panX) / zoom;
+                            tbox.startY = (e.clientY - rect.top - panY) / zoom;
+                            tbox.startRect = { ...tbox };
+                            tbox.startObjTransforms = new Map();
+                            selStrokes.forEach(s => {
+                                const currentMatrix = s.transform.baseVal.numberOfItems > 0 ? s.transform.baseVal.consolidate().matrix : new DOMMatrix();
+                                tbox.startObjTransforms.set(s, currentMatrix);
+                            });
+                            e.stopPropagation(); return;
+                        } else {
+                            clearStrokeSelection();
+                        }
+                    } else if (drawType === 'text') {
+                        if (document.querySelector('.drawing-text-input')) return;
+                        isDrawing = false;
+                        const rect = cvs.getBoundingClientRect();
+                        const x = (e.clientX - rect.left - panX) / zoom;
+                        const y = (e.clientY - rect.top - panY) / zoom;
+
+                        const input = document.createElement('textarea');
+                        input.className = 'drawing-text-input';
+                        input.style.position = 'absolute';
+                        input.style.left = e.clientX + 'px';
+                        input.style.top = e.clientY + 'px';
+                        input.style.background = 'rgba(255,255,255,0.05)';
+                        input.style.border = '1px dashed var(--a)';
+                        input.style.color = drawColor;
+                        input.style.fontFamily = 'Inter, sans-serif';
+                        input.style.fontSize = (16 * zoom) + 'px';
+                        input.style.outline = 'none';
+                        input.style.minWidth = '60px';
+                        input.style.minHeight = '30px';
+                        input.style.zIndex = '2000';
+                        input.style.lineHeight = '1.2';
+                        input.style.resize = 'both';
+                        input.style.overflow = 'hidden';
+                        input.style.pointerEvents = 'auto';
+                        input.style.userSelect = 'text';
+                        input.style.padding = '4px';
+                        input.style.borderRadius = '4px';
+                        
+                        document.body.appendChild(input);
+                        setTimeout(() => input.focus(), 10);
+
+                        input.addEventListener('keydown', (ke) => {
+                            if (ke.key === 'Enter' && ke.ctrlKey) {
+                                input.blur();
+                            }
+                            if (ke.key === 'Escape') {
+                                input.value = '';
+                                input.blur();
+                            }
+                            ke.stopPropagation();
+                        });
+
+                        input.addEventListener('blur', () => {
+                            const val = input.value.trim();
+                            if (val) {
+                                const textNode = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                                textNode.setAttribute('x', x);
+                                textNode.setAttribute('y', y + (16 / zoom)); // Adjusted for baseline
+                                textNode.setAttribute('fill', drawColor);
+                                textNode.setAttribute('font-family', 'Inter, sans-serif');
+                                textNode.setAttribute('font-size', '16px');
+                                textNode.classList.add('sketch-path');
+                                textNode.style.pointerEvents = 'all';
+                                textNode.style.userSelect = 'none';
+                                
+                                const lines = val.split('\n');
+                                lines.forEach((line, i) => {
+                                    const tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                                    tspan.setAttribute('x', x);
+                                    tspan.setAttribute('dy', i === 0 ? '0' : '1.2em');
+                                    tspan.textContent = line;
+                                    textNode.appendChild(tspan);
+                                });
+
+                                document.getElementById('draw-svg-layer').appendChild(textNode);
+                                saveTempState();
+                            }
+                            input.remove();
+                        });
+                        
+                        input.addEventListener('input', () => {
+                            input.style.height = 'auto';
+                            input.style.height = input.scrollHeight + 'px';
+                            input.style.width = 'auto';
+                            input.style.width = input.scrollWidth + 'px';
+                        });
+
+                        e.preventDefault();
+                        e.stopPropagation(); return;
                     } else {
                         isDrawing = true;
                         sketchPts = [];
@@ -5386,13 +5531,61 @@
                     }
                     return;
                 }
-                if (tool === 'draw' && isDraggingStroke && sketchPath) {
+                if (tool === 'draw' && isDraggingStroke && selStrokes.length > 0) {
                     const rect = cvs.getBoundingClientRect();
                     const cx = (e.clientX - rect.left - panX) / zoom;
                     const cy = (e.clientY - rect.top - panY) / zoom;
-                    sketchPath._tx = sketchPath._startTx + (cx - strokeStartX);
-                    sketchPath._ty = sketchPath._startTy + (cy - strokeStartY);
-                    sketchPath.setAttribute('transform', `translate(${sketchPath._tx}, ${sketchPath._ty})`);
+
+                    let delta = new DOMMatrix();
+                    const bcx = tbox.startRect.x + tbox.startRect.w / 2;
+                    const bcy = tbox.startRect.y + tbox.startRect.h / 2;
+
+                    if (tbox.mode === 'move') {
+                        delta = delta.translate(cx - tbox.startX, cy - tbox.startY);
+                    } else if (tbox.mode === 'rotate') {
+                        const startAngle = Math.atan2(tbox.startY - bcy, tbox.startX - bcx);
+                        const currAngle = Math.atan2(cy - bcy, cx - bcx);
+                        const angleDeg = (currAngle - startAngle) * 180 / Math.PI;
+                        delta = delta.translate(bcx, bcy).rotate(angleDeg).translate(-bcx, -bcy);
+                    } else if (tbox.mode && tbox.mode.startsWith('resize')) {
+                        let sx = 1, sy = 1;
+                        let originX = bcx, originY = bcy;
+
+                        if (tbox.mode === 'resize-tl') {
+                            originX = tbox.startRect.x + tbox.startRect.w;
+                            originY = tbox.startRect.y + tbox.startRect.h;
+                            sx = (originX - cx) / tbox.startRect.w;
+                            sy = (originY - cy) / tbox.startRect.h;
+                        } else if (tbox.mode === 'resize-tr') {
+                            originX = tbox.startRect.x;
+                            originY = tbox.startRect.y + tbox.startRect.h;
+                            sx = (cx - originX) / tbox.startRect.w;
+                            sy = (originY - cy) / tbox.startRect.h;
+                        } else if (tbox.mode === 'resize-bl') {
+                            originX = tbox.startRect.x + tbox.startRect.w;
+                            originY = tbox.startRect.y;
+                            sx = (originX - cx) / tbox.startRect.w;
+                            sy = (cy - originY) / tbox.startRect.h;
+                        } else if (tbox.mode === 'resize-br') {
+                            originX = tbox.startRect.x;
+                            originY = tbox.startRect.y;
+                            sx = (cx - originX) / tbox.startRect.w;
+                            sy = (cy - originY) / tbox.startRect.h;
+                        }
+
+                        delta = delta.translate(originX, originY).scale(sx, sy).translate(-originX, -originY);
+                    }
+
+                    selStrokes.forEach(s => {
+                        const startMatrix = tbox.startObjTransforms.get(s);
+                        const newMatrix = delta.multiply(startMatrix);
+                        s.setAttribute('transform', `matrix(${newMatrix.a}, ${newMatrix.b}, ${newMatrix.c}, ${newMatrix.d}, ${newMatrix.e}, ${newMatrix.f})`);
+                    });
+
+                    const g = document.getElementById('transform-box');
+                    if (g) {
+                        g.setAttribute('transform', `matrix(${delta.a}, ${delta.b}, ${delta.c}, ${delta.d}, ${delta.e}, ${delta.f})`);
+                    }
                     return;
                 }
                 if (isDrawing && sketchPath) {
@@ -5487,7 +5680,7 @@
             });
 
             document.addEventListener('mouseup', e => {
-                if (isDraggingStroke) { isDraggingStroke = false; sketchPath = null; saveTempState(); return; }
+                if (isDraggingStroke) { isDraggingStroke = false; sketchPath = null; saveTempState(); updateTransformBox(); return; }
                 if (isDrawing) {
                     isDrawing = false;
                     if (drawType === 'shape' && sketchPts.length > 5 && sketchPath) {
@@ -5525,7 +5718,23 @@
                         sketchPath.setAttribute('stroke', drawColor);
                         sketchPath.setAttribute('stroke-width', '2');
                     } else if (drawType === 'lasso' && sketchPath) {
+                        if (!e.shiftKey) clearStrokeSelection();
+                        document.querySelectorAll('.sketch-path').forEach(p => {
+                            if (p === sketchPath) return;
+                            const bb = p.getBBox();
+                            const cx = (p._tx || 0) + bb.x + bb.width / 2;
+                            const cy = (p._ty || 0) + bb.y + bb.height / 2;
+                            let isInside = false;
+                            for (let i = 0, j = sketchPts.length - 1; i < sketchPts.length; j = i++) {
+                                let xi = sketchPts[i].x, yi = sketchPts[i].y;
+                                let xj = sketchPts[j].x, yj = sketchPts[j].y;
+                                let intersect = ((yi > cy) !== (yj > cy)) && (cx < (xj - xi) * (cy - yi) / (yj - yi) + xi);
+                                if (intersect) isInside = !isInside;
+                            }
+                            if (isInside && !selStrokes.includes(p)) selectStroke(p);
+                        });
                         sketchPath.remove();
+                        updateTransformBox();
                     }
                     sketchPath = null;
                     saveTempState();
@@ -5610,7 +5819,12 @@
             cvs.className = '';
             if (t === 'pan') cvs.classList.add('pan');
             if (t === 'connect') cvs.classList.add('connect');
-            if (t === 'draw') cvs.classList.add('draw');
+            if (t === 'draw') {
+                cvs.classList.add('draw');
+                cvs.setAttribute('data-drawtype', drawType);
+            } else {
+                cvs.removeAttribute('data-drawtype');
+            }
             // Apply grid class back
             const modes = ['bg-grid', 'bg-dotted', 'bg-grad-blue', 'bg-grad-green', 'bg-grad-gray', 'bg-none'];
             cvs.classList.add(modes[gridMode]);
@@ -6071,6 +6285,8 @@
             rebuildDOM();
             deselectAll();
             updateStats();
+            clearStrokeSelection();
+            document.getElementById('draw-svg-layer').innerHTML = '';
             saveTempState();
         }
 
@@ -6084,6 +6300,65 @@
         let isDraggingStroke = false;
         let strokeStartX = 0, strokeStartY = 0;
         let currentShape = 'rectangle';
+        let selStrokes = [];
+        let tbox = { x: 0, y: 0, w: 0, h: 0, active: false, mode: null, startX: 0, startY: 0, startRect: null, startObjTransforms: new Map() };
+
+        function updateTransformBox() {
+            let g = document.getElementById('transform-box');
+            if (!g) {
+                g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.id = 'transform-box';
+                document.getElementById('draw-svg-layer').appendChild(g);
+            }
+            if (selStrokes.length === 0) {
+                g.innerHTML = '';
+                tbox.active = false;
+                return;
+            }
+            g.removeAttribute('transform');
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            const cvs = document.getElementById('canvas');
+            const cvsRect = cvs.getBoundingClientRect();
+            selStrokes.forEach(s => {
+                const rect = s.getBoundingClientRect();
+                if(rect.width === 0 && rect.height === 0) return;
+                const x1 = (rect.left - cvsRect.left - panX) / zoom;
+                const y1 = (rect.top - cvsRect.top - panY) / zoom;
+                const x2 = x1 + rect.width / zoom;
+                const y2 = y1 + rect.height / zoom;
+                minX = Math.min(minX, x1); minY = Math.min(minY, y1);
+                maxX = Math.max(maxX, x2); maxY = Math.max(maxY, y2);
+            });
+            if (minX === Infinity) return;
+            minX -= 4; minY -= 4; maxX += 4; maxY += 4;
+            tbox.x = minX; tbox.y = minY; tbox.w = maxX - minX; tbox.h = maxY - minY;
+            tbox.active = true;
+            g.innerHTML = `
+                <rect class="tb-move" x="${minX}" y="${minY}" width="${maxX - minX}" height="${maxY - minY}" fill="rgba(10, 175, 110, 0.05)" stroke="#0aaf6e" stroke-width="1.5" stroke-dasharray="4 4" style="cursor:move; pointer-events:all;"/>
+                <line x1="${minX + (maxX - minX)/2}" y1="${minY}" x2="${minX + (maxX - minX)/2}" y2="${minY - 24}" stroke="#0aaf6e" stroke-width="1.5"/>
+                <circle class="tb-rotate" cx="${minX + (maxX - minX)/2}" cy="${minY - 24}" r="6" fill="#fff" stroke="#0aaf6e" stroke-width="2" style="cursor:crosshair; pointer-events:all;"/>
+                <rect class="tb-resize-tl" x="${minX - 5}" y="${minY - 5}" width="10" height="10" fill="#fff" stroke="#0aaf6e" stroke-width="2" style="cursor:nwse-resize; pointer-events:all;"/>
+                <rect class="tb-resize-tr" x="${maxX - 5}" y="${minY - 5}" width="10" height="10" fill="#fff" stroke="#0aaf6e" stroke-width="2" style="cursor:nesw-resize; pointer-events:all;"/>
+                <rect class="tb-resize-bl" x="${minX - 5}" y="${maxY - 5}" width="10" height="10" fill="#fff" stroke="#0aaf6e" stroke-width="2" style="cursor:nesw-resize; pointer-events:all;"/>
+                <rect class="tb-resize-br" x="${maxX - 5}" y="${maxY - 5}" width="10" height="10" fill="#fff" stroke="#0aaf6e" stroke-width="2" style="cursor:nwse-resize; pointer-events:all;"/>
+            `;
+            g.parentNode.appendChild(g);
+        }
+
+        function clearStrokeSelection() {
+            selStrokes.forEach(el => {
+                el.classList.remove('sketch-sel');
+                el.style.filter = '';
+            });
+            selStrokes = [];
+            updateTransformBox();
+        }
+
+        function selectStroke(el) {
+            el.classList.add('sketch-sel');
+            el.style.filter = 'drop-shadow(0 0 2px rgba(10, 175, 110, 0.8))';
+            selStrokes.push(el);
+        }
 
         function toggleDrawMode() {
             const dp = document.getElementById('draw-panel');
@@ -6104,6 +6379,7 @@
             if (btn) btn.classList.add('on');
             drawType = type;
             if (tool !== 'draw') setTool('draw');
+            else document.getElementById('canvas').setAttribute('data-drawtype', type);
         }
         function setDrawColor(c, el) {
             drawColor = c;
@@ -6114,6 +6390,17 @@
             if (tool !== 'draw') setTool('draw');
             document.querySelectorAll('.dp-swatch').forEach(e => e.classList.remove('on'));
             if (el) el.classList.add('on');
+            if (selStrokes.length > 0) {
+                selStrokes.forEach(s => {
+                    if (s.tagName === 'text') {
+                        s.setAttribute('fill', c);
+                    } else {
+                        if (s.getAttribute('fill') !== 'none') s.setAttribute('fill', c);
+                        s.setAttribute('stroke', c);
+                    }
+                });
+                saveTempState();
+            }
         }
         function selectShape(s, el) {
             let shapeName = s;
@@ -6134,6 +6421,14 @@
             drawFill = !drawFill;
             const btn = document.getElementById('dt-fill');
             if (btn) btn.classList.toggle('on', drawFill);
+            if (selStrokes.length > 0) {
+                selStrokes.forEach(s => {
+                    if (s.tagName !== 'text') {
+                        s.setAttribute('fill', drawFill ? drawColor : 'none');
+                    }
+                });
+                saveTempState();
+            }
         }
         function getDrawShapeType(pts) {
             if (!pts || pts.length < 5) return 'rectangle';
@@ -6255,7 +6550,8 @@
         // ═══════════════════════════════════════════════
         function exportMarkup() {
             const data = JSON.stringify({ name: document.getElementById('doc-name').value, nodes, connections, clusters }, null, 2);
-            download('codenodes-markup.json', 'data:application/json;charset=utf-8,' + encodeURIComponent(data));
+            const boardName = document.getElementById('doc-name').value || 'Board';
+            download(boardName + '-markup.json', 'data:application/json;charset=utf-8,' + encodeURIComponent(data));
             closeModal('export-bg');
         }
 
@@ -6286,7 +6582,8 @@
 
 
         function exportPNG() {
-            if (!nodes.length && !clusters.length) return alert('Nothing to export');
+            const sketchPaths = document.querySelectorAll('#draw-svg-layer .sketch-path');
+            if (!nodes.length && !clusters.length && !sketchPaths.length) return alert('Nothing to export');
 
             // ── 1. Compute tight bounding box ──
             const pad = 60;
@@ -6300,6 +6597,11 @@
                     minX = Math.min(minX, item.x); minY = Math.min(minY, item.y);
                     maxX = Math.max(maxX, item.x + w); maxY = Math.max(maxY, item.y + h);
                 }
+            });
+            sketchPaths.forEach(path => {
+                const b = path.getBBox();
+                minX = Math.min(minX, b.x); minY = Math.min(minY, b.y);
+                maxX = Math.max(maxX, b.x + b.width); maxY = Math.max(maxY, b.y + b.height);
             });
             if (!isFinite(minX)) return alert('Nothing to export');
 
@@ -6369,6 +6671,64 @@
                 });
             });
 
+            // Draw sketch paths and text from draw-svg-layer
+            sketchPaths.forEach(pathEl => {
+                const transform = pathEl.getAttribute('transform');
+                const opacity = parseFloat(pathEl.style.opacity || pathEl.getAttribute('opacity') || '1');
+                
+                ctx.save();
+                ctx.globalAlpha = isNaN(opacity) ? 1 : opacity;
+                if (transform) {
+                    try {
+                        const m = new DOMMatrix(transform);
+                        ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+                    } catch(e){}
+                }
+
+                if (pathEl.tagName === 'path') {
+                    const d = pathEl.getAttribute('d');
+                    if (d) {
+                        const stroke = pathEl.getAttribute('stroke') || 'none';
+                        const fill = pathEl.getAttribute('fill') || 'none';
+                        const sw = parseFloat(pathEl.getAttribute('stroke-width') || '2');
+                        if (fill !== 'none') {
+                            ctx.fillStyle = fill;
+                            ctx.fill(new Path2D(d));
+                        }
+                        if (stroke !== 'none') {
+                            ctx.strokeStyle = stroke;
+                            ctx.lineWidth = sw;
+                            ctx.lineCap = 'round';
+                            ctx.lineJoin = 'round';
+                            ctx.stroke(new Path2D(d));
+                        }
+                    }
+                } else if (pathEl.tagName === 'text') {
+                    const x = parseFloat(pathEl.getAttribute('x') || 0);
+                    const y = parseFloat(pathEl.getAttribute('y') || 0);
+                    const fill = pathEl.getAttribute('fill') || '#000';
+                    const fs = parseFloat(pathEl.getAttribute('font-size') || '16');
+                    ctx.fillStyle = fill;
+                    ctx.font = `${fs}px Inter, sans-serif`;
+                    
+                    const tspans = pathEl.querySelectorAll('tspan');
+                    if (tspans.length > 0) {
+                        let curY = y;
+                        tspans.forEach((t, i) => {
+                            const dy = t.getAttribute('dy');
+                            if (dy) {
+                                if (dy.includes('em')) curY += parseFloat(dy) * fs;
+                                else curY += parseFloat(dy);
+                            }
+                            ctx.fillText(t.textContent, x, curY);
+                        });
+                    } else {
+                        ctx.fillText(pathEl.textContent, x, y);
+                    }
+                }
+                ctx.restore();
+            });
+
             ctx.restore();
 
             // ── 3. Capture HTML nodes with html2canvas and composite on top ──
@@ -6388,8 +6748,9 @@
             document.body.appendChild(wrapper);
 
             const doCapture = () => {
+                document.getElementById('export-loading').style.display = 'flex';
                 html2canvas(wrapper, {
-                    backgroundColor: null, // transparent — connections are already drawn below
+                    backgroundColor: null,
                     useCORS: true,
                     logging: false,
                     scale: scale,
@@ -6397,12 +6758,13 @@
                     height: bH
                 }).then(nodeCanvas => {
                     document.body.removeChild(wrapper);
-                    // Composite nodes on top of the pre-drawn connections
                     ctx.drawImage(nodeCanvas, 0, 0);
                     final.toBlob(blob => {
+                        document.getElementById('export-loading').style.display = 'none';
                         if (blob) {
                             const url = URL.createObjectURL(blob);
-                            download('codenodes-export.png', url);
+                            const boardName = document.getElementById('doc-name').value || 'Board';
+                            download(boardName + '-export.png', url);
                             setTimeout(() => URL.revokeObjectURL(url), 2000);
                         } else {
                             alert('Export failed — could not create image.');
@@ -6410,6 +6772,7 @@
                         closeModal('export-bg');
                     }, 'image/png');
                 }).catch(() => {
+                    document.getElementById('export-loading').style.display = 'none';
                     document.body.removeChild(wrapper);
                     alert('Export failed.');
                     closeModal('export-bg');
