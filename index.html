@@ -4,24 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>CodeNodes — Enhanced</title>
+    <title>CodeNodes — Premium</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=DM+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --bg: #f5f7ff;
-            --s: #ffffff;
-            --s2: #f8f9ff;
-            --s3: #eef2ff;
-            --s4: #E6ECFF;
-            --b: #dfe4ef;
-            --b2: #d3dbe8;
-            --b3: #c2c9d7;
-            --t: #141d34;
-            --t2: #4b597d;
-            --t3: #7b8aa8;
-            --t4: #a2acc4;
+            --bg: #f3f5fb;
+            --s: rgba(255, 255, 255, 0.85);
+            --s2: rgba(255, 255, 255, 0.65);
+            --s3: rgba(255, 255, 255, 0.45);
+            --s4: rgba(230, 236, 255, 0.4);
+            --b: rgba(200, 210, 230, 0.5);
+            --b2: rgba(180, 195, 220, 0.5);
+            --b3: rgba(160, 175, 205, 0.5);
+            --t: #0f172a;
+            --t2: #334155;
+            --t3: #64748b;
+            --t4: #94a3b8;
             --bg2: var(--s);
             --bg3: var(--s2);
             --bg4: var(--s3);
@@ -30,31 +32,31 @@
             --border: var(--b);
             --border2: var(--b2);
             --border3: var(--b3);
-            --a: #4451e8;
-            --a2: #7f73ff;
-            --a3: #4451e8;
-            --abg: rgba(68, 81, 232, .1);
-            --ahov: rgba(68, 81, 232, .16);
-            --clr-root: #4a54e8;
-            --clr-branch: #7c3aed;
-            --clr-topic: #0891b2;
-            --clr-step: #d97706;
-            --clr-code: #16a34a;
-            --clr-cmd: #dc2626;
-            --gr: #0aaf6e;
-            --or: #e8900a;
-            --rd: #dc2c2c;
-            --r: 10px;
-            --r2: 8px;
-            --r3: 6px;
-            --r4: 4px;
-            --sh: 0 1px 3px rgba(0, 0, 0, .06), 0 3px 10px rgba(0, 0, 0, .05);
-            --sh2: 0 2px 8px rgba(0, 0, 0, .08), 0 8px 24px rgba(0, 0, 0, .07);
-            --sh3: 0 4px 20px rgba(0, 0, 0, .11), 0 16px 48px rgba(0, 0, 0, .08);
-            --topbar-h: 50px;
-            --toolbar-h: 44px;
-            --sidebar-w: 254px;
-            --rpanel-w: 276px;
+            --a: #4f46e5;
+            --a2: #818cf8;
+            --a3: #6366f1;
+            --abg: rgba(79, 70, 229, 0.1);
+            --ahov: rgba(79, 70, 229, 0.16);
+            --clr-root: #4f46e5;
+            --clr-branch: #9333ea;
+            --clr-topic: #06b6d4;
+            --clr-step: #f59e0b;
+            --clr-code: #10b981;
+            --clr-cmd: #ef4444;
+            --gr: #10b981;
+            --or: #f59e0b;
+            --rd: #ef4444;
+            --r: 12px;
+            --r2: 10px;
+            --r3: 8px;
+            --r4: 6px;
+            --sh: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --sh2: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+            --sh3: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --topbar-h: 56px;
+            --toolbar-h: 48px;
+            --sidebar-w: 260px;
+            --rpanel-w: 280px;
         }
 
         *,
@@ -67,18 +69,18 @@
 
         /* ── DARK MODE ── */
         body.dark {
-            --bg: #0f1117;
-            --s: #161b27;
-            --s2: #1c2333;
-            --s3: #212840;
-            --s4: #252d47;
-            --b: #2a3350;
-            --b2: #323d5c;
-            --b3: #3d4a6e;
-            --t: #e8eaf6;
-            --t2: #9ba3c4;
-            --t3: #5c6b90;
-            --t4: #3f4e70;
+            --bg: #09090b;
+            --s: rgba(24, 24, 27, 0.7);
+            --s2: rgba(39, 39, 42, 0.6);
+            --s3: rgba(63, 63, 70, 0.5);
+            --s4: rgba(82, 82, 91, 0.4);
+            --b: rgba(255, 255, 255, 0.08);
+            --b2: rgba(255, 255, 255, 0.12);
+            --b3: rgba(255, 255, 255, 0.16);
+            --t: #fafafa;
+            --t2: #a1a1aa;
+            --t3: #71717a;
+            --t4: #52525b;
             --bg2: var(--s);
             --bg3: var(--s2);
             --bg4: var(--s3);
@@ -87,36 +89,76 @@
             --border: var(--b);
             --border2: var(--b2);
             --border3: var(--b3);
-            --a: #7c8eff;
-            --a2: #a89af7;
-            --a3: #7c8eff;
-            --abg: rgba(124,142,255,.13);
-            --ahov: rgba(124,142,255,.2);
-            --sh:  0 1px 4px rgba(0,0,0,.3),  0 4px 12px rgba(0,0,0,.25);
-            --sh2: 0 2px 10px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.3);
-            --sh3: 0 6px 24px rgba(0,0,0,.5), 0 20px 60px rgba(0,0,0,.4);
+            --a: #818cf8;
+            --a2: #a5b4fc;
+            --a3: #6366f1;
+            --abg: rgba(99, 102, 241, 0.15);
+            --ahov: rgba(99, 102, 241, 0.25);
+            --sh: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --sh2: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+            --sh3: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
         }
-        body.dark html, body.dark {
-            background: linear-gradient(180deg,#0d1020 0%, #0f1117 100%);
+
+        body.dark html,
+        body.dark {
+            background: linear-gradient(180deg, #0d1020 0%, #0f1117 100%);
         }
+
         /* dark canvas grid */
         body.dark #canvas {
             background: #0f1117;
-            background-image: radial-gradient(circle, rgba(124,142,255,.15) 1px, transparent 1px);
+            background-image: radial-gradient(circle, rgba(124, 142, 255, .15) 1px, transparent 1px);
             background-size: 24px 24px;
         }
+
         body.dark #canvas.grid-lines {
-            background-image: linear-gradient(rgba(42,51,80,.8) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(42,51,80,.8) 1px, transparent 1px);
+            background-image: linear-gradient(rgba(42, 51, 80, .8) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(42, 51, 80, .8) 1px, transparent 1px);
             background-size: 24px 24px;
         }
+
         /* dark floating toolbar */
         body.dark #cf-toggle,
         body.dark #cf-bar {
-            background: rgba(22,27,39,0.97);
+            background: rgba(22, 27, 39, 0.97);
             border-color: var(--b);
         }
+
         /* dark mode toggle button */
+        /* Sidebar toggle button */
+        .sidebar-toggle {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: transparent;
+            color: var(--t2);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            transition: all .2s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--surface);
+            color: var(--t);
+            transform: translateY(-1px);
+        }
+
+        .sidebar-toggle svg {
+            transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 16px;
+            height: 16px;
+        }
+
+        #sidebar.collapsed ~ #main .sidebar-toggle svg {
+            transform: scaleX(-1);
+        }
+
         #dark-toggle {
             width: 30px;
             height: 30px;
@@ -131,32 +173,44 @@
             transition: all .2s;
             flex-shrink: 0;
         }
-        #dark-toggle:hover { background: var(--surface); color: var(--t); }
 
-        html, body {
+        #dark-toggle:hover {
+            background: var(--surface);
+            color: var(--t);
+        }
+
+        html,
+        body {
             height: 100%;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            font-family: 'DM Sans', 'Comfortaa', sans-serif;
-            background: linear-gradient(180deg, #f8faff 0%, var(--bg) 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
             color: var(--t);
             font-size: 13px;
-            -webkit-font-smoothing: antialiased
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         /* ── TOPBAR ── */
         #topbar {
             height: var(--topbar-h);
             background: var(--s);
-            border-bottom: 1px solid var(--b);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            padding: 0 12px;
-            gap: 8px;
+            padding: 0 16px;
+            gap: 12px;
             flex-shrink: 0;
             z-index: 200;
-            position: relative
+            position: relative;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
         }
 
         .logo {
@@ -351,71 +405,76 @@
         }
 
         .btn {
-            height: 30px;
-            padding: 0 12px;
+            height: 32px;
+            padding: 0 14px;
             border-radius: var(--r3);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             border: none;
-            font-family: 'Comfortaa', sans-serif;
-            transition: all .15s;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             white-space: nowrap;
-            letter-spacing: .2px
+            letter-spacing: .1px;
+            outline: none;
         }
 
         .btn-ghost {
             background: transparent;
             color: var(--t2);
-            border: 1px solid var(--border2)
+            border: 1px solid var(--border2);
         }
 
         .btn-ghost:hover {
-            background: var(--surface);
+            background: var(--surface2);
             color: var(--t);
-            border-color: var(--border3)
+            border-color: var(--border3);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
         }
 
         .btn-accent {
-            background: linear-gradient(135deg, var(--a3), #5a4fda);
+            background: linear-gradient(135deg, var(--a), var(--a3));
             color: #fff;
-            box-shadow: 0 2px 8px rgba(74, 84, 232, .35)
+            box-shadow: 0 2px 8px var(--abg);
+            border-radius: var(--r2);
         }
 
         .btn-accent:hover {
-            box-shadow: 0 4px 16px rgba(74, 84, 232, .5);
-            transform: translateY(-1px)
+            box-shadow: 0 4px 12px var(--ahov);
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, var(--a2), var(--a3));
         }
 
         .btn-run {
-            background: linear-gradient(135deg, #ed5268, #d83e53);
+            background: linear-gradient(135deg, #10b981, #059669);
             color: #ffffff;
             border-radius: 20px;
-            padding: 0 16px;
+            padding: 0 18px;
             height: 34px;
             font-weight: 700;
             font-size: 13px;
-            box-shadow: 0 4px 12px rgba(237, 82, 104, 0.35);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
             border: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .btn-run:hover {
-            box-shadow: 0 6px 18px rgba(237, 82, 104, 0.5);
-            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
         }
 
         .btn-run svg {
             fill: #ffffff;
-            width: 14px;
-            height: 14px;
+            width: 15px;
+            height: 15px;
         }
 
         .status-pill {
@@ -458,12 +517,14 @@
         /* ── TOOLBAR ── */
         #toolbar {
             height: var(--toolbar-h);
-            background: rgba(255,255,255,.95);
+            background: var(--s);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            padding: 0 8px;
-            gap: 0;
+            padding: 0 12px;
+            gap: 2px;
             flex-shrink: 0;
             position: relative;
             z-index: 210;
@@ -473,12 +534,16 @@
             display: none
         }
 
+        body.dark #toolbar {
+            background: var(--s);
+        }
+
         .tg {
             display: flex;
             align-items: center;
-            gap: 1px;
-            padding: 0 6px;
-            border-right: 1px solid rgba(255, 255, 255, .08);
+            gap: 2px;
+            padding: 0 8px;
+            border-right: 1px solid var(--border2);
             flex-shrink: 0
         }
 
@@ -491,44 +556,45 @@
             font-weight: 700;
             color: var(--t4);
             text-transform: uppercase;
-            letter-spacing: .8px;
-            margin-right: 5px;
+            letter-spacing: 1px;
+            margin-right: 6px;
             white-space: nowrap;
-            font-family: 'DM Mono', monospace
+            font-family: 'JetBrains Mono', monospace;
         }
 
         .tb {
-            width: 30px;
-            height: 30px;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: var(--r3);
             display: grid;
             place-items: center;
             cursor: pointer;
             color: var(--t3);
-            font-size: 12px;
-            transition: all .18s ease;
+            font-size: 13px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             border: 1px solid transparent;
             flex-shrink: 0;
-            background: rgba(255,255,255,.95);
+            background: transparent;
             user-select: none;
             position: relative;
-            box-shadow: inset 0 0 0 rgba(0,0,0,0.05);
         }
 
         .tb:hover {
-            background: rgba(68, 81, 232, .08);
-            color: var(--t2)
+            background: var(--surface2);
+            color: var(--t);
+            transform: translateY(-1px);
         }
 
         .tb.on {
-            background: #7c3aed;
+            background: var(--a);
             color: #fff;
-            border-color: rgba(124, 58, 237, .5);
-            box-shadow: 0 2px 8px rgba(124, 58, 237, .4)
+            border-color: var(--a2);
+            box-shadow: 0 4px 10px var(--abg);
         }
 
         .tb.on:hover {
-            background: #8b47ff
+            background: var(--a3);
+            transform: translateY(-1px);
         }
 
         .tb svg {
@@ -651,7 +717,14 @@
             flex: 1;
             display: flex;
             overflow: hidden;
-            min-height: 0
+            min-height: 0;
+            position: relative;
+        }
+
+        #workspace {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
         }
 
         /* ── SIDEBAR ── */
@@ -660,23 +733,49 @@
             background: var(--bg2);
             border-right: 1px solid rgba(255, 255, 255, .08);
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             flex-shrink: 0;
-            transition: width .2s cubic-bezier(.4, 0, .2, 1), opacity .2s;
+            transition: width .25s cubic-bezier(0.4, 0, 0.2, 1);
             overflow: hidden;
             z-index: 50
         }
 
         #sidebar.collapsed {
-            width: 0;
+            width: 48px !important;
+        }
+
+        .sb-nav {
+            width: 48px;
+            flex-shrink: 0;
+            background: var(--bg3);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sb-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            width: calc(var(--sidebar-w) - 48px);
+            min-width: calc(var(--sidebar-w) - 48px);
+            transition: opacity .2s;
+        }
+
+        #sidebar.collapsed .sb-content {
             opacity: 0;
-            pointer-events: none
+            pointer-events: none;
         }
 
         .sb-head {
-            padding: 10px 12px 8px;
+            padding: 8px 6px 10px;
             border-bottom: 1px solid var(--border);
-            flex-shrink: 0
+            flex-shrink: 0;
+            background: var(--bg2);
         }
 
         .sb-title {
@@ -686,17 +785,18 @@
             text-transform: uppercase;
             letter-spacing: .9px;
             margin-bottom: 8px;
-            font-family: 'DM Mono', monospace
+            font-family: 'DM Mono', monospace;
+            display: none;
         }
 
         .sb-search {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             background: var(--bg3);
             border: 1.5px solid var(--border);
-            border-radius: var(--r2);
-            padding: 5px 9px;
+            border-radius: 6px;
+            padding: 5px 8px;
             transition: all .14s
         }
 
@@ -709,10 +809,11 @@
             background: transparent;
             border: none;
             outline: none;
-            font-size: 12px;
+            font-size: 11px;
             color: var(--t);
             font-family: 'DM Mono', monospace;
-            flex: 1
+            flex: 1;
+            width: 100%;
         }
 
         .sb-search input::placeholder {
@@ -721,33 +822,72 @@
 
         .sb-tabs {
             display: flex;
-            border-bottom: 1px solid var(--border);
+            flex-direction: column;
+            gap: 2px;
+            padding: 8px 6px;
             flex-shrink: 0;
-            padding: 0 8px;
-            gap: 2px
+            width: 100%;
         }
 
         .sb-tab {
-            padding: 6px 8px;
-            font-size: 10px;
-            font-weight: 700;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             color: var(--t3);
-            border-bottom: 2px solid transparent;
-            transition: all .12s;
-            text-transform: uppercase;
-            letter-spacing: .5px;
-            font-family: 'DM Mono', monospace;
-            white-space: nowrap
+            background: transparent;
+            border: 1.5px solid transparent;
+            transition: all .15s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
         }
 
         .sb-tab:hover {
-            color: var(--t2)
+            background: var(--s2);
+            color: var(--t2);
+            transform: translateY(-1px);
         }
 
         .sb-tab.on {
+            background: var(--abg);
             color: var(--a);
-            border-bottom-color: var(--a)
+            border-color: var(--a3);
+            box-shadow: 0 2px 8px var(--abg);
+        }
+
+        .sb-tab[data-tip] {
+            position: relative;
+        }
+
+        .sb-tab[data-tip]::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 8px;
+            background: var(--bg);
+            color: var(--t);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            white-space: nowrap;
+            font-weight: 500;
+            font-family: 'DM Mono', monospace;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .15s;
+            z-index: 100;
+            border: 1px solid var(--b2);
+            box-shadow: var(--sh);
+        }
+
+        .sb-tab:hover[data-tip]::after {
+            opacity: 1;
         }
 
         .sb-view {
@@ -894,26 +1034,7 @@
             font-family: 'DM Mono', monospace
         }
 
-        /* ── CANVAS ── */
-        #workspace {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            min-width: 0;
-            position: relative
-        }
 
-        #canvas {
-            flex: 1;
-            position: relative;
-            overflow: hidden;
-            background: var(--bg);
-            background-image: radial-gradient(circle, rgba(74, 84, 232, .13) 1px, transparent 1px);
-            background-size: 24px 24px;
-            cursor: default;
-            user-select: none
-        }
 
         #canvas.pan {
             cursor: grab
@@ -931,13 +1052,34 @@
             cursor: crosshair
         }
 
-        #canvas.grid-lines {
-            background-image: linear-gradient(var(--b) 1px, transparent 1px), linear-gradient(90deg, var(--b) 1px, transparent 1px);
-            background-size: 24px 24px
+        #canvas {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
         }
 
-        #canvas.grid-none {
-            background-image: none
+        #canvas.bg-grid {
+            background-image: linear-gradient(var(--b) 1px, transparent 1px), linear-gradient(90deg, var(--b) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        #canvas.bg-dotted {
+            background-image: radial-gradient(var(--b) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        #canvas.bg-grad-blue {
+            background: radial-gradient(circle at center, rgba(59, 130, 246, 0.12) 0%, var(--bg) 100%);
+        }
+        #canvas.bg-grad-green {
+            background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, var(--bg) 100%);
+        }
+        #canvas.bg-grad-gray {
+            background: radial-gradient(circle at center, rgba(100, 116, 139, 0.12) 0%, var(--bg) 100%);
+        }
+        #canvas.bg-none {
+            background-image: none;
         }
 
         #svg-layer {
@@ -1127,7 +1269,7 @@
             background: rgba(239, 68, 68, .1);
             color: #ef4444
         }
-        
+
         .cl-resize {
             position: absolute;
             bottom: 0px;
@@ -1137,6 +1279,7 @@
             cursor: nwse-resize;
             z-index: 10;
         }
+
         .cl-resize::after {
             content: '';
             position: absolute;
@@ -1149,6 +1292,7 @@
             opacity: 0.5;
             border-bottom-right-radius: 1px;
         }
+
         .cl-resize:hover::after {
             opacity: 1;
             border-color: var(--t);
@@ -1206,6 +1350,10 @@
             border-color: var(--a3);
             box-shadow: 0 4px 20px rgba(74, 84, 232, .18), 0 8px 40px rgba(0, 0, 0, .08);
             transform: translateY(-1px)
+        }
+
+        .fnode.sel {
+            z-index: 100;
         }
 
         .fnode.sel .node-body {
@@ -1401,14 +1549,22 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background: var(--bg); /* Node background color */
-            border: 2.5px solid var(--b3); /* Border color */
-            cursor: crosshair; /* Cursor when hovering over a port */
-            transition: all .14s, opacity .2s ease; /* Add opacity to transition for smooth fading */
+            background: var(--bg);
+            /* Node background color */
+            border: 2.5px solid var(--b3);
+            /* Border color */
+            cursor: crosshair;
+            /* Cursor when hovering over a port */
+            transition: all .14s, opacity .2s ease;
+            /* Add opacity to transition for smooth fading */
             z-index: 20
         }
+
         /* Make ports initially invisible and non-interactive */
-        .port { opacity: 0; pointer-events: none; }
+        .port {
+            opacity: 0;
+            pointer-events: none;
+        }
 
         .port:hover,
         .port.active {
@@ -1436,6 +1592,7 @@
             border-width: 2.5px;
             transition: all .1s;
         }
+
         .connect .port:hover,
         .connect .port.active {
             transform: scale(1.6);
@@ -1543,10 +1700,12 @@
             pointer-events: none;
             transition: opacity .14s, transform .14s;
         }
+
         .fnode.node-link:hover .node-link-btn {
             opacity: 1;
             pointer-events: auto;
         }
+
         .node-link-btn:hover {
             transform: scale(1.2)
         }
@@ -1618,7 +1777,8 @@
         }
 
         /* Label Node */
-        .node-label .node-body, .node-link .node-body {
+        .node-label .node-body,
+        .node-link .node-body {
             min-width: unset;
             width: max-content;
             border-radius: 6px;
@@ -1626,10 +1786,14 @@
             box-shadow: none;
             background: transparent;
         }
-        .node-label .nh, .node-link .nh {
+
+        .node-label .nh,
+        .node-link .nh {
             display: none;
         }
-        .node-label .nb, .node-link .nb {
+
+        .node-label .nb,
+        .node-link .nb {
             padding: 4px 8px;
             font-size: 14px;
             font-family: 'DM Sans', sans-serif;
@@ -1642,16 +1806,20 @@
             transition: border-color 0.2s, background 0.2s;
             cursor: text;
         }
-        .fnode.node-label:hover .nb, .fnode.node-link:hover .nb {
+
+        .fnode.node-label:hover .nb,
+        .fnode.node-link:hover .nb {
             border-color: var(--b2);
             background: var(--s);
         }
-        .fnode.node-label.sel .nb, .fnode.node-link.sel .nb {
+
+        .fnode.node-label.sel .nb,
+        .fnode.node-link.sel .nb {
             border-color: var(--a3);
             background: var(--s);
             box-shadow: 0 0 0 3px rgba(74, 84, 232, .22);
         }
-        
+
         .node-link .nb {
             display: flex;
             align-items: center;
@@ -1659,6 +1827,7 @@
             color: var(--a);
             text-decoration: underline;
         }
+
         .link-favicon {
             width: 16px;
             height: 16px;
@@ -1678,12 +1847,15 @@
             height: 140px;
             aspect-ratio: 1 / 1;
         }
+
         .node-shape .nh {
             display: none;
         }
+
         .node-shape .nb {
             display: none;
         }
+
         .shape-bg {
             position: absolute;
             inset: 0;
@@ -1691,16 +1863,19 @@
             z-index: 0;
             transition: all 0.2s;
         }
+
         .fnode.node-shape:hover .shape-bg-path {
             stroke: var(--a3);
             stroke-width: 3;
         }
+
         .fnode.node-shape.sel .shape-bg-path {
             stroke: var(--a3);
             stroke-width: 3;
 
             filter: drop-shadow(0 0 4px rgba(74, 84, 232, .5));
         }
+
         .shape-label {
             position: absolute;
             top: 50%;
@@ -1716,6 +1891,7 @@
             max-width: 90%;
             pointer-events: auto;
         }
+
         .shape-img {
             position: absolute;
             inset: 0;
@@ -1761,7 +1937,10 @@
         /* ── CANVAS FLOAT TOOLBAR (RedCanvas style) ── */
         #canvas-float {
             position: absolute;
-            bottom: auto; top: auto; left: auto; right: auto;
+            bottom: auto;
+            top: auto;
+            left: auto;
+            right: auto;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1774,7 +1953,7 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            background: rgba(255,255,255,0.96);
+            background: rgba(255, 255, 255, 0.96);
             border: 1px solid var(--border2);
             border-radius: 7px 7px 0 0;
             border-bottom: none;
@@ -1790,10 +1969,23 @@
             user-select: none;
             backdrop-filter: blur(10px);
         }
-        #cf-toggle:active { cursor: grabbing; }
-        #cf-toggle:hover { color: var(--a); }
-        #cf-toggle svg { transition: transform .25s; }
-        #canvas-float.hidden #cf-toggle svg { transform: rotate(180deg); }
+
+        #cf-toggle:active {
+            cursor: grabbing;
+        }
+
+        #cf-toggle:hover {
+            color: var(--a);
+        }
+
+        #cf-toggle svg {
+            transition: transform .25s;
+        }
+
+        #canvas-float.hidden #cf-toggle svg {
+            transform: rotate(180deg);
+        }
+
         #canvas-float.hidden #cf-toggle {
             border-radius: 7px;
             border: 1px solid var(--border2);
@@ -1803,17 +1995,18 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            background: rgba(255,255,255,0.96);
+            background: rgba(255, 255, 255, 0.96);
             border: 1px solid var(--border2);
             border-radius: 0 0 10px 10px;
             padding: 5px 8px;
-            box-shadow: 0 4px 24px rgba(0,0,0,.12);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, .12);
             backdrop-filter: blur(12px);
-            transition: max-height .25s cubic-bezier(.4,0,.2,1), opacity .2s, padding .2s;
+            transition: max-height .25s cubic-bezier(.4, 0, .2, 1), opacity .2s, padding .2s;
             overflow: hidden;
             max-height: 52px;
             opacity: 1;
         }
+
         #canvas-float.hidden #cf-bar {
             max-height: 0;
             padding-top: 0;
@@ -1840,8 +2033,16 @@
             position: relative;
             flex-shrink: 0;
         }
-        .cf:hover { background: var(--bg2); color: var(--t); }
-        .cf.on    { background: rgba(79,195,247,.12); color: var(--a); }
+
+        .cf:hover {
+            background: var(--bg2);
+            color: var(--t);
+        }
+
+        .cf.on {
+            background: rgba(79, 195, 247, .12);
+            color: var(--a);
+        }
 
         .cf-sep {
             width: 1px;
@@ -1965,7 +2166,7 @@
             display: flex;
             flex-direction: column;
             flex-shrink: 0;
-            transition: width .2s cubic-bezier(.4, 0, .2, 1), opacity .2s;
+            transition: width .25s cubic-bezier(0.4, 0, 0.2, 1), opacity .25s cubic-bezier(0.4, 0, 0.2, 1), margin .25s cubic-bezier(0.4, 0, 0.2, 1);
             overflow: hidden;
             z-index: 50
         }
@@ -1973,38 +2174,11 @@
         #rpanel.collapsed {
             width: 0;
             opacity: 0;
-            pointer-events: none
+            pointer-events: none;
+            margin-left: 0;
         }
 
-        .rp-tabs {
-            display: flex;
-            border-bottom: 1px solid var(--border);
-            flex-shrink: 0
-        }
 
-        .rp-tab {
-            flex: 1;
-            padding: 9px 0;
-            text-align: center;
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--t3);
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-            transition: all .12s;
-            text-transform: uppercase;
-            letter-spacing: .5px;
-            font-family: 'DM Mono', monospace
-        }
-
-        .rp-tab:hover {
-            color: var(--t2)
-        }
-
-        .rp-tab.on {
-            color: var(--a);
-            border-bottom-color: var(--a)
-        }
 
         .rp-scroll {
             overflow-y: auto;
@@ -2021,16 +2195,7 @@
             border-radius: 2px
         }
 
-        .rp-view {
-            display: none;
-            flex: 1;
-            flex-direction: column;
-            overflow: hidden
-        }
 
-        .rp-view.show {
-            display: flex
-        }
 
         .rg {
             margin-bottom: 14px
@@ -2281,11 +2446,13 @@
         }
 
         .conn-popup-inner {
-            background: var(--bg2);
-            border: 1.5px solid var(--border2);
-            border-radius: 10px;
-            box-shadow: var(--sh3);
-            padding: 5px 6px;
+            background: var(--s);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 6px 8px;
             display: flex;
             flex-direction: column;
             gap: 4px
@@ -2551,16 +2718,47 @@
 
         /* ── ANIMATIONS ── */
         /* ── CONNECTION FLOW ANIMATIONS (RedCanvas style) ── */
-        @keyframes flow-fwd { to { stroke-dashoffset: -16; } }
-        @keyframes flow-bwd { to { stroke-dashoffset:  16; } }
+        @keyframes flow-fwd {
+            to {
+                stroke-dashoffset: -16;
+            }
+        }
 
-        .ca-f     { stroke-dasharray: 6 6; animation: flow-fwd var(--ca-dur,0.8s) linear infinite; }
-        .ca-r     { stroke-dasharray: 6 6; animation: flow-bwd var(--ca-dur,0.8s) linear infinite; }
-        .ca-slow  { --ca-dur: 2s;    }
-        .ca-fast  { --ca-dur: 0.35s; }
-        .ca-vslow { --ca-dur: 4s;    }
-        .ca-vfast { --ca-dur: 0.18s; }
-        .ca-stop  { animation-play-state: paused; }
+        @keyframes flow-bwd {
+            to {
+                stroke-dashoffset: 16;
+            }
+        }
+
+        .ca-f {
+            stroke-dasharray: 6 6;
+            animation: flow-fwd var(--ca-dur, 0.8s) linear infinite;
+        }
+
+        .ca-r {
+            stroke-dasharray: 6 6;
+            animation: flow-bwd var(--ca-dur, 0.8s) linear infinite;
+        }
+
+        .ca-slow {
+            --ca-dur: 2s;
+        }
+
+        .ca-fast {
+            --ca-dur: 0.35s;
+        }
+
+        .ca-vslow {
+            --ca-dur: 4s;
+        }
+
+        .ca-vfast {
+            --ca-dur: 0.18s;
+        }
+
+        .ca-stop {
+            animation-play-state: paused;
+        }
 
         /* ── LOADING ── */
         #loading-screen {
@@ -2744,18 +2942,19 @@
         /* Draw Panel */
         .draw-panel {
             position: absolute;
-            left: 12px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
             display: flex;
             flex-direction: column;
             gap: 6px;
-            background: rgba(255, 255, 255, .95);
-            backdrop-filter: blur(18px);
+            background: var(--s);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             padding: 10px 8px;
-            border-radius: 18px;
-            border: 1px solid var(--border2);
-            box-shadow: 0 20px 45px rgba(15, 23, 65, .12);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .08);
             z-index: 200;
             opacity: 0;
             pointer-events: none;
@@ -2793,6 +2992,7 @@
         #dt-fill svg rect {
             fill: none !important;
         }
+
         #dt-fill.on svg rect {
             fill: currentColor !important;
         }
@@ -2852,14 +3052,70 @@
         }
 
         /* Draw color palette */
-.draw-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px}
-.dp-swatch{width:22px;height:22px;border-radius:5px;cursor:pointer;border:2px solid transparent;transition:all .13s}
-.dp-swatch:hover{transform:scale(1.15)}.dp-swatch.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
-/* Shape picker popup */
-.shape-picker{position:absolute;left:calc(100% + 8px);top:0;z-index:600;background:#ffffff;border-radius:16px;padding:8px;display:none;flex-direction:column;gap:6px;box-shadow:0 18px 40px rgba(15, 23, 65, .12);border:1px solid var(--border2);width:62px}
-.sp-item{width:40px;height:40px;border-radius:7px;display:grid;place-items:center;cursor:pointer;color:rgba(255,255,255,.6);transition:all .13s;border:1.5px solid transparent}
-.sp-item:hover{background:rgba(255,255,255,.1);color:#fff}
-.sp-item.on{background:#7c3aed;color:#fff;border-color:rgba(124,58,237,.5)}
+        .draw-palette {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3px;
+            padding: 4px
+        }
+
+        .dp-swatch {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all .13s
+        }
+
+        .dp-swatch:hover {
+            transform: scale(1.15)
+        }
+
+        .dp-swatch.on {
+            border-color: #fff;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, .3)
+        }
+
+        /* Shape picker popup */
+        .shape-picker {
+            position: absolute;
+            left: calc(100% + 8px);
+            top: 0;
+            z-index: 600;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: 0 18px 40px rgba(15, 23, 65, .12);
+            border: 1px solid var(--border2);
+            width: 62px
+        }
+
+        .sp-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 7px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            color: rgba(255, 255, 255, .6);
+            transition: all .13s;
+            border: 1.5px solid transparent
+        }
+
+        .sp-item:hover {
+            background: rgba(255, 255, 255, .1);
+            color: #fff
+        }
+
+        .sp-item.on {
+            background: #7c3aed;
+            color: #fff;
+            border-color: rgba(124, 58, 237, .5)
+        }
 
         .sp-item {
             width: 30px;
@@ -2873,7 +3129,7 @@
         }
 
         .sp-item:hover {
-            background: rgba(255,255,255,0.06);
+            background: rgba(255, 255, 255, 0.06);
             color: var(--t);
         }
 
@@ -2897,7 +3153,7 @@
 
         .dp-swatch.on {
             border-color: #fff;
-            box-shadow: 0 0 0 1px rgba(0,0,0,.5);
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, .5);
         }
 
         /* Cluster modal color swatches */
@@ -2940,7 +3196,7 @@
 
     <!-- TOPBAR -->
     <div id="topbar">
-        <button class="btn btn-ghost" onclick="toggleSidebar()" style="margin-right:12px;font-size:18px;padding:0 6px" title="Toggle Sidebar">☰</button>
+
         <a class="logo" href="#">
             <div class="logo-mark">{}</div>
             <span class="logo-text">Code<span>Nodes</span></span>
@@ -2958,34 +3214,36 @@
             <div class="vdiv"></div>
             <button id="dark-toggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
             <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()">📂 Open</button>
-            <input type="file" id="import-file" accept=".json,.codenodes" style="display:none" onchange="importMarkup(event)">
+            <input type="file" id="import-file" accept=".json,.codenodes" style="display:none"
+                onchange="importMarkup(event)">
             <button class="btn btn-ghost" onclick="openModal('export-bg')">⬇ Export</button>
             <button class="btn btn-ghost" onclick="fitView()">⊡ Fit</button>
             <button class="btn btn-run" onclick="runCode()">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                </svg>
                 Run
             </button>
             <button class="btn btn-accent" onclick="saveToLS()">💾 Save</button>
             <div class="vdiv"></div>
-            <button class="btn btn-ghost" onclick="toggleRPanel()" title="Toggle Properties">⊟ Props</button>
         </div>
     </div>
 
     <!-- TOOLBAR -->
     <div id="toolbar">
         <div class="tg">
-            <span class="tg-label">Add</span>
-            <div class="node-quick">
-                <div class="nq nq-code" onclick="addNodeOfType('label')" data-tip="Label" style="color:var(--t)">T Label</div>
-                <div class="nq nq-topic" onclick="addNodeOfType('link')" data-tip="Link" style="color:#0ea5e9">🔗 Link</div>
-                <div class="nq nq-branch" onclick="addNodeOfType('shape')" data-tip="Shape" style="color:#ec4899">⬟ Shape</div>
-                <div class="nq nq-branch" onclick="addNodeOfType('branch')" data-tip="Branch">⬡ Branch</div>
-                <div class="nq nq-topic" onclick="addNodeOfType('topic')" data-tip="Topic">◈ Topic</div>
-                <div class="nq nq-step" onclick="addNodeOfType('step')" data-tip="Step">▷ Step</div>
-                <div class="nq nq-code" onclick="addNodeOfType('code')" data-tip="Code">{ } Code</div>
-                <div class="nq" style="color:var(--clr-cmd)" onclick="addNodeOfType('cmd')" data-tip="Command">$ Cmd
-                </div>
-            </div>
+            <span class="tg-label">Tools</span>
+            <div class="tb on" id="tb-select" onclick="setTool('select',null)" data-tip="Select"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 3l14 9-7 1-3 6z" /></svg></div>
+            <div class="tb" id="tb-connect" onclick="setTool('connect',null)" data-tip="Connect" style="font-size:15px;font-weight:700">⟶</div>
+            <div class="tb" id="tb-pan" onclick="setTool('pan',null)" data-tip="Pan" style="font-size:14px">✋</div>
+            <div class="vdiv" style="margin:0 4px"></div>
+            <div class="tb" onclick="undo()" data-tip="Undo">↩</div>
+            <div class="tb" onclick="redo()" data-tip="Redo">↪</div>
+            <div class="tb" onclick="deleteSelected()" style="color:var(--rd)" data-tip="Delete">🗑</div>
+            <div class="vdiv" style="margin:0 4px"></div>
+            <div class="tb" onclick="doZoom(-1)" data-tip="Zoom Out">−</div>
+            <span class="zval" id="zoom-val" style="font-size:11px;font-weight:700;font-family:'DM Mono',monospace;margin:0 4px;color:var(--t2)">100%</span>
+            <div class="tb" onclick="doZoom(1)" data-tip="Zoom In">+</div>
         </div>
         <div class="tg">
             <span class="tg-label">Path</span>
@@ -3055,7 +3313,7 @@
                     <path d="M3 11V3a1 1 0 011-1h8" />
                 </svg>
             </div>
-            <div class="tb" onclick="toggleGrid()" id="tb-grid" data-tip="Toggle grid">
+            <div class="tb" onclick="toggleGrid()" id="tb-grid" data-tip="Change background">
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
                     <line x1="5" y1="1" x2="5" y2="15" />
                     <line x1="11" y1="1" x2="11" y2="15" />
@@ -3104,28 +3362,336 @@
 
     <!-- MAIN -->
     <div id="main">
+
         <!-- SIDEBAR -->
         <div id="sidebar">
-            <div class="sb-head">
-                <div class="sb-title">Node Library</div>
-                <div class="sb-search">
-                    <span style="color:var(--t3);font-size:11px;font-family:'DM Mono',monospace">⌕</span>
-                    <input type="text" id="node-search" placeholder="search nodes…" oninput="filterNodeLib()">
+            <div class="sb-nav">
+                <div class="sb-tabs">
+                    <div class="sb-tab on" onclick="toggleSidebarWithTab('shapes',this)" data-tip="Components" title="Components Library">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                    </div>
+                    <div class="sb-tab" onclick="toggleSidebarWithTab('templates',this)" data-tip="Templates" title="Templates">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="7" rx="1"/>
+                            <rect x="3" y="13" width="8" height="8" rx="1"/>
+                            <rect x="14" y="13" width="7" height="8" rx="1"/>
+                        </svg>
+                    </div>
+                    <div class="sb-tab" onclick="toggleSidebarWithTab('layers',this)" data-tip="Layers" title="Layers & Objects">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 4h12v4H6zM6 12h12v4H6zM6 20h12v2H6z"/>
+                        </svg>
+                    </div>
+                    <div style="height:1px;background:var(--border);margin:4px 0;width:24px;align-self:center"></div>
+                    <div class="sb-tab" onclick="toggleSidebarWithTab('node',this)" data-tip="Node Props" title="Node Properties">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="sb-tab" onclick="toggleSidebarWithTab('conn',this)" data-tip="Wire Props" title="Wire Properties">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                    </div>
+                    <div class="sb-tab" onclick="toggleSidebarWithTab('map',this)" data-tip="Knowledge Map" title="Knowledge Map">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
                 </div>
             </div>
-            <div class="sb-tabs">
-                <div class="sb-tab on" onclick="setSBTab('shapes',this)">Shapes</div>
-                <div class="sb-tab" onclick="setSBTab('templates',this)">Templates</div>
-                <div class="sb-tab" onclick="setSBTab('layers',this)">Layers</div>
-            </div>
-            <div class="sb-view show" id="sbv-shapes">
-                <div class="sb-scroll" id="node-lib-scroll"></div>
-            </div>
-            <div class="sb-view" id="sbv-templates">
-                <div class="sb-scroll" id="tmpl-list"></div>
-            </div>
-            <div class="sb-view" id="sbv-layers">
-                <div id="layers-list" style="flex:1;overflow-y:auto"></div>
+            
+            <div class="sb-content">
+                <div class="sb-head">
+                    <div class="sb-search">
+                        <span style="color:var(--t3);font-size:11px;font-family:'DM Mono',monospace">⌕</span>
+                        <input type="text" id="node-search" placeholder="search…" oninput="filterNodeLib()">
+                    </div>
+                </div>
+                <div class="sb-view show" id="sbv-shapes">
+                    <div class="sb-scroll" id="node-lib-scroll"></div>
+                </div>
+                <div class="sb-view" id="sbv-templates">
+                    <div class="sb-scroll" id="tmpl-list"></div>
+                </div>
+                <div class="sb-view" id="sbv-layers">
+                    <div id="layers-list" style="flex:1;overflow-y:auto"></div>
+                </div>
+                
+                <!-- Properties Views Merged into Sidebar -->
+                <div class="sb-view" id="sbv-node">
+                    <div class="rp-scroll">
+                        <div id="rp-empty" class="rp-empty">
+                            <span class="rp-empty-icon">◈</span>
+                            Select a node to edit its properties
+                        </div>
+                        <div id="rp-sel" style="display:none">
+                            <div class="rg">
+                                <div class="rl">Title</div>
+                                <input class="ri" id="rp-title" type="text" placeholder="Node title…"
+                                    oninput="updateSelTitle(this.value)">
+                            </div>
+                            <div class="rg">
+                                <div class="rl">Type</div>
+                                <div class="type-grid" id="rp-type-grid">
+                                    <div class="tg-btn" data-type="label" onclick="changeSelType('label',this)">
+                                        T<span>Label</span></div>
+                                    <div class="tg-btn" data-type="link" onclick="changeSelType('link',this)">
+                                        🔗<span>Link</span></div>
+                                    <div class="tg-btn" data-type="shape" onclick="changeSelType('shape',this)">
+                                        ⬟<span>Shape</span></div>
+                                    <div class="tg-btn" data-type="root" onclick="changeSelType('root',this)">
+                                        ⬡<span>Root</span></div>
+                                    <div class="tg-btn" data-type="branch" onclick="changeSelType('branch',this)">
+                                        ◈<span>Branch</span></div>
+                                    <div class="tg-btn" data-type="topic" onclick="changeSelType('topic',this)">
+                                        ▢<span>Topic</span></div>
+                                    <div class="tg-btn" data-type="step" onclick="changeSelType('step',this)">
+                                        ▷<span>Step</span></div>
+                                    <div class="tg-btn" data-type="code" onclick="changeSelType('code',this)">
+                                        {}<span>Code</span></div>
+                                    <div class="tg-btn" data-type="cmd" onclick="changeSelType('cmd',this)">
+                                        $<span>Cmd</span></div>
+                                </div>
+                            </div>
+                            <div class="rg" id="rp-shape-group" style="display:none">
+                                <div class="rl">Shape</div>
+                                <div class="type-grid" id="rp-shape-grid">
+                                    <div class="tg-btn on" data-shape="rectangle"
+                                        onclick="setSelShapeGeo('rectangle',this)"><svg width="14" height="14">
+                                            <rect x="1" y="2" width="12" height="10" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="oval" onclick="setSelShapeGeo('oval',this)"><svg
+                                            width="14" height="14">
+                                            <ellipse cx="7" cy="7" rx="6" ry="4" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="circle" onclick="setSelShapeGeo('circle',this)"><svg
+                                            width="14" height="14">
+                                            <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="diamond" onclick="setSelShapeGeo('diamond',this)"><svg
+                                            width="14" height="14">
+                                            <polygon points="7,1 13,7 7,13 1,7" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="parallelogram"
+                                        onclick="setSelShapeGeo('parallelogram',this)"><svg width="14" height="14">
+                                            <polygon points="4,2 14,2 10,14 0,14" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="triangle" onclick="setSelShapeGeo('triangle',this)"><svg
+                                            width="14" height="14">
+                                            <polygon points="7,1 13,13 1,13" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="hexagon" onclick="setSelShapeGeo('hexagon',this)"><svg
+                                            width="14" height="14">
+                                            <polygon points="7,1 13,4 13,10 7,13 1,10 1,4" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="cylinder" onclick="setSelShapeGeo('cylinder',this)"><svg
+                                            width="14" height="14">
+                                            <path d="M2,4 C2,1 12,1 12,4 L12,10 C12,13 2,13 2,10 Z" fill="none"
+                                                stroke="currentColor" stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="star" onclick="setSelShapeGeo('star',this)"><svg
+                                            width="14" height="14">
+                                            <polygon points="7,0 9,5 14,5 10,8 11.5,13 7,10 2.5,13 4,8 0,5 5,5" fill="none"
+                                                stroke="currentColor" stroke-width="1.5" />
+                                        </svg></div>
+                                    <div class="tg-btn" data-shape="cross" onclick="setSelShapeGeo('cross',this)"><svg
+                                            width="14" height="14">
+                                            <path d="M4,1 H10 V4 H13 V10 H10 V13 H4 V10 H1 V4 H4 Z" fill="none"
+                                                stroke="currentColor" stroke-width="1.5" />
+                                        </svg></div>
+                                </div>
+                                <div class="rl" style="margin-top:6px">Shape Image URL</div>
+                                <input class="ri" id="rp-shape-img" type="url" placeholder="https://..."
+                                    oninput="updateSelShapeImg(this.value)">
+                            </div>
+                            <div class="rg" id="rp-link-group" style="display:none">
+                                <div class="rl">Link URL</div>
+                                <input class="ri" type="url" id="rp-link" placeholder="https://"
+                                    oninput="updateSelLink(this.value)">
+                                <button class="rb" id="rp-link-open" style="display:none;margin-top:8px"
+                                    onclick="openSelLink()">Open Link <svg width="12" height="12" viewBox="0 0 16 16"
+                                        fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px">
+                                        <path d="M7 3H3a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-4M8 8l7-7M10 1h5v5" />
+                                    </svg></button>
+                            </div>
+                            <div class="rg" id="rp-content-group">
+                                <div class="rl">Content</div>
+                                <textarea class="ri-ta" id="rp-content" rows="3" placeholder="Description, notes…"
+                                    oninput="updateSelContent(this.value)"></textarea>
+                            </div>
+                            <div class="rg" id="rp-commands-group" style="display:none">
+                                <div class="rl">Commands</div>
+                                <textarea class="ri-ta rp-cmd-ta" id="rp-commands" rows="2" placeholder="$ npm install"
+                                    oninput="updateSelCommands(this.value)"></textarea>
+                            </div>
+                            <div class="rg" id="rp-code-group" style="display:none">
+                                <div class="rl">Code Snippet</div>
+                                <textarea class="ri-ta rp-code-ta" id="rp-code" rows="5" placeholder="# paste code here…"
+                                    oninput="updateSelCode(this.value)"></textarea>
+                            </div>
+                            <div class="rg">
+                                <div class="rl">Color Accent</div>
+                                <div class="csr" id="rp-colors">
+                                    <div class="csw" style="background:#4fc3f7" onclick="setSelColor('#4fc3f7',this)"></div>
+                                    <div class="csw" style="background:#7c4dff" onclick="setSelColor('#7c4dff',this)"></div>
+                                    <div class="csw" style="background:#ff4081" onclick="setSelColor('#ff4081',this)"></div>
+                                    <div class="csw" style="background:#00c853" onclick="setSelColor('#00c853',this)"></div>
+                                    <div class="csw" style="background:#2979ff" onclick="setSelColor('#2979ff',this)"></div>
+                                    <div class="csw" style="background:#f06292" onclick="setSelColor('#f06292',this)"></div>
+                                    <div class="csw" style="background:#ffb74d" onclick="setSelColor('#ffb74d',this)"></div>
+                                    <div class="csw" style="background:#fff176;border:1px solid var(--b2)"
+                                        onclick="setSelColor('#fff176',this)"></div>
+                                </div>
+                            </div>
+                            <div class="rg">
+                                <div class="rl">Position</div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+                                    <input class="ri" id="rp-x" type="number" placeholder="X" oninput="updateSelPos()">
+                                    <input class="ri" id="rp-y" type="number" placeholder="Y" oninput="updateSelPos()">
+                                </div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px">
+                                <button class="abtn accent" onclick="addChildToSel()">+ Add Child Node</button>
+                                <button class="abtn" onclick="duplicateSelected()">⧉ Duplicate</button>
+                                <button class="abtn" onclick="groupSelectedNodes()">⬡ Group Selection</button>
+                                <button class="abtn" onclick="applyStyleToType()">↺ Apply Style to Same Type</button>
+                                <button class="abtn" onclick="collapseNode()">⊟ Collapse / Expand</button>
+                                <button class="abtn red" onclick="deleteSelected()">🗑 Delete Node</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sb-view" id="sbv-conn">
+                    <div class="rp-scroll">
+                        <div
+                            style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px;font-family:'DM Mono',monospace">
+                            Global Defaults</div>
+                        <div class="rg">
+                            <div class="rl">Path</div>
+                            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+                                <div class="tg-btn on" id="gc-bezier" onclick="setGlobalConnType('bezier')">
+                                    <span>〜</span><span>Curved</span>
+                                </div>
+                                <div class="tg-btn" id="gc-step" onclick="setGlobalConnType('step')">
+                                    <span>⌐</span><span>Step</span>
+                                </div>
+                                <div class="tg-btn" id="gc-line" onclick="setGlobalConnType('line')">
+                                    <span>—</span><span>Line</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rg">
+                            <div class="rl">Direction</div>
+                            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
+                                <div class="tg-btn on" id="gd-fwd" onclick="setGlobalDir('fwd')">
+                                    <span>→</span><span>Fwd</span>
+                                </div>
+                                <div class="tg-btn" id="gd-rev" onclick="setGlobalDir('rev')"><span>←</span><span>Rev</span>
+                                </div>
+                                <div class="tg-btn" id="gd-bi" onclick="setGlobalDir('bi')"><span>↔</span><span>Both</span>
+                                </div>
+                                <div class="tg-btn" id="gd-none" onclick="setGlobalDir('none')">
+                                    <span>—</span><span>None</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rg">
+                            <div class="rl">Style</div>
+                            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
+                                <div class="tg-btn on" id="gs-flow" onclick="setGlobalDash('flow')" style="min-height:38px">
+                                    <svg width="24" height="5">
+                                        <path d="M0 2.5L24 2.5" stroke="currentColor" stroke-width="1.5"
+                                            stroke-dasharray="6 4" stroke-linecap="round" />
+                                    </svg><span>Flow</span>
+                                </div>
+                                <div class="tg-btn" id="gs-solid" onclick="setGlobalDash('solid')" style="min-height:38px">
+                                    <svg width="24" height="5">
+                                        <line x1="0" y1="2.5" x2="24" y2="2.5" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" />
+                                    </svg><span>Solid</span>
+                                </div>
+                                <div class="tg-btn" id="gs-dot" onclick="setGlobalDash('dot')" style="min-height:38px"><svg
+                                        width="24" height="5">
+                                        <path d="M0 2.5L24 2.5" stroke="currentColor" stroke-width="2"
+                                            stroke-dasharray="1 5" stroke-linecap="round" />
+                                    </svg><span>Dot</span></div>
+                                <div class="tg-btn" id="gs-dash" onclick="setGlobalDash('dash')" style="min-height:38px">
+                                    <svg width="24" height="5">
+                                        <path d="M0 2.5L24 2.5" stroke="currentColor" stroke-width="1.5"
+                                            stroke-dasharray="8 5" />
+                                    </svg><span>Dash</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rg">
+                            <div class="rl">Width</div>
+                            <div class="ws-row">
+                                <div class="ws-btn" id="gw-thin" onclick="setGlobalWidth(1,this)">Thin</div>
+                                <div class="ws-btn on" id="gw-norm" onclick="setGlobalWidth(2,this)">Normal</div>
+                                <div class="ws-btn" id="gw-thick" onclick="setGlobalWidth(4,this)">Thick</div>
+                            </div>
+                        </div>
+
+                        <div class="rg">
+                            <div class="rl">Color</div>
+                            <div class="csr">
+                                <div class="csw on" style="background:#4fc3f7" onclick="setGlobalColor('#4fc3f7',this)">
+                                </div>
+                                <div class="csw" style="background:#7c4dff" onclick="setGlobalColor('#7c4dff',this)"></div>
+                                <div class="csw" style="background:#ff4081" onclick="setGlobalColor('#ff4081',this)"></div>
+                                <div class="csw" style="background:#00c853" onclick="setGlobalColor('#00c853',this)"></div>
+                                <div class="csw" style="background:#2979ff" onclick="setGlobalColor('#2979ff',this)"></div>
+                                <div class="csw" style="background:#ffb74d" onclick="setGlobalColor('#ffb74d',this)"></div>
+                                <div class="csw" style="background:#ef9a9a" onclick="setGlobalColor('#ef9a9a',this)"></div>
+                                <div class="csw" style="background:#6b7280" onclick="setGlobalColor('#6b7280',this)"></div>
+                            </div>
+                        </div>
+                        <button class="abtn" onclick="applyGlobalToAll()" style="width:100%;margin-top:4px">↺ Apply to all
+                            connections</button>
+                        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+                            <div
+                                style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:8px;font-family:'DM Mono',monospace">
+                                Selected Wire</div>
+                            <div id="rp-conn-empty" class="rp-empty" style="padding:16px 0">Click a connection to edit it
+                            </div>
+                            <div id="rp-conn-sel" style="display:none">
+                                <div class="rg">
+                                    <div class="rl">Label</div>
+                                    <input class="ri" id="rc-label" type="text" placeholder="Yes / No / Error…"
+                                        oninput="setSelConnLabel(this.value)">
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:4px">
+                                    <button class="abtn" onclick="applyConnToAll()">↺ Apply style to all</button>
+                                    <button class="abtn red" onclick="deleteSelConn()">🗑 Delete Wire</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sb-view" id="sbv-map">
+                    <div class="rp-scroll">
+                        <div
+                            style="font-size:10px;font-weight:700;color:var(--t3);margin-bottom:10px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.8px">
+                            Knowledge Map</div>
+                        <div id="rp-map-tree"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -3136,106 +3702,181 @@
             <!-- Draw Panel -->
             <!-- DRAWING TOOLS PANEL -->
             <div class="draw-panel" id="draw-panel">
-              <div class="dt" data-tool="true" id="dt-pen" onclick="setDrawTool('pen')" title="">
-                <svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 L4 18 L8 16 Z"/><path d="M6 14 L12 4 C13 2,15 3,14 5 L8 16"/><line x1="4" y1="18" x2="1" y2="19"/></svg>
-                <span class="dt-tip">Pen</span>
-              </div>
-              <div class="dt" data-tool="true" id="dt-marker" onclick="setDrawTool('marker')" title="">
-                <svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 16 L12 4"/></svg>
-                <span class="dt-tip">Marker</span>
-              </div>
-              <div class="dt" data-tool="true" id="dt-eraser" onclick="setDrawTool('eraser')" title="">
-                <svg width="17" height="14" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 L8 3 L16 10 L9 15 Z"/><line x1="5" y1="15" x2="16" y2="15"/></svg>
-                <span class="dt-tip">Eraser</span>
-              </div>
-              <div class="dt-sep"></div>
-              <div class="dt" data-tool="true" id="dt-lasso" onclick="setDrawTool('lasso')" title="">
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2"><ellipse cx="9" cy="9" rx="8" ry="6"/></svg>
-                <span class="dt-tip">Lasso select</span>
-              </div>
-              <div class="dt" data-tool="true" id="dt-move" onclick="setDrawTool('move')" title="">
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1v16M1 9h16M9 1L6 4M9 1l3 3M9 17l-3-3M9 17l3-3M1 9l3-3M1 9l3 3M17 9l-3-3M17 9l-3 3"/></svg>
-                <span class="dt-tip">Move stroke</span>
-              </div>
-              <div class="dt" data-tool="true" id="dt-line" onclick="setDrawTool('line')" title="">
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="16" x2="16" y2="2"/></svg>
-                <span class="dt-tip">Line</span>
-              </div>
-              <div class="dt-sep"></div>
-              <!-- Shape detect -->
-              <div class="dt" data-tool="true" id="dt-shape" onclick="setDrawTool('shape')" title="">
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="7" height="7" rx="1"/><circle cx="13" cy="13" r="4"/></svg>
-                <span class="dt-tip">Detect shapes</span>
-              </div>
-              <!-- Shape picker trigger -->
-              <div class="dt" data-tool="true" id="dt-shapepick" onclick="toggleShapePicker(event)" title="">
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="14" height="14" rx="2"/></svg>
-                <span class="dt-tip">Shapes</span>
-              </div>
-              <div class="shape-picker" id="shape-picker">
-                <div class="sp-item on" id="sp-rect" onclick="selectShape('rect',this)" title="Rectangle">
-                  <svg width="20" height="16" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="20" height="16" rx="2"/></svg>
+                <div class="dt" data-tool="true" id="dt-pen" onclick="setDrawTool('pen')" title="">
+                    <svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 14 L4 18 L8 16 Z" />
+                        <path d="M6 14 L12 4 C13 2,15 3,14 5 L8 16" />
+                        <line x1="4" y1="18" x2="1" y2="19" />
+                    </svg>
+                    <span class="dt-tip">Pen</span>
                 </div>
-                <div class="sp-item" id="sp-oval" onclick="selectShape('oval',this)" title="Oval">
-                  <svg width="20" height="14" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="11" cy="8" rx="10" ry="7"/></svg>
+                <div class="dt" data-tool="true" id="dt-marker" onclick="setDrawTool('marker')" title="">
+                    <svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round">
+                        <path d="M4 16 L12 4" />
+                    </svg>
+                    <span class="dt-tip">Marker</span>
                 </div>
-                <div class="sp-item" id="sp-circle" onclick="selectShape('circle',this)" title="Circle">
-                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="9"/></svg>
+                <div class="dt" data-tool="true" id="dt-eraser" onclick="setDrawTool('eraser')" title="">
+                    <svg width="17" height="14" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12 L8 3 L16 10 L9 15 Z" />
+                        <line x1="5" y1="15" x2="16" y2="15" />
+                    </svg>
+                    <span class="dt-tip">Eraser</span>
                 </div>
-                <div class="sp-item" id="sp-diamond" onclick="selectShape('diamond',this)" title="Diamond">
-                  <svg width="16" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="9,1 17,10 9,19 1,10"/></svg>
+                <div class="dt-sep"></div>
+                <div class="dt" data-tool="true" id="dt-lasso" onclick="setDrawTool('lasso')" title="">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-dasharray="3 2">
+                        <ellipse cx="9" cy="9" rx="8" ry="6" />
+                    </svg>
+                    <span class="dt-tip">Lasso select</span>
                 </div>
-                <div class="sp-item" id="sp-parallelogram" onclick="selectShape('parallelogram',this)" title="Parallelogram">
-                  <svg width="20" height="14" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="4,1 21,1 18,15 1,15"/></svg>
+                <div class="dt" data-tool="true" id="dt-move" onclick="setDrawTool('move')" title="">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M9 1v16M1 9h16M9 1L6 4M9 1l3 3M9 17l-3-3M9 17l3-3M1 9l3-3M1 9l3 3M17 9l-3-3M17 9l-3 3" />
+                    </svg>
+                    <span class="dt-tip">Move stroke</span>
                 </div>
-                <div class="sp-item" id="sp-triangle" onclick="selectShape('triangle',this)" title="Triangle">
-                  <svg width="20" height="17" viewBox="0 0 22 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="11,1 21,18 1,18"/></svg>
+                <div class="dt" data-tool="true" id="dt-line" onclick="setDrawTool('line')" title="">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round">
+                        <line x1="2" y1="16" x2="16" y2="2" />
+                    </svg>
+                    <span class="dt-tip">Line</span>
                 </div>
-                <div class="sp-item" id="sp-hexagon" onclick="selectShape('hexagon',this)" title="Hexagon">
-                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="10,1 19,5.5 19,14.5 10,19 1,14.5 1,5.5"/></svg>
+                <div class="dt-sep"></div>
+                <!-- Shape detect -->
+                <div class="dt" data-tool="true" id="dt-shape" onclick="setDrawTool('shape')" title="">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor"
+                        stroke-width="1.6">
+                        <rect x="2" y="2" width="7" height="7" rx="1" />
+                        <circle cx="13" cy="13" r="4" />
+                    </svg>
+                    <span class="dt-tip">Detect shapes</span>
                 </div>
-                <div class="sp-item" id="sp-cylinder" onclick="selectShape('cylinder',this)" title="Cylinder">
-                  <svg width="16" height="19" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="9" cy="5" rx="8" ry="3"/><ellipse cx="9" cy="17" rx="8" ry="3"/><line x1="1" y1="5" x2="1" y2="17"/><line x1="17" y1="5" x2="17" y2="17"/></svg>
+                <!-- Shape picker trigger -->
+                <div class="dt" data-tool="true" id="dt-shapepick" onclick="toggleShapePicker(event)" title="">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="14" height="14" rx="2" />
+                    </svg>
+                    <span class="dt-tip">Shapes</span>
                 </div>
-                <div class="sp-item" id="sp-star" onclick="selectShape('star',this)" title="Star">
-                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="10,1 12.4,7.3 19,7.6 14,12 15.7,18.5 10,15 4.3,18.5 6,12 1,7.6 7.6,7.3"/></svg>
+                <div class="shape-picker" id="shape-picker">
+                    <div class="sp-item on" id="sp-rect" onclick="selectShape('rect',this)" title="Rectangle">
+                        <svg width="20" height="16" viewBox="0 0 22 18" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="1" width="20" height="16" rx="2" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-oval" onclick="selectShape('oval',this)" title="Oval">
+                        <svg width="20" height="14" viewBox="0 0 22 16" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <ellipse cx="11" cy="8" rx="10" ry="7" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-circle" onclick="selectShape('circle',this)" title="Circle">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <circle cx="10" cy="10" r="9" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-diamond" onclick="selectShape('diamond',this)" title="Diamond">
+                        <svg width="16" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linejoin="round">
+                            <polygon points="9,1 17,10 9,19 1,10" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-parallelogram" onclick="selectShape('parallelogram',this)"
+                        title="Parallelogram">
+                        <svg width="20" height="14" viewBox="0 0 22 16" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linejoin="round">
+                            <polygon points="4,1 21,1 18,15 1,15" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-triangle" onclick="selectShape('triangle',this)" title="Triangle">
+                        <svg width="20" height="17" viewBox="0 0 22 19" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linejoin="round">
+                            <polygon points="11,1 21,18 1,18" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-hexagon" onclick="selectShape('hexagon',this)" title="Hexagon">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linejoin="round">
+                            <polygon points="10,1 19,5.5 19,14.5 10,19 1,14.5 1,5.5" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-cylinder" onclick="selectShape('cylinder',this)" title="Cylinder">
+                        <svg width="16" height="19" viewBox="0 0 18 22" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <ellipse cx="9" cy="5" rx="8" ry="3" />
+                            <ellipse cx="9" cy="17" rx="8" ry="3" />
+                            <line x1="1" y1="5" x2="1" y2="17" />
+                            <line x1="17" y1="5" x2="17" y2="17" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-star" onclick="selectShape('star',this)" title="Star">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linejoin="round">
+                            <polygon points="10,1 12.4,7.3 19,7.6 14,12 15.7,18.5 10,15 4.3,18.5 6,12 1,7.6 7.6,7.3" />
+                        </svg>
+                    </div>
+                    <div class="sp-item" id="sp-cross" onclick="selectShape('cross',this)" title="Cross/X">
+                        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round">
+                            <line x1="2" y1="2" x2="16" y2="16" />
+                            <line x1="16" y1="2" x2="2" y2="16" />
+                        </svg>
+                    </div>
                 </div>
-                <div class="sp-item" id="sp-cross" onclick="selectShape('cross',this)" title="Cross/X">
-                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="2" x2="16" y2="16"/><line x1="16" y1="2" x2="2" y2="16"/></svg>
+                <div class="dt-sep"></div>
+                <!-- Draw color -->
+                <div class="dt" id="dt-color" onclick="toggleDrawPalette(event)" title="" style="overflow:hidden">
+                    <div id="dt-color-dot"
+                        style="width:20px;height:20px;border-radius:50%;background:#4a54e8;border:2px solid rgba(255,255,255,.3)">
+                    </div>
+                    <span class="dt-tip">Color</span>
                 </div>
-              </div>
-              <div class="dt-sep"></div>
-              <!-- Draw color -->
-              <div class="dt" id="dt-color" onclick="toggleDrawPalette(event)" title="" style="overflow:hidden">
-                <div id="dt-color-dot" style="width:20px;height:20px;border-radius:50%;background:#4a54e8;border:2px solid rgba(255,255,255,.3)"></div>
-                <span class="dt-tip">Color</span>
-              </div>
-              <div class="dt" id="dt-fill" onclick="toggleDrawFill()" title="">
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="10" height="8" fill="currentColor"/><path d="M5 6 L13 6 L13 4 L10 2 L8 2 L5 4 Z" fill="none"/></svg>
-                <span class="dt-tip">Fill</span>
-              </div>
-              <!-- Close -->
-              <div class="dt-sep"></div>
-              <div class="dt" onclick="toggleDrawMode()" title="" style="color:rgba(220,44,44,.7)">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
-                <span class="dt-tip">Close</span>
-              </div>
+                <div class="dt" id="dt-fill" onclick="toggleDrawFill()" title="">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="6" width="10" height="8" fill="currentColor" />
+                        <path d="M5 6 L13 6 L13 4 L10 2 L8 2 L5 4 Z" fill="none" />
+                    </svg>
+                    <span class="dt-tip">Fill</span>
+                </div>
+                <!-- Close -->
+                <div class="dt-sep"></div>
+                <div class="dt" onclick="toggleDrawMode()" title="" style="color:rgba(220,44,44,.7)">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round">
+                        <line x1="1" y1="1" x2="11" y2="11" />
+                        <line x1="11" y1="1" x2="1" y2="11" />
+                    </svg>
+                    <span class="dt-tip">Close</span>
+                </div>
             </div>
 
             <!-- DRAW COLOR PALETTE POPUP -->
-            <div id="draw-palette-popup" style="position:absolute;left:56px;bottom:30px;z-index:205;background:#2a2d3e;border-radius:10px;padding:6px;display:none;flex-direction:row;flex-wrap:wrap;width:108px;gap:4px;box-shadow:0 8px 32px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)">
-              <div class="dp-swatch on" style="background:#4a54e8" onclick="setDrawColor('#4a54e8',this)"></div>
-              <div class="dp-swatch" style="background:#7c3aed" onclick="setDrawColor('#7c3aed',this)"></div>
-              <div class="dp-swatch" style="background:#0aaf6e" onclick="setDrawColor('#0aaf6e',this)"></div>
-              <div class="dp-swatch" style="background:#d43080" onclick="setDrawColor('#d43080',this)"></div>
-              <div class="dp-swatch" style="background:#e8900a" onclick="setDrawColor('#e8900a',this)"></div>
-              <div class="dp-swatch" style="background:#dc2c2c" onclick="setDrawColor('#dc2c2c',this)"></div>
-              <div class="dp-swatch" style="background:#0988b0" onclick="setDrawColor('#0988b0',this)"></div>
-              <div class="dp-swatch" style="background:#ffffff" onclick="setDrawColor('#ffffff',this)"></div>
-              <div class="dp-swatch" style="background:#c8cedf" onclick="setDrawColor('#c8cedf',this)"></div>
-              <div class="dp-swatch" style="background:#8f9ab8" onclick="setDrawColor('#8f9ab8',this)"></div>
-              <div class="dp-swatch" style="background:#505878" onclick="setDrawColor('#505878',this)"></div>
-              <div class="dp-swatch" style="background:#1a1d2e" onclick="setDrawColor('#1a1d2e',this)"></div>
+            <div id="draw-palette-popup"
+                style="position:absolute;left:56px;bottom:30px;z-index:205;background:#2a2d3e;border-radius:10px;padding:6px;display:none;flex-direction:row;flex-wrap:wrap;width:108px;gap:4px;box-shadow:0 8px 32px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)">
+                <div class="dp-swatch on" style="background:#4a54e8" onclick="setDrawColor('#4a54e8',this)"></div>
+                <div class="dp-swatch" style="background:#7c3aed" onclick="setDrawColor('#7c3aed',this)"></div>
+                <div class="dp-swatch" style="background:#0aaf6e" onclick="setDrawColor('#0aaf6e',this)"></div>
+                <div class="dp-swatch" style="background:#d43080" onclick="setDrawColor('#d43080',this)"></div>
+                <div class="dp-swatch" style="background:#e8900a" onclick="setDrawColor('#e8900a',this)"></div>
+                <div class="dp-swatch" style="background:#dc2c2c" onclick="setDrawColor('#dc2c2c',this)"></div>
+                <div class="dp-swatch" style="background:#0988b0" onclick="setDrawColor('#0988b0',this)"></div>
+                <div class="dp-swatch" style="background:#ffffff" onclick="setDrawColor('#ffffff',this)"></div>
+                <div class="dp-swatch" style="background:#c8cedf" onclick="setDrawColor('#c8cedf',this)"></div>
+                <div class="dp-swatch" style="background:#8f9ab8" onclick="setDrawColor('#8f9ab8',this)"></div>
+                <div class="dp-swatch" style="background:#505878" onclick="setDrawColor('#505878',this)"></div>
+                <div class="dp-swatch" style="background:#1a1d2e" onclick="setDrawColor('#1a1d2e',this)"></div>
             </div>
 
             <!-- SHAPE PICKER POPUP -->
@@ -3326,34 +3967,7 @@
                 </div>
             </div>
 
-            <!-- Canvas float toolbar -->
-            <div id="canvas-float">
-                <div id="cf-toggle">
-                    <span id="cf-arrow" onclick="toggleFloatBar()" title="Hide/show toolbar" style="padding:2px 6px;cursor:pointer;display:flex;align-items:center;">
-                        <svg id="cf-arrow-svg" width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,4 4,1 7,4"/></svg>
-                    </span>
-                    <span id="cf-drag-handle" title="Drag to move" style="padding:2px 8px 2px 2px;cursor:grab;font-size:9px;font-weight:700;color:var(--t3);letter-spacing:.5px;text-transform:uppercase;font-family:'DM Mono',monospace;user-select:none;">Tools</span>
-                </div>
-                <div id="cf-bar">
-                    <div class="cf on" id="cf-v" onclick="setTool('select',null)" data-tip="Select"><svg width="10"
-                            height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M5 3l14 9-7 1-3 6z" />
-                        </svg></div>
-                    <div class="cf" id="cf-c" onclick="setTool('connect',null)" data-tip="Connect"
-                        style="font-size:12px;font-weight:700">⟶</div>
-                    <div class="cf" id="cf-h" onclick="setTool('pan',null)" data-tip="Pan" style="font-size:13px">✋</div>
-                    <div class="cf-sep"></div>
-                    <div class="cf" onclick="undo()" data-tip="Undo">↩</div>
-                    <div class="cf" onclick="redo()" data-tip="Redo">↪</div>
-                    <div class="cf-sep"></div>
-                    <div class="cf" onclick="deleteSelected()" style="color:var(--rd)" data-tip="Delete">🗑</div>
-                    <div class="cf-sep"></div>
-                    <div class="zbtn" onclick="doZoom(-1)">−</div>
-                    <span class="zval" id="zoom-val">100%</span>
-                    <div class="zbtn" onclick="doZoom(1)">+</div>
-                    <div class="zbtn" onclick="fitView()" title="Fit">⊡</div>
-                </div>
-            </div>
+
 
             <div id="stats-pill">
                 <span><span class="sp-val" id="stat-nodes">0</span> nodes</span>
@@ -3364,242 +3978,7 @@
             </div>
         </div>
 
-        <div class="resizer" id="right-resizer"></div>
 
-        <!-- RIGHT PANEL -->
-        <div id="rpanel">
-            <div class="rp-tabs">
-                <div class="rp-tab on" onclick="switchRPTab(this,'node')">Node</div>
-                <div class="rp-tab" onclick="switchRPTab(this,'conn')">Connections</div>
-                <div class="rp-tab" onclick="switchRPTab(this,'map')">Map</div>
-            </div>
-
-            <!-- Node props -->
-            <div class="rp-view show" id="rpv-node">
-                <div class="rp-scroll">
-                    <div id="rp-empty" class="rp-empty">
-                        <span class="rp-empty-icon">◈</span>
-                        Select a node to edit its properties
-                    </div>
-                    <div id="rp-sel" style="display:none">
-                        <div class="rg">
-                            <div class="rl">Title</div>
-                            <input class="ri" id="rp-title" type="text" placeholder="Node title…"
-                                oninput="updateSelTitle(this.value)">
-                        </div>
-                        <div class="rg">
-                            <div class="rl">Type</div>
-                            <div class="type-grid" id="rp-type-grid">
-                                <div class="tg-btn" data-type="label" onclick="changeSelType('label',this)">
-                                    T<span>Label</span></div>
-                                <div class="tg-btn" data-type="link" onclick="changeSelType('link',this)">
-                                    🔗<span>Link</span></div>
-                                <div class="tg-btn" data-type="shape" onclick="changeSelType('shape',this)">
-                                    ⬟<span>Shape</span></div>
-                                <div class="tg-btn" data-type="root" onclick="changeSelType('root',this)">
-                                    ⬡<span>Root</span></div>
-                                <div class="tg-btn" data-type="branch" onclick="changeSelType('branch',this)">
-                                    ◈<span>Branch</span></div>
-                                <div class="tg-btn" data-type="topic" onclick="changeSelType('topic',this)">
-                                    ▢<span>Topic</span></div>
-                                <div class="tg-btn" data-type="step" onclick="changeSelType('step',this)">
-                                    ▷<span>Step</span></div>
-                                <div class="tg-btn" data-type="code" onclick="changeSelType('code',this)">
-                                    {}<span>Code</span></div>
-                                <div class="tg-btn" data-type="cmd" onclick="changeSelType('cmd',this)">
-                                    $<span>Cmd</span></div>
-                            </div>
-                        </div>
-                        <div class="rg" id="rp-shape-group" style="display:none">
-                            <div class="rl">Shape</div>
-                            <div class="type-grid" id="rp-shape-grid">
-                                <div class="tg-btn on" data-shape="rectangle" onclick="setSelShapeGeo('rectangle',this)"><svg width="14" height="14"><rect x="1" y="2" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="oval" onclick="setSelShapeGeo('oval',this)"><svg width="14" height="14"><ellipse cx="7" cy="7" rx="6" ry="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="circle" onclick="setSelShapeGeo('circle',this)"><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="diamond" onclick="setSelShapeGeo('diamond',this)"><svg width="14" height="14"><polygon points="7,1 13,7 7,13 1,7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="parallelogram" onclick="setSelShapeGeo('parallelogram',this)"><svg width="14" height="14"><polygon points="4,2 14,2 10,14 0,14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="triangle" onclick="setSelShapeGeo('triangle',this)"><svg width="14" height="14"><polygon points="7,1 13,13 1,13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="hexagon" onclick="setSelShapeGeo('hexagon',this)"><svg width="14" height="14"><polygon points="7,1 13,4 13,10 7,13 1,10 1,4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="cylinder" onclick="setSelShapeGeo('cylinder',this)"><svg width="14" height="14"><path d="M2,4 C2,1 12,1 12,4 L12,10 C12,13 2,13 2,10 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="star" onclick="setSelShapeGeo('star',this)"><svg width="14" height="14"><polygon points="7,0 9,5 14,5 10,8 11.5,13 7,10 2.5,13 4,8 0,5 5,5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                                <div class="tg-btn" data-shape="cross" onclick="setSelShapeGeo('cross',this)"><svg width="14" height="14"><path d="M4,1 H10 V4 H13 V10 H10 V13 H4 V10 H1 V4 H4 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-                            </div>
-                            <div class="rl" style="margin-top:6px">Shape Image URL</div>
-                            <input class="ri" id="rp-shape-img" type="url" placeholder="https://..." oninput="updateSelShapeImg(this.value)">
-                        </div>
-                        <div class="rg" id="rp-link-group" style="display:none">
-                            <div class="rl">Link URL</div>
-                            <input class="ri" type="url" id="rp-link" placeholder="https://"
-                                oninput="updateSelLink(this.value)">
-                            <button class="rb" id="rp-link-open" style="display:none;margin-top:8px" onclick="openSelLink()">Open Link <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px"><path d="M7 3H3a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-4M8 8l7-7M10 1h5v5"/></svg></button>
-                        </div>
-                        <div class="rg" id="rp-content-group">
-                            <div class="rl">Content</div>
-                            <textarea class="ri-ta" id="rp-content" rows="3" placeholder="Description, notes…"
-                                oninput="updateSelContent(this.value)"></textarea>
-                        </div>
-                        <div class="rg" id="rp-commands-group" style="display:none">
-                            <div class="rl">Commands</div>
-                            <textarea class="ri-ta rp-cmd-ta" id="rp-commands" rows="2" placeholder="$ npm install"
-                                oninput="updateSelCommands(this.value)"></textarea>
-                        </div>
-                        <div class="rg" id="rp-code-group" style="display:none">
-                            <div class="rl">Code Snippet</div>
-                            <textarea class="ri-ta rp-code-ta" id="rp-code" rows="5" placeholder="# paste code here…"
-                                oninput="updateSelCode(this.value)"></textarea>
-                        </div>
-                        <div class="rg">
-                            <div class="rl">URL Link</div>
-                            <div style="display:flex;gap:4px">
-                                <input class="ri" id="rp-link" type="text" placeholder="https://…"
-                                    oninput="updateSelLink(this.value)" style="flex:1">
-                                <button class="abtn" id="rp-link-open"
-                                    style="width:auto;padding:0 10px;margin:0;display:none"
-                                    onclick="openSelLink()">↗</button>
-                            </div>
-                        </div>
-                        <div class="rg">
-                            <div class="rl">Color Accent</div>
-                            <div class="csr" id="rp-colors">
-                                <div class="csw" style="background:#4fc3f7" onclick="setSelColor('#4fc3f7',this)"></div>
-                                <div class="csw" style="background:#7c4dff" onclick="setSelColor('#7c4dff',this)"></div>
-                                <div class="csw" style="background:#ff4081" onclick="setSelColor('#ff4081',this)"></div>
-                                <div class="csw" style="background:#00c853" onclick="setSelColor('#00c853',this)"></div>
-                                <div class="csw" style="background:#2979ff" onclick="setSelColor('#2979ff',this)"></div>
-                                <div class="csw" style="background:#f06292" onclick="setSelColor('#f06292',this)"></div>
-                                <div class="csw" style="background:#ffb74d" onclick="setSelColor('#ffb74d',this)"></div>
-                                <div class="csw" style="background:#fff176;border:1px solid var(--b2)" onclick="setSelColor('#fff176',this)"></div>
-                            </div>
-                        </div>
-                        <div class="rg">
-                            <div class="rl">Position</div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
-                                <input class="ri" id="rp-x" type="number" placeholder="X" oninput="updateSelPos()">
-                                <input class="ri" id="rp-y" type="number" placeholder="Y" oninput="updateSelPos()">
-                            </div>
-                        </div>
-                        <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px">
-                            <button class="abtn accent" onclick="addChildToSel()">+ Add Child Node</button>
-                            <button class="abtn" onclick="duplicateSelected()">⧉ Duplicate</button>
-                            <button class="abtn" onclick="groupSelectedNodes()">⬡ Group Selection</button>
-                            <button class="abtn" onclick="applyStyleToType()">↺ Apply Style to Same Type</button>
-                            <button class="abtn" onclick="collapseNode()">⊟ Collapse / Expand</button>
-                            <button class="abtn red" onclick="deleteSelected()">🗑 Delete Node</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Connection props -->
-            <div class="rp-view" id="rpv-conn">
-                <div class="rp-scroll">
-                    <div
-                        style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px;font-family:'DM Mono',monospace">
-                        Global Defaults</div>
-                    <div class="rg">
-                        <div class="rl">Path</div>
-                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
-                            <div class="tg-btn on" id="gc-bezier" onclick="setGlobalConnType('bezier')">
-                                <span>〜</span><span>Curved</span></div>
-                            <div class="tg-btn" id="gc-step" onclick="setGlobalConnType('step')">
-                                <span>⌐</span><span>Step</span></div>
-                            <div class="tg-btn" id="gc-line" onclick="setGlobalConnType('line')">
-                                <span>—</span><span>Line</span></div>
-                        </div>
-                    </div>
-                    <div class="rg">
-                        <div class="rl">Direction</div>
-                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
-                            <div class="tg-btn on" id="gd-fwd" onclick="setGlobalDir('fwd')">
-                                <span>→</span><span>Fwd</span></div>
-                            <div class="tg-btn" id="gd-rev" onclick="setGlobalDir('rev')"><span>←</span><span>Rev</span>
-                            </div>
-                            <div class="tg-btn" id="gd-bi" onclick="setGlobalDir('bi')"><span>↔</span><span>Both</span>
-                            </div>
-                            <div class="tg-btn" id="gd-none" onclick="setGlobalDir('none')">
-                                <span>—</span><span>None</span></div>
-                        </div>
-                    </div>
-                    <div class="rg">
-                        <div class="rl">Style</div>
-                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
-                            <div class="tg-btn on" id="gs-flow" onclick="setGlobalDash('flow')" style="min-height:38px">
-                                <svg width="24" height="5">
-                                    <path d="M0 2.5L24 2.5" stroke="currentColor" stroke-width="1.5"
-                                        stroke-dasharray="6 4" stroke-linecap="round" />
-                                </svg><span>Flow</span></div>
-                            <div class="tg-btn" id="gs-solid" onclick="setGlobalDash('solid')" style="min-height:38px">
-                                <svg width="24" height="5">
-                                    <line x1="0" y1="2.5" x2="24" y2="2.5" stroke="currentColor" stroke-width="1.5"
-                                        stroke-linecap="round" />
-                                </svg><span>Solid</span></div>
-                            <div class="tg-btn" id="gs-dot" onclick="setGlobalDash('dot')" style="min-height:38px"><svg
-                                    width="24" height="5">
-                                    <path d="M0 2.5L24 2.5" stroke="currentColor" stroke-width="2"
-                                        stroke-dasharray="1 5" stroke-linecap="round" />
-                                </svg><span>Dot</span></div>
-                            <div class="tg-btn" id="gs-dash" onclick="setGlobalDash('dash')" style="min-height:38px">
-                                <svg width="24" height="5">
-                                    <path d="M0 2.5L24 2.5" stroke="currentColor" stroke-width="1.5"
-                                        stroke-dasharray="8 5" />
-                                </svg><span>Dash</span></div>
-                        </div>
-                    </div>
-                    <div class="rg">
-                        <div class="rl">Width</div>
-                        <div class="ws-row">
-                            <div class="ws-btn" id="gw-thin" onclick="setGlobalWidth(1,this)">Thin</div>
-                            <div class="ws-btn on" id="gw-norm" onclick="setGlobalWidth(2,this)">Normal</div>
-                            <div class="ws-btn" id="gw-thick" onclick="setGlobalWidth(4,this)">Thick</div>
-                        </div>
-                    </div>
-
-                    <div class="rg">
-                        <div class="rl">Color</div>
-                        <div class="csr">
-                            <div class="csw on" style="background:#4fc3f7" onclick="setGlobalColor('#4fc3f7',this)"></div>
-                            <div class="csw" style="background:#7c4dff" onclick="setGlobalColor('#7c4dff',this)"></div>
-                            <div class="csw" style="background:#ff4081" onclick="setGlobalColor('#ff4081',this)"></div>
-                            <div class="csw" style="background:#00c853" onclick="setGlobalColor('#00c853',this)"></div>
-                            <div class="csw" style="background:#2979ff" onclick="setGlobalColor('#2979ff',this)"></div>
-                            <div class="csw" style="background:#ffb74d" onclick="setGlobalColor('#ffb74d',this)"></div>
-                            <div class="csw" style="background:#ef9a9a" onclick="setGlobalColor('#ef9a9a',this)"></div>
-                            <div class="csw" style="background:#6b7280" onclick="setGlobalColor('#6b7280',this)"></div>
-                        </div>
-                    </div>
-                    <button class="abtn" onclick="applyGlobalToAll()" style="width:100%;margin-top:4px">↺ Apply to all
-                        connections</button>
-                    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-                        <div
-                            style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:8px;font-family:'DM Mono',monospace">
-                            Selected Wire</div>
-                        <div id="rp-conn-empty" class="rp-empty" style="padding:16px 0">Click a connection to edit it
-                        </div>
-                        <div id="rp-conn-sel" style="display:none">
-                            <div class="rg">
-                                <div class="rl">Label</div>
-                                <input class="ri" id="rc-label" type="text" placeholder="Yes / No / Error…"
-                                    oninput="setSelConnLabel(this.value)">
-                            </div>
-                            <div style="display:flex;flex-direction:column;gap:4px">
-                                <button class="abtn" onclick="applyConnToAll()">↺ Apply style to all</button>
-                                <button class="abtn red" onclick="deleteSelConn()">🗑 Delete Wire</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Map -->
-            <div class="rp-view" id="rpv-map">
-                <div class="rp-scroll">
-                    <div
-                        style="font-size:10px;font-weight:700;color:var(--t3);margin-bottom:10px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.8px">
-                        Knowledge Map</div>
-                    <div id="rp-map-tree"></div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- STATUSBAR -->
@@ -3709,15 +4088,15 @@
 
         // ── Node library definition ──
         const NODE_DEFS = [
-            { type: 'label', label: 'Label Node', icon: 'T', desc: 'Text label', color: '#1a1d2e', cat: 'Core' },
-            { type: 'link', label: 'Link', icon: '🔗', desc: 'Hyperlink node', color: '#0ea5e9', cat: 'Core' },
-            { type: 'shape', label: 'Shape', icon: '⬟', desc: 'Geometric shape', color: '#ec4899', cat: 'Core' },
-            { type: 'root', label: 'Root Node', icon: '⬡', desc: 'Central concept', color: '#4fc3f7', cat: 'Core' },
-            { type: 'branch', label: 'Branch', icon: '◈', desc: 'Major category', color: '#b39ddb', cat: 'Core' },
-            { type: 'topic', label: 'Topic', icon: '▢', desc: 'Subtopic / section', color: '#80cbc4', cat: 'Core' },
-            { type: 'step', label: 'Step', icon: '▷', desc: 'Action or procedure', color: '#ffb74d', cat: 'Core' },
-            { type: 'code', label: 'Code Block', icon: '{}', desc: 'Code snippet', color: '#a5d6a7', cat: 'Dev' },
-            { type: 'cmd', label: 'Command', icon: '$', desc: 'Shell / CLI command', color: '#ef9a9a', cat: 'Dev' },
+            { type: 'label',  label: 'Label Node',  icon: 'T',  desc: 'Text label',           color: '#334155', cat: 'Core' },
+            { type: 'link',   label: 'Link',        icon: '🔗', desc: 'Hyperlink node',        color: '#0ea5e9', cat: 'Core' },
+            { type: 'shape',  label: 'Shape',       icon: '⬟', desc: 'Geometric shape',       color: '#d946ef', cat: 'Core' },
+            { type: 'root',   label: 'Root Node',   icon: '⬡', desc: 'Central concept',       color: '#6366f1', cat: 'Core' },
+            { type: 'branch', label: 'Branch',      icon: '◈', desc: 'Major category',        color: '#8b5cf6', cat: 'Core' },
+            { type: 'topic',  label: 'Topic',       icon: '▢', desc: 'Subtopic / section',    color: '#14b8a6', cat: 'Core' },
+            { type: 'step',   label: 'Step',        icon: '▷', desc: 'Action or procedure',   color: '#f59e0b', cat: 'Core' },
+            { type: 'code',   label: 'Code Block',  icon: '{}', desc: 'Code snippet',          color: '#22c55e', cat: 'Dev'  },
+            { type: 'cmd',    label: 'Command',     icon: '$',  desc: 'Shell / CLI command',   color: '#ef4444', cat: 'Dev'  },
         ];
 
         const TEMPLATES = [
@@ -3747,10 +4126,24 @@
             loadOrGenDemo();
             // Apply default grid (lines)
             const cvs = document.getElementById('canvas');
-            if (cvs) { cvs.classList.remove('grid-lines','grid-none'); cvs.classList.add('grid-lines'); }
+            if (cvs) { cvs.classList.remove('bg-grid', 'bg-dotted', 'bg-grad-blue', 'bg-grad-green', 'bg-grad-gray', 'bg-none'); cvs.classList.add('bg-grid'); }
             const tb = document.getElementById('tb-grid'); if (tb) tb.classList.add('on');
+            // Restore panel states
+            restorePanelStates();
             updateStats();
             setStatus('Ready');
+        }
+
+        function restorePanelStates() {
+            const panelIds = ['sidebar', 'rpanel'];
+            panelIds.forEach(panelId => {
+                const storageKey = `panel-${panelId}-collapsed`;
+                const wasCollapsed = localStorage.getItem(storageKey);
+                const panel = document.getElementById(panelId);
+                if (panel && wasCollapsed === 'true') {
+                    panel.classList.add('collapsed');
+                }
+            });
         }
 
         function loadOrGenDemo() {
@@ -3768,27 +4161,27 @@
             document.getElementById('cluster-layer').innerHTML = '';
             nid = 1; cid = 1; klid = 1;
 
-            const root   = spawnNode(createNodeData('root',   'My Project',       340, 260));
-            const branch1 = spawnNode(createNodeData('branch', 'Planning',         680, 140));
-            const branch2 = spawnNode(createNodeData('branch', 'Development',      680, 300));
-            const branch3 = spawnNode(createNodeData('branch', 'Deployment',       680, 460));
+            const root = spawnNode(createNodeData('root', 'My Project', 340, 260));
+            const branch1 = spawnNode(createNodeData('branch', 'Planning', 680, 140));
+            const branch2 = spawnNode(createNodeData('branch', 'Development', 680, 300));
+            const branch3 = spawnNode(createNodeData('branch', 'Deployment', 680, 460));
 
             createConnection(root.id, branch1.id);
             createConnection(root.id, branch2.id);
             createConnection(root.id, branch3.id);
 
             const t1 = spawnNode(createNodeData('topic', 'Requirements', 1000, 80));
-            const t2 = spawnNode(createNodeData('topic', 'Timeline',     1000, 200));
+            const t2 = spawnNode(createNodeData('topic', 'Timeline', 1000, 200));
             createConnection(branch1.id, t1.id);
             createConnection(branch1.id, t2.id);
 
-            const t3 = spawnNode(createNodeData('code',  'index.js',     1000, 280));
-            const t4 = spawnNode(createNodeData('cmd',   'npm install',  1000, 380));
+            const t3 = spawnNode(createNodeData('code', 'index.js', 1000, 280));
+            const t4 = spawnNode(createNodeData('cmd', 'npm install', 1000, 380));
             createConnection(branch2.id, t3.id);
             createConnection(branch2.id, t4.id);
 
-            const t5 = spawnNode(createNodeData('step',  'Build & Test', 1000, 440));
-            const t6 = spawnNode(createNodeData('step',  'Go Live',      1000, 540));
+            const t5 = spawnNode(createNodeData('step', 'Build & Test', 1000, 440));
+            const t6 = spawnNode(createNodeData('step', 'Go Live', 1000, 540));
             createConnection(branch3.id, t5.id);
             createConnection(branch3.id, t6.id);
 
@@ -3975,7 +4368,7 @@
                 else if (sType === 'cylinder') svgPath = `<path d="M4,18 C4,8 96,8 96,18 L96,82 C96,92 4,92 4,82 Z" fill="${d.color || 'var(--s)'}" stroke="var(--b2)" stroke-width="2" class="shape-bg-path"/>`;
                 else if (sType === 'star') svgPath = `<polygon points="50,8 62,36 94,36 68,58 78,90 50,72 22,90 32,58 6,36 38,36" fill="${d.color || 'var(--s)'}" stroke="var(--b2)" stroke-width="2" class="shape-bg-path"/>`;
                 else if (sType === 'cross') svgPath = `<path d="M34,4 H66 V34 H96 V66 H66 V96 H34 V66 H4 V34 H34 Z" fill="${d.color || 'var(--s)'}" stroke="var(--b2)" stroke-width="2" class="shape-bg-path"/>`;
-                
+
                 let imgTag = '';
                 if (d.shapeImg) {
                     imgTag = `<clipPath id="cp-${d.id}">${svgPath.replace('class="shape-bg-path"', '')}</clipPath>
@@ -4132,12 +4525,12 @@
             const nodeX = node.x;
             const nodeY = node.y + hzPadTop;
 
-            switch(side) {
+            switch (side) {
                 case 't': return { x: nodeX + nW / 2, y: nodeY };
                 case 'b': return { x: nodeX + nW / 2, y: nodeY + nH };
                 case 'l': return { x: nodeX, y: nodeY + nH / 2 };
                 case 'r':
-                default:  return { x: nodeX + nW, y: nodeY + nH / 2 };
+                default: return { x: nodeX + nW, y: nodeY + nH / 2 };
             }
         }
 
@@ -4213,27 +4606,27 @@
             if (!fromSide || !toSide) {
                 const auto = autoSides(fromNode, feW, feH, toNode, teW, teH);
                 fromSide = fromSide || auto.fromSide;
-                toSide   = toSide   || auto.toSide;
+                toSide = toSide || auto.toSide;
             }
 
             const fromPoint = getNodePortCoords(fromNode, feb, fromSide);
-            const toPoint   = getNodePortCoords(toNode,   teb, toSide);
+            const toPoint = getNodePortCoords(toNode, teb, toSide);
             const fx = fromPoint.x, fy = fromPoint.y;
-            const tx = toPoint.x,   ty = toPoint.y;
+            const tx = toPoint.x, ty = toPoint.y;
 
             let d = '';
             if (c.type === 'bezier') {
                 const hx = (tx - fx) / 2;
                 let cp1x = fx, cp1y = fy, cp2x = tx, cp2y = ty;
                 const BEND = 80;
-                if      (fromSide === 'r') cp1x = fx + Math.max(BEND, Math.abs(hx));
+                if (fromSide === 'r') cp1x = fx + Math.max(BEND, Math.abs(hx));
                 else if (fromSide === 'l') cp1x = fx - Math.max(BEND, Math.abs(hx));
                 else if (fromSide === 'b') cp1y = fy + Math.max(BEND, Math.abs((ty - fy) / 2));
-                else                      cp1y = fy - Math.max(BEND, Math.abs((ty - fy) / 2));
-                if      (toSide === 'l')  cp2x = tx - Math.max(BEND, Math.abs(hx));
-                else if (toSide === 'r')  cp2x = tx + Math.max(BEND, Math.abs(hx));
-                else if (toSide === 't')  cp2y = ty - Math.max(BEND, Math.abs((ty - fy) / 2));
-                else                      cp2y = ty + Math.max(BEND, Math.abs((ty - fy) / 2));
+                else cp1y = fy - Math.max(BEND, Math.abs((ty - fy) / 2));
+                if (toSide === 'l') cp2x = tx - Math.max(BEND, Math.abs(hx));
+                else if (toSide === 'r') cp2x = tx + Math.max(BEND, Math.abs(hx));
+                else if (toSide === 't') cp2y = ty - Math.max(BEND, Math.abs((ty - fy) / 2));
+                else cp2y = ty + Math.max(BEND, Math.abs((ty - fy) / 2));
                 d = `M ${fx} ${fy} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${tx} ${ty}`;
             } else if (c.type === 'step') {
                 d = buildOrthogonalPath(fx, fy, fromSide, tx, ty, toSide);
@@ -4250,8 +4643,10 @@
             const markId = `mk-${clr.replace('#', '')}`;
             if (!document.getElementById(markId + '-e')) {
                 const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
-                defs.innerHTML = `<marker id="${markId}-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L8,5 L0,9 z" fill="${clr}"/></marker>
-                                  <marker id="${markId}-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M10,1 L2,5 L10,9 z" fill="${clr}"/></marker>`;
+                // -e: forward arrow (points right), auto-orient along path end
+                // -s: backward arrow (points left), auto-orient along path start
+                defs.innerHTML = `<marker id="${markId}-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${clr}"/></marker>
+                                  <marker id="${markId}-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${clr}"/></marker>`;
                 svg.appendChild(defs);
             }
 
@@ -4268,13 +4663,16 @@
             // Base visual path
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', d);
-            path.setAttribute('stroke', isFlow ? clr + '55' : clr); // dimmer base if flowing
+            path.setAttribute('stroke', isFlow ? clr + '55' : clr);
             path.setAttribute('stroke-width', w);
             path.setAttribute('fill', 'none');
             path.setAttribute('stroke-linecap', 'round');
             path.setAttribute('stroke-linejoin', 'round');
             if (dashArr !== 'none' && !isFlow) path.setAttribute('stroke-dasharray', dashArr);
-            if (c.dir === 'fwd' || c.dir === 'bi') path.setAttribute('marker-end', `url(#${markId}-e)`);
+            // fwd: arrow at end pointing forward
+            // rev: arrow at start pointing backward (auto-start-reverse flips it)
+            // bi:  arrows at both ends
+            if (c.dir === 'fwd' || c.dir === 'bi') path.setAttribute('marker-end',   `url(#${markId}-e)`);
             if (c.dir === 'rev' || c.dir === 'bi') path.setAttribute('marker-start', `url(#${markId}-s)`);
             path.id = `path-${c.id}`;
             g.appendChild(path);
@@ -4285,10 +4683,10 @@
                 path.setAttribute('stroke', clr + '55');
 
                 const spd = c.speed;
-                const dur = spd === 'slow'  ? '2s'
-                          : spd === 'fast'  ? '0.35s'
-                          : spd === 'stop'  ? '0.8s'
-                          : '0.8s';
+                const dur = spd === 'slow' ? '2s'
+                    : spd === 'fast' ? '0.35s'
+                        : spd === 'stop' ? '0.8s'
+                            : '0.8s';
 
                 // flow-fwd/flow-bwd match the CSS keyframes from RedCanvasfix
                 const flowAnim = (c.dir === 'rev') ? 'flow-bwd' : 'flow-fwd';
@@ -4305,7 +4703,8 @@
                 slug.style.animation = `${flowAnim} ${dur} linear infinite`;
                 slug.style.filter = `drop-shadow(0 0 2px ${clr}99)`;
                 slug.style.pointerEvents = 'none';
-                if (spd === 'stop') slug.style.animationPlayState = 'paused';
+                slug.classList.add('ca-f');
+                if (spd === 'stop' || !animRunning) slug.style.animationPlayState = 'paused';
 
                 g.appendChild(slug);
             }
@@ -4405,10 +4804,10 @@
             let fromSide, toSide;
             if (Math.abs(dx) >= Math.abs(dy)) {
                 fromSide = dx > 0 ? 'r' : 'l';
-                toSide   = dx > 0 ? 'l' : 'r';
+                toSide = dx > 0 ? 'l' : 'r';
             } else {
                 fromSide = dy > 0 ? 'b' : 't';
-                toSide   = dy > 0 ? 't' : 'b';
+                toSide = dy > 0 ? 't' : 'b';
             }
             return { fromSide, toSide };
         }
@@ -4417,25 +4816,25 @@
         function buildOrthogonalPath(fx, fy, fromSide, tx, ty, toSide) {
             const GAP = 24; // minimum elbow arm length
             // Compute exit/entry direction vectors
-            const exitDirs  = { r:[1,0], l:[-1,0], b:[0,1], t:[0,-1] };
+            const exitDirs = { r: [1, 0], l: [-1, 0], b: [0, 1], t: [0, -1] };
             const [edx, edy] = exitDirs[fromSide] || [1, 0];
-            const [idx, idy] = (exitDirs[toSide]   ? exitDirs[toSide].map(v => -v) : [-1, 0]);
+            const [idx, idy] = (exitDirs[toSide] ? exitDirs[toSide].map(v => -v) : [-1, 0]);
 
             // Plain horizontal or vertical direct connection
             if (fromSide === 'r' && toSide === 'l' && tx >= fx) {
-                const mx = (fx + tx) / 2;
+                const mx = fx + 20;
                 return `M ${fx} ${fy} L ${mx} ${fy} L ${mx} ${ty} L ${tx} ${ty}`;
             }
             if (fromSide === 'l' && toSide === 'r' && tx <= fx) {
-                const mx = (fx + tx) / 2;
+                const mx = fx - 20;
                 return `M ${fx} ${fy} L ${mx} ${fy} L ${mx} ${ty} L ${tx} ${ty}`;
             }
             if (fromSide === 'b' && toSide === 't' && ty >= fy) {
-                const my = (fy + ty) / 2;
+                const my = fy + 20;
                 return `M ${fx} ${fy} L ${fx} ${my} L ${tx} ${my} L ${tx} ${ty}`;
             }
             if (fromSide === 't' && toSide === 'b' && ty <= fy) {
-                const my = (fy + ty) / 2;
+                const my = fy - 20;
                 return `M ${fx} ${fy} L ${fx} ${my} L ${tx} ${my} L ${tx} ${ty}`;
             }
 
@@ -4498,7 +4897,7 @@
             const fromNode = nodes.find(n => n.id === connStartNode); if (!fromNode) return;
             const cvs = document.getElementById('canvas').getBoundingClientRect();
             const mx = (e.clientX - cvs.left) / zoom - panX;
-            const my = (e.clientY - cvs.top)  / zoom - panY;
+            const my = (e.clientY - cvs.top) / zoom - panY;
             const fe = document.getElementById(`node-${connStartNode}`);
             const feb = fe ? (fe.querySelector('.node-body') || fe) : fe;
             const fromPoint = getNodePortCoords(fromNode, feb, connStartSide);
@@ -4538,7 +4937,7 @@
             if (connStartEl) connStartEl.classList.remove('active');
             const target = document.elementFromPoint(e.clientX, e.clientY);
             if (target && target.classList.contains('port')) {
-                const toId   = target.dataset.node;
+                const toId = target.dataset.node;
                 const toSide = target.dataset.side;
                 if (toId && toId !== connStartNode) {
                     pushUndo();
@@ -4601,12 +5000,12 @@
                 const n = nodes.find(x => x.id === id); if (!n) return;
                 const cvs = document.getElementById('canvas').getBoundingClientRect();
                 const mx = (e.clientX - cvs.left) / zoom - panX;
-                const my = (e.clientY - cvs.top)  / zoom - panY;
+                const my = (e.clientY - cvs.top) / zoom - panY;
                 // Find closest port to click point
                 const fW = feb.offsetWidth || 210, fH = feb.offsetHeight || 80;
                 const pts = {
-                    r: { x: n.x + fW,     y: n.y + 48 + fH / 2 },
-                    l: { x: n.x,          y: n.y + 48 + fH / 2 },
+                    r: { x: n.x + fW, y: n.y + 48 + fH / 2 },
+                    l: { x: n.x, y: n.y + 48 + fH / 2 },
                     t: { x: n.x + fW / 2, y: n.y + 48 },
                     b: { x: n.x + fW / 2, y: n.y + 48 + fH }
                 };
@@ -4723,7 +5122,7 @@
 
         function renderCluster(kl) {
             const el = document.createElement('div'); el.className = 'cluster'; el.id = kl.id;
-            el.style.left = kl.x + 'px'; el.style.top = kl.y + 'px'; el.style.width = kl.w + 'px'; el.style.height = kl.h + 'px'; 
+            el.style.left = kl.x + 'px'; el.style.top = kl.y + 'px'; el.style.width = kl.w + 'px'; el.style.height = kl.h + 'px';
             el.style.borderColor = kl.color + '55';
             el.style.backgroundColor = kl.color + '33'; // 0.2 opacity (hex 33 = 51 = 20%)
             el.innerHTML = `<div class="cl-lbl" style="color:${kl.color};border-color:${kl.color}44;background:transparent;backdrop-filter:none">${escHtml(kl.label)}</div>
@@ -4794,7 +5193,7 @@
                 const rz = el.querySelector('.cl-resize'); if (rz) rz.style.display = 'none';
             } else {
                 getMembers(kl).forEach(n => { const nel = document.getElementById(`node-${n.id}`); if (nel) nel.style.display = ''; });
-                el.style.width = kl.w + 'px'; 
+                el.style.width = kl.w + 'px';
                 el.style.height = kl.h + 'px';
                 el.querySelector('.cl-col').textContent = '−';
                 const rz = el.querySelector('.cl-resize'); if (rz) rz.style.display = 'block';
@@ -5014,8 +5413,8 @@
                             const side = Math.max(w, h);
                             const sMinX = startX < x ? startX : startX - side;
                             const sMinY = startY < y ? startY : startY - side;
-                            const cx = sMinX + side/2, cy = sMinY + side/2;
-                            const r = side/2;
+                            const cx = sMinX + side / 2, cy = sMinY + side / 2;
+                            const r = side / 2;
                             d = `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
                         } else if (currentShape === 'oval') {
                             const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
@@ -5040,10 +5439,10 @@
                             const rx = w / 2, ry = Math.max(2, h * 0.15);
                             d = `M ${minX} ${minY + ry} A ${rx} ${ry} 0 1 1 ${maxX} ${minY + ry} L ${maxX} ${maxY - ry} A ${rx} ${ry} 0 1 1 ${minX} ${maxY - ry} Z`;
                         } else if (currentShape === 'star') {
-                            d = `M ${minX + w/2} ${minY} L ${minX + w*0.65} ${minY + h*0.35} L ${maxX} ${minY + h*0.38} L ${minX + w*0.75} ${minY + h*0.65} L ${minX + w*0.82} ${maxY} L ${minX + w/2} ${minY + h*0.8} L ${minX + w*0.18} ${maxY} L ${minX + w*0.25} ${minY + h*0.65} L ${minX} ${minY + h*0.38} L ${minX + w*0.35} ${minY + h*0.35} Z`;
+                            d = `M ${minX + w / 2} ${minY} L ${minX + w * 0.65} ${minY + h * 0.35} L ${maxX} ${minY + h * 0.38} L ${minX + w * 0.75} ${minY + h * 0.65} L ${minX + w * 0.82} ${maxY} L ${minX + w / 2} ${minY + h * 0.8} L ${minX + w * 0.18} ${maxY} L ${minX + w * 0.25} ${minY + h * 0.65} L ${minX} ${minY + h * 0.38} L ${minX + w * 0.35} ${minY + h * 0.35} Z`;
                         } else if (currentShape === 'cross') {
                             const t = Math.min(w, h) * 0.25;
-                            d = `M ${minX + w/2 - t} ${minY} L ${minX + w/2 + t} ${minY} L ${minX + w/2 + t} ${minY + h/2 - t} L ${maxX} ${minY + h/2 - t} L ${maxX} ${minY + h/2 + t} L ${minX + w/2 + t} ${minY + h/2 + t} L ${minX + w/2 + t} ${maxY} L ${minX + w/2 - t} ${maxY} L ${minX + w/2 - t} ${minY + h/2 + t} L ${minX} ${minY + h/2 + t} L ${minX} ${minY + h/2 - t} L ${minX + w/2 - t} ${minY + h/2 - t} Z`;
+                            d = `M ${minX + w / 2 - t} ${minY} L ${minX + w / 2 + t} ${minY} L ${minX + w / 2 + t} ${minY + h / 2 - t} L ${maxX} ${minY + h / 2 - t} L ${maxX} ${minY + h / 2 + t} L ${minX + w / 2 + t} ${minY + h / 2 + t} L ${minX + w / 2 + t} ${maxY} L ${minX + w / 2 - t} ${maxY} L ${minX + w / 2 - t} ${minY + h / 2 + t} L ${minX} ${minY + h / 2 + t} L ${minX} ${minY + h / 2 - t} L ${minX + w / 2 - t} ${minY + h / 2 - t} Z`;
                         }
                         sketchPath.setAttribute('d', d);
                     } else {
@@ -5117,7 +5516,7 @@
                             d = `M ${sMinX} ${sMinY} H ${sMinX + side} V ${sMinY + side} H ${sMinX} Z`;
                         } else if (shapeType === 'star') {
                             const w = maxX - minX, h = maxY - minY;
-                            d = `M ${minX + w/2} ${minY} L ${minX + w*0.62} ${minY + h*0.33} L ${maxX} ${minY + h*0.38} L ${minX + w*0.75} ${minY + h*0.62} L ${minX + w*0.82} ${maxY} L ${minX + w/2} ${minY + h*0.8} L ${minX + w*0.18} ${maxY} L ${minX + w*0.25} ${minY + h*0.62} L ${minX} ${minY + h*0.38} L ${minX + w*0.38} ${minY + h*0.33} Z`;
+                            d = `M ${minX + w / 2} ${minY} L ${minX + w * 0.62} ${minY + h * 0.33} L ${maxX} ${minY + h * 0.38} L ${minX + w * 0.75} ${minY + h * 0.62} L ${minX + w * 0.82} ${maxY} L ${minX + w / 2} ${minY + h * 0.8} L ${minX + w * 0.18} ${maxY} L ${minX + w * 0.25} ${minY + h * 0.62} L ${minX} ${minY + h * 0.38} L ${minX + w * 0.38} ${minY + h * 0.33} Z`;
                         } else {
                             d = `M ${minX} ${minY} H ${maxX} V ${maxY} H ${minX} Z`;
                         }
@@ -5178,10 +5577,22 @@
             if (!nodes.length && !clusters.length) { zoom = 1; panX = 0; panY = 0; applyTransform(); return; }
             const cvs = document.getElementById('canvas');
             const cw = cvs.offsetWidth, ch = cvs.offsetHeight;
-            const xs = [...nodes.map(n => n.x), ...clusters.map(k => k.x)];
-            const ys = [...nodes.map(n => n.y), ...clusters.map(k => k.y)];
-            const minX = Math.min(...xs) - 40, minY = Math.min(...ys) - 40;
-            const maxX = Math.max(...xs, ...clusters.map(k => k.x + k.w)) + 40, maxY = Math.max(...ys, ...clusters.map(k => k.y + k.h)) + 40;
+            const xs = [], ys = [], maxXArr = [], maxYArr = [];
+            nodes.forEach(n => {
+                const el = document.getElementById('node-' + n.id);
+                const w = el ? el.offsetWidth : 200;
+                const h = el ? el.offsetHeight : 100;
+                xs.push(n.x); ys.push(n.y);
+                maxXArr.push(n.x + w); maxYArr.push(n.y + h);
+            });
+            clusters.forEach(k => {
+                xs.push(k.x); ys.push(k.y);
+                maxXArr.push(k.x + k.w); maxYArr.push(k.y + k.h);
+            });
+            const minX = Math.min(...xs) - 40;
+            const minY = Math.min(...ys) - 40;
+            const maxX = Math.max(...maxXArr) + 40;
+            const maxY = Math.max(...maxYArr) + 40;
             const bw = maxX - minX, bh = maxY - minY;
             zoom = Math.min(3, Math.max(.15, Math.min(cw / bw, ch / bh) * .85));
             panX = (cw - bw * zoom) / 2 - minX * zoom; panY = (ch - bh * zoom) / 2 - minY * zoom;
@@ -5201,8 +5612,8 @@
             if (t === 'connect') cvs.classList.add('connect');
             if (t === 'draw') cvs.classList.add('draw');
             // Apply grid class back
-            if (gridMode === 1) cvs.classList.add('grid-lines');
-            if (gridMode === 2) cvs.classList.add('grid-none');
+            const modes = ['bg-grid', 'bg-dotted', 'bg-grad-blue', 'bg-grad-green', 'bg-grad-gray', 'bg-none'];
+            cvs.classList.add(modes[gridMode]);
             // Toolbar buttons
             ['select', 'connect', 'pan'].forEach(x => { const tb = document.getElementById(`tb-${x}`); if (tb) tb.classList.remove('on'); const cf = document.getElementById(`cf-${x[0] === 's' ? 'v' : x[0] === 'c' ? 'c' : 'h'}`); if (cf) cf.classList.remove('on'); });
             const tbEl = document.getElementById(`tb-${t}`); if (tbEl) tbEl.classList.add('on');
@@ -5270,11 +5681,11 @@
             document.getElementById('rp-code-group').style.display = (showCode || n.code) ? 'block' : 'none';
             document.getElementById('rp-content-group').style.display = (!showCode && !showCmd && !isLabel && !isLink && !isShape) || n.content ? 'block' : (!showCode && !showCmd && !isLabel && !isLink && !isShape) ? 'block' : 'none';
             document.getElementById('rp-shape-group').style.display = isShape ? 'block' : 'none';
-            
+
             if (showCmd) { document.getElementById('rp-commands').value = n.commands || ''; }
             if (showCode) { document.getElementById('rp-code').value = n.code || ''; }
-            if (isShape) { 
-                document.getElementById('rp-shape-img').value = n.shapeImg || ''; 
+            if (isShape) {
+                document.getElementById('rp-shape-img').value = n.shapeImg || '';
                 document.querySelectorAll('#rp-shape-grid .tg-btn').forEach(btn => btn.classList.toggle('on', btn.dataset.shape === (n.shapeGeo || 'rectangle')));
             }
             if (isLink) {
@@ -5352,13 +5763,7 @@
             saveTempState();
         }
 
-        function switchRPTab(tab, view) {
-            document.querySelectorAll('.rp-tab').forEach(t => t.classList.remove('on'));
-            tab.classList.add('on');
-            document.querySelectorAll('.rp-view').forEach(v => v.classList.remove('show'));
-            document.getElementById(`rpv-${view}`)?.classList.add('show');
-            if (view === 'map') renderMapTree();
-        }
+
 
         // ═══════════════════════════════════════════════
         // MAP TREE
@@ -5467,6 +5872,9 @@
                     if (e.key === 'd') { e.preventDefault(); duplicateSelected(); }
                     if (e.key === 's') { e.preventDefault(); saveToLS(); }
                     if (e.key === 'a') { e.preventDefault(); nodes.forEach(n => selectNode(n.id, false)); }
+                    if (e.shiftKey) {
+                        // removed sidebar toggle shortcut
+                    }
                 }
             });
         }
@@ -5489,64 +5897,13 @@
         // Restore preference on load
         if (localStorage.getItem('codenodes-dark') === '1') applyDark(true);
 
-        function toggleFloatBar() {
-            const bar = document.getElementById('canvas-float');
-            const hidden = bar.classList.toggle('hidden');
-            // Flip the arrow direction
-            const svg = document.getElementById('cf-arrow-svg');
-            if (svg) svg.style.transform = hidden ? 'rotate(180deg)' : '';
-        }
-
-        (function initFloatBar() {
-            window.addEventListener('load', () => {
-                const bar = document.getElementById('canvas-float');
-                const ws  = document.getElementById('workspace');
-                if (!bar || !ws) return;
-
-                // Default position: centred near bottom
-                const wsRect = ws.getBoundingClientRect();
-                bar.style.left = (wsRect.width  / 2 - bar.offsetWidth  / 2) + 'px';
-                bar.style.top  = (wsRect.height - 90) + 'px';
-
-                // ── Drag only from the label handle ──
-                const handle = document.getElementById('cf-drag-handle');
-                if (!handle) return;
-
-                let dragging = false, moved = false, downTime = 0;
-                let startX, startY, startL, startT;
-
-                handle.addEventListener('mousedown', e => {
-                    dragging = true; moved = false; downTime = Date.now();
-                    startX = e.clientX; startY = e.clientY;
-                    const rect  = bar.getBoundingClientRect();
-                    const pRect = bar.offsetParent?.getBoundingClientRect() || {left:0, top:0};
-                    startL = rect.left - pRect.left;
-                    startT = rect.top  - pRect.top;
-                    handle.style.cursor = 'grabbing';
-                    e.preventDefault();
-                });
-                document.addEventListener('mousemove', e => {
-                    if (!dragging) return;
-                    const dx = e.clientX - startX, dy = e.clientY - startY;
-                    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
-                    if (!moved) return;
-                    bar.style.left = (startL + dx) + 'px';
-                    bar.style.top  = (startT + dy) + 'px';
-                });
-                document.addEventListener('mouseup', () => {
-                    dragging = false;
-                    handle.style.cursor = 'grab';
-                });
-            });
-        })();
-
         function toggleGrid() {
-            gridMode = (gridMode + 1) % 3;
+            gridMode = (gridMode + 1) % 6;
             const cvs = document.getElementById('canvas');
-            cvs.classList.remove('grid-lines', 'grid-none');
-            if (gridMode === 1) cvs.classList.add('grid-lines');
-            if (gridMode === 2) cvs.classList.add('grid-none');
-            const tb = document.getElementById('tb-grid'); if (tb) tb.classList.toggle('on', gridMode !== 0);
+            const modes = ['bg-grid', 'bg-dotted', 'bg-grad-blue', 'bg-grad-green', 'bg-grad-gray', 'bg-none'];
+            cvs.classList.remove(...modes);
+            cvs.classList.add(modes[gridMode]);
+            const tb = document.getElementById('tb-grid'); if (tb) tb.classList.toggle('on', gridMode !== 5);
         }
 
         function toggleAnim() {
@@ -5638,10 +5995,17 @@
         }
 
         // ═══════════════════════════════════════════════
-        // UI TOGGLES
+        // UI TOGGLES - Optimized Sidebar & Panel Control
         // ═══════════════════════════════════════════════
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); setTimeout(() => redrawAllConns(), 200); }
-        function toggleRPanel() { document.getElementById('rpanel').classList.toggle('collapsed'); setTimeout(() => redrawAllConns(), 200); }
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar) return;
+            const isCollapsing = !sidebar.classList.contains('collapsed');
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem('panel-sidebar-collapsed', isCollapsing);
+            setTimeout(() => { redrawAllConns(); updateStats(); }, 260);
+        }
+
 
         function setSBTab(tab, el) {
             document.querySelectorAll('.sb-tab').forEach(t => t.classList.remove('on'));
@@ -5649,6 +6013,35 @@
             document.querySelectorAll('.sb-view').forEach(v => v.classList.remove('show'));
             document.getElementById(`sbv-${tab}`)?.classList.add('show');
             if (tab === 'layers') updateLayersList();
+        }
+
+        let lastSidebarTab = 'shapes';
+
+        function toggleSidebarWithTab(tab, el) {
+            const sidebar = document.getElementById('sidebar');
+            const isCollapsed = sidebar.classList.contains('collapsed');
+            
+            // If sidebar is collapsed, expand it and show the tab
+            if (isCollapsed) {
+                sidebar.classList.remove('collapsed');
+                lastSidebarTab = tab;
+                setSBTab(tab, el);
+                // persist state (not collapsed)
+                localStorage.setItem('panel-sidebar-collapsed', 'false');
+                setTimeout(() => redrawAllConns(), 260);
+            } 
+            // If clicking the same tab while open, collapse the sidebar
+            else if (lastSidebarTab === tab) {
+                sidebar.classList.add('collapsed');
+                // persist state (collapsed -> icon-only)
+                localStorage.setItem('panel-sidebar-collapsed', 'true');
+                setTimeout(() => redrawAllConns(), 260);
+            }
+            // If clicking a different tab while open, just switch tabs
+            else {
+                lastSidebarTab = tab;
+                setSBTab(tab, el);
+            }
         }
 
         function applyTemplate(i) { if (TEMPLATES[i]) TEMPLATES[i].generate(); }
@@ -5730,7 +6123,7 @@
             document.getElementById('shape-picker').style.display = 'none';
             setDrawTool('shapepick');
             document.querySelectorAll('.sp-item').forEach(i => i.classList.remove('on'));
-            if(el) el.classList.add('on');
+            if (el) el.classList.add('on');
         }
         function toggleShapePicker(e) {
             e.stopPropagation();
@@ -5870,7 +6263,7 @@
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 try {
                     const d = JSON.parse(e.target.result);
                     if (d.name) document.getElementById('doc-name').value = d.name;
@@ -5882,7 +6275,7 @@
                     updateStats();
                     setTimeout(() => fitView(), 50);
                     saveToLS();
-                } catch(err) {
+                } catch (err) {
                     alert('Invalid markup file');
                 }
             };
@@ -5895,64 +6288,118 @@
         function exportPNG() {
             if (!nodes.length && !clusters.length) return alert('Nothing to export');
 
-            // ── 1. Compute tight bounding box in canvas coords ──
+            // ── 1. Compute tight bounding box ──
             const pad = 60;
             let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
             [...nodes, ...clusters].forEach(item => {
                 const domId = item.id.startsWith('k') ? item.id : `node-${item.id}`;
                 const el = document.getElementById(domId);
-                const w = el ? el.offsetWidth  : (item.w || 210);
+                const w = el ? el.offsetWidth : (item.w || 210);
                 const h = el ? el.offsetHeight : (item.h || 80);
                 if (item.x != null) {
-                    minX = Math.min(minX, item.x);
-                    minY = Math.min(minY, item.y);
-                    maxX = Math.max(maxX, item.x + w);
-                    maxY = Math.max(maxY, item.y + h);
+                    minX = Math.min(minX, item.x); minY = Math.min(minY, item.y);
+                    maxX = Math.max(maxX, item.x + w); maxY = Math.max(maxY, item.y + h);
                 }
             });
             if (!isFinite(minX)) return alert('Nothing to export');
 
             const bW = maxX - minX + pad * 2;
             const bH = maxY - minY + pad * 2;
-            const ox = -minX + pad;   // offset to shift canvas-world so content starts at (pad,pad)
+            const ox = -minX + pad; // world → export canvas offset
             const oy = -minY + pad;
+            const scale = 2; // HiDPI
 
-            // ── 2. Build an offscreen wrapper that contains cloned layers ──
+            // ── 2. Pre-draw wire connections directly onto a Canvas using Path2D ──
+            // This is 100% reliable: Path2D accepts SVG 'd' strings natively,
+            // and we read stroke/fill as HTML attributes (not CSS) set by renderConn().
+            const final = document.createElement('canvas');
+            final.width  = bW * scale;
+            final.height = bH * scale;
+            const ctx = final.getContext('2d');
+
+            // White background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, final.width, final.height);
+
+            // Draw each connection path
+            ctx.save();
+            ctx.scale(scale, scale);
+            ctx.translate(ox, oy);
+
+            const svgEl = document.getElementById('svg-layer');
+            svgEl.querySelectorAll('g[id^="cgrp-"]').forEach(grp => {
+                grp.querySelectorAll('path').forEach(pathEl => {
+                    const stroke = pathEl.getAttribute('stroke');
+                    if (!stroke || stroke === 'transparent' || stroke === 'none') return;
+                    const d = pathEl.getAttribute('d');
+                    if (!d) return;
+
+                    const sw      = parseFloat(pathEl.getAttribute('stroke-width') || '2');
+                    const dash    = pathEl.getAttribute('stroke-dasharray');
+                    const linecap = pathEl.getAttribute('stroke-linecap') || 'round';
+                    const opacity = parseFloat(pathEl.style.opacity || pathEl.getAttribute('opacity') || '1');
+
+                    ctx.save();
+                    ctx.globalAlpha = isNaN(opacity) ? 1 : opacity;
+                    ctx.strokeStyle = stroke;
+                    ctx.lineWidth   = sw;
+                    ctx.lineCap     = linecap;
+                    ctx.lineJoin    = 'round';
+                    if (dash && dash !== 'none') {
+                        ctx.setLineDash(dash.split(/[\s,]+/).filter(Boolean).map(Number));
+                    } else {
+                        ctx.setLineDash([]);
+                    }
+                    ctx.stroke(new Path2D(d));
+                    ctx.restore();
+                });
+
+                // Connection labels
+                grp.querySelectorAll('text').forEach(textEl => {
+                    const x    = parseFloat(textEl.getAttribute('x') || 0);
+                    const y    = parseFloat(textEl.getAttribute('y') || 0);
+                    const fs   = textEl.getAttribute('font-size') || '10';
+                    const fill = textEl.getAttribute('fill') || '#888';
+                    ctx.save();
+                    ctx.fillStyle = fill;
+                    ctx.font = `${fs}px monospace`;
+                    ctx.textAlign = textEl.getAttribute('text-anchor') === 'middle' ? 'center' : 'left';
+                    ctx.fillText(textEl.textContent, x, y);
+                    ctx.restore();
+                });
+            });
+
+            ctx.restore();
+
+            // ── 3. Capture HTML nodes with html2canvas and composite on top ──
             const wrapper = document.createElement('div');
-            wrapper.style.cssText = `position:fixed;left:-99999px;top:0;width:${bW}px;height:${bH}px;overflow:hidden;background:#ffffff;`;
+            wrapper.style.cssText = `position:fixed;left:-99999px;top:0;width:${bW}px;height:${bH}px;overflow:visible;background:transparent;`;
 
-            // Clone SVG connection layer
-            const svgClone = document.getElementById('svg-layer').cloneNode(true);
-            svgClone.style.cssText = `position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:1;`;
-            svgClone.style.transform = `translate(${ox}px,${oy}px)`;
-
-            // Clone cluster layer
             const clClone = document.getElementById('cluster-layer').cloneNode(true);
             clClone.style.cssText = `position:absolute;left:0;top:0;width:0;height:0;overflow:visible;z-index:2;`;
             clClone.style.transform = `translate(${ox}px,${oy}px)`;
 
-            // Clone node layer
             const nlClone = document.getElementById('node-layer').cloneNode(true);
             nlClone.style.cssText = `position:absolute;left:0;top:0;width:0;height:0;overflow:visible;z-index:3;`;
             nlClone.style.transform = `translate(${ox}px,${oy}px)`;
 
-            wrapper.appendChild(svgClone);
             wrapper.appendChild(clClone);
             wrapper.appendChild(nlClone);
             document.body.appendChild(wrapper);
 
-            // ── 3. Load html2canvas if needed, then capture ──
             const doCapture = () => {
                 html2canvas(wrapper, {
-                    backgroundColor: '#ffffff',
+                    backgroundColor: null, // transparent — connections are already drawn below
                     useCORS: true,
                     logging: false,
-                    scale: 2,
+                    scale: scale,
                     width: bW,
                     height: bH
-                }).then(canvas => {
+                }).then(nodeCanvas => {
                     document.body.removeChild(wrapper);
-                    canvas.toBlob(blob => {
+                    // Composite nodes on top of the pre-drawn connections
+                    ctx.drawImage(nodeCanvas, 0, 0);
+                    final.toBlob(blob => {
                         if (blob) {
                             const url = URL.createObjectURL(blob);
                             download('codenodes-export.png', url);
@@ -5978,7 +6425,7 @@
                 document.body.appendChild(s);
             }
         }
-        
+
         function download(filename, href) {
             const a = document.createElement('a'); a.href = href; a.download = filename;
             document.body.appendChild(a); a.click(); a.remove();
@@ -6016,14 +6463,16 @@
                 document.addEventListener('mousemove', e => {
                     if (!dragging) return;
                     const el = document.getElementById(targetId);
-                    if (side === 'left') el.style.width = Math.min(500, Math.max(180, e.clientX)) + 'px';
-                    else el.style.width = Math.min(500, Math.max(240, window.innerWidth - e.clientX)) + 'px';
+                    if (side === 'left') {
+                        if (el.classList.contains('collapsed')) return;
+                        const newW = Math.min(500, Math.max(180, e.clientX));
+                        document.documentElement.style.setProperty('--sidebar-w', newW + 'px');
+                    }
                     setTimeout(() => redrawAllConns(), 10);
                 });
                 document.addEventListener('mouseup', () => { if (dragging) { dragging = false; r.classList.remove('dragging'); document.body.style.cursor = ''; document.body.style.userSelect = ''; } });
             }
             makeR('left-resizer', 'sidebar', 'left');
-            makeR('right-resizer', 'rpanel', 'right');
         }
 
         // ═══════════════════════════════════════════════
